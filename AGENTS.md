@@ -6,3 +6,9 @@
 4. Use semantic HTML, strict TypeScript, shared tokens and minimum client code. Respect keyboard, touch, reduced motion and route performance. Publish cleared material only. Never infer project ownership, fabricate metrics or expose restricted content or secrets.
 5. Keep the three case outputs separate. Do not duplicate full case content in CONTENT.md or redefine shared architecture in a case file. Use 24/7 Cleaning Group at /work/cleaning-group (M07), with confirmed ownership and outcomes per website.
 6. Run relevant lint, type, test, build and browser checks. Update PROJECT_STATUS with requirement IDs, actual evidence and blockers. Report changed paths, results, next approval checkpoint and deployed commit/URL when applicable. Review each phase independently. No purchases, destructive git work or public deployment without approval.
+
+## Apple Design guidance
+
+Consult [Apple Design](.agents/skills/apple-design/SKILL.md) when implementing or reviewing animations, transitions, microinteractions, scroll-linked interactions, magnetic cursor-following effects, spring physics, gestures, draggable elements, navigation, interactive components, typography, visual craftsmanship, reduced-motion accessibility or rendering performance.
+
+[MASTER_SPEC.md](MASTER_SPEC.md) remains the primary authority for visual identity and architecture. Use the skill to improve responsiveness, natural movement, accessibility and performance within the approved Matthew Trent-inspired Swiss editorial direction. Preserve Geist and Geist Mono, the red accent, architectural grid, content width, spacing, scroll-linked navigation, magnetic hover, progressive viewport blur, keyboard shortcuts and Lenis. Avoid adopting Liquid Glass, Apple-style layouts, unnecessary gradients or oversized components from skill examples. Invoke it explicitly as `$apple-design` when needed.

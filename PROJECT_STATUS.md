@@ -1,6 +1,10 @@
 # Project status · 2026-12-13
 
-**Current checkpoint: M03 foundation verified locally and ready for review.** The selected repository is `namanmhta/naman-portfolio`.
+**Current checkpoint: M04 is approved. M05 HomePro is the active development milestone and awaits private visual approval.** The selected repository is `namanmhta/naman-portfolio`.
+
+## Design skill installation
+
+- Installed Emil Kowalski’s Apple Design skill at `.agents/skills/apple-design/` from upstream revision `8660acef2380863cd8a6f40febd208e4f396d0d2`. Its MIT license and rendering-performance reference are stored locally. AGENTS.md records when to consult the skill and keeps MASTER_SPEC.md as the primary design authority. This installation changes repository guidance only.
 
 | State | Evidence |
 |---|---|
