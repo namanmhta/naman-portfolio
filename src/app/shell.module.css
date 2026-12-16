@@ -1,28 +1,94 @@
 .shell {
-  display: flex;
-  min-block-size: 100vh;
+  --page-paper: #f8f8f8;
+  --page-line: #e1e1df;
+  --page-guide: #eaeae8;
+  --page-rail: min(70.5rem, 100% - 2 * var(--container-gutter));
+  --page-inset: clamp(0.5rem, 1vw, 0.75rem);
+  --dock-height: 5.5rem;
+
   min-block-size: 100svh;
-  flex-direction: column;
+  background: var(--page-paper);
 }
 
 .header {
-  display: flex;
-  justify-content: flex-end;
-  padding-block: var(--space-4);
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  width: var(--page-rail);
+  margin-inline: auto;
+  padding: var(--space-4) var(--page-inset) 0;
+  pointer-events: none;
+  container-type: inline-size;
 }
 
-.home {
+.nav {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 2px;
+  background: #ececeb;
+  border: var(--rule-width) solid var(--page-line);
+  border-radius: 0.625rem;
+  pointer-events: auto;
+}
+
+.nav a,
+.guideButton {
   display: inline-flex;
-  min-block-size: var(--target-min);
-  min-inline-size: var(--target-min);
+  min-block-size: 30px;
+  min-inline-size: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.navVisual {
+  display: inline-flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  padding-inline: var(--space-2);
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--rule-width) solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nav :where(a[aria-current]) > .navVisual {
+  border-color: var(--page-line);
+  background: var(--color-canvas);
+}
+
+.nav [data-magnetic-hover] > .navVisual,
+.nav :focus-visible > .navVisual {
+  background: #d7d7d7;
+}
+
+.nav a:active {
+  color: var(--color-accent-active);
+}
+
+.keycap {
+  padding: 0 var(--space-1);
+  border: var(--rule-width) solid #d3d3d1;
+  border-radius: 0.1875rem;
+  background: #e7e7e5;
+  font: 500 12px/1.35 var(--font-mono);
+  color: var(--color-secondary);
 }
 
 .skip {
   position: fixed;
-  z-index: 1;
+  z-index: 3;
   inset-block-start: var(--space-4);
   inset-inline-start: var(--container-gutter);
   display: inline-flex;
@@ -41,38 +107,126 @@
   overflow: hidden;
 }
 
-.main {
-  display: flex;
-  flex: 1 0 auto;
-  align-items: center;
-  padding-block: clamp(var(--space-8), 12vw, var(--space-9));
-}
-
-.identity {
-  grid-column: 1 / -1;
-  overflow-wrap: anywhere;
-}
-
-.positioning {
-  margin: var(--space-4) 0 0;
-  color: var(--color-secondary);
-  font-size: var(--type-subheading);
-  line-height: 1.25;
-}
-
-.footer {
-  padding-block: var(--space-5);
-  overflow-wrap: anywhere;
-}
-
-@media (min-width: 40rem) {
-  .identity {
-    grid-column: 1 / span 6;
+@media (max-width: 39.999rem) {
+  .keycap {
+    display: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .navVisual {
+    transform: translate3d(var(--magnetic-x, 0px), var(--magnetic-y, 0px), 0);
+    transition: transform 175ms cubic-bezier(.22, 1, .36, 1), background-color 120ms ease-out;
+  }
+
+  .nav [data-magnetic-hover] > .navVisual {
+    transition-duration: 65ms, 120ms;
+  }
+}
+
+.guideButton {
+  background: transparent;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.availability {
+  display: grid;
+  min-block-size: 36px;
+  place-items: center;
+  padding: var(--space-2) var(--container-gutter);
+  background: var(--color-accent);
+  color: white;
+  font: 500 13px/1.35 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+}
+
+.availability:hover,
+.availability:focus-visible { background: var(--color-accent-hover); color: white; }
+.availability:active { background: var(--color-accent-active); color: white; }
+.availability:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+
+.guide {
+  width: min(23rem, 100% - 2 * var(--space-4));
+  max-block-size: calc(100dvh - 2 * var(--space-4));
+  padding: var(--space-5);
+  border: 1px solid var(--page-line);
+  border-radius: var(--space-2);
+  background: var(--page-paper);
+  color: var(--color-text);
+}
+
+.guide::backdrop { background: rgb(0 0 0 / 20%); }
+.guide h2 { margin: 0; font-size: var(--type-subheading); }
+.guide dl div { display: flex; border-block-end: 1px solid var(--page-line); }
+.guide dd { margin-inline-start: var(--space-3); }
+.guide label { display: flex; align-items: center; gap: var(--space-2); }
+.guide button { margin-block-start: var(--space-4); min-block-size: var(--target-min); font: inherit; }
+
+.ruler { display: none; }
 
 @media (min-width: 64rem) {
-  .identity {
-    grid-column: 1 / span 7;
+  .shell { --page-rail: min(68vw, 80rem); }
+
+  .ruler {
+    display: flex;
+    position: fixed;
+    z-index: 2;
+    inset-inline-start: 8px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
   }
+
+  .ruler button {
+    position: relative;
+    display: grid;
+    align-items: center;
+    inline-size: 44px;
+    block-size: clamp(10px, 2.3dvh, 18px);
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .ruler button::before {
+    content: "";
+    inline-size: 22px;
+    block-size: 2px;
+    background: #b7b7b7;
+  }
+
+  .ruler button[aria-current]::before {
+    inline-size: 26px;
+    background: var(--color-accent);
+  }
+
+  .ruler button:hover::before,
+  .ruler button:focus-visible::before {
+    inline-size: 32px;
+  }
+
+  .rulerLabel {
+    position: absolute;
+    inset-inline-start: 100%;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    padding-inline-start: 4px;
+    color: var(--color-text);
+    font: 500 13px/1.2 var(--font-body);
+    white-space: nowrap;
+    visibility: hidden;
+  }
+
+  .ruler button:hover .rulerLabel,
+  .ruler button:focus-visible .rulerLabel {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 63.999rem), (pointer: coarse) {
+  .nav a,
+  .guideButton { min-block-size: var(--target-min); min-inline-size: var(--target-min); }
 }

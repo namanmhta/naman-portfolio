@@ -81,6 +81,13 @@ Architecture is Next.js App Router with server-rendered professional content and
 
 ## P0 acceptance · professional production checkpoint
 
+### Navigation and route performance
+
+- Use Next.js App Router links for internal page transitions and share destination handling with keyboard shortcuts. Preserve native link affordances, direct fragments, browser history and scroll restoration. Repeating the active destination must not add history entries.
+- Keep global navigation, shortcut handling, the smooth-scroll provider and edge blur in the root layout. Use route-specific section targets for the homepage ruler and case chapter index. Keep the current route visible while the next route resolves.
+- Prefer static professional routes and idle prefetch for the homepage and the currently available case study. Skip speculative requests on data-saving and 2G connections. Add further destinations once implemented and avoid speculative requests for experimental assets.
+- Verify fresh and prefetched navigation in a production build, with development timing reported separately. Use under 100ms from input to route content as the lab target for lightweight prefetched paths. Verify persistent shell identity, shortcuts, direct links, back and forward, scroll restoration, rapid input, mobile and reduced motion.
+
 - A recruiter can open the production HTTPS URL, identify the role, reach each independently cleared case, view and download the résumé, and contact Naman. Verify scope and permissions before publishing.
 - At 320px, standard phone, tablet and desktop widths there is no unintended horizontal scroll. Check keyboard use, focus, contrast, zoom/reflow and accessible headings and link names. Apply A11Y-001 and PERF-001 to the released routes and record measurements.
 - Check page titles, descriptions, canonicals, social metadata, sitemap, indexing, valid links, missing-route handling and zero advanced asset/service requests. No unfinished controls or pages are public.
@@ -112,9 +119,28 @@ The case workspaces conduct project-level research and deliver exactly one conso
 - Put role, problem, scope and one major decision in the opening scan. Explain trade-offs and who did the work. Credit collaborators. Keep uncertain research and metrics out of approved public copy.
 - Use a shared server-rendered case layout: breadcrumb or Work link, H1, metadata, executive summary, authored sections, annotated figures and next case link. Add optional contents navigation only when the page warrants it. Use shared Geist typography, spacing, rules and red focus tokens. Keep body copy within the shared reading measure. Stack figures on mobile and keep captions and alt text meaningful. Any zoom uses labelled controls and restores focus.
 - Use typed content and approved static media with sizes and captions. Reuse primitives and keep case-specific scripts off shared routes unless necessary. Verify headings, reading order, mobile reflow, direct URL, next-case link, metadata, keyboard use and permissions. An approved text-led case can pass if it clearly communicates decisions. Until approved, omit the route from the public build, links and sitemap.
+- For HomePro, use the homepage’s centered inner rail and responsive gutters for all copy, tables, media and the footer. Link the HomePro Selected Work entry to the case study and reuse the supplied hero artwork as its cover. A Geist Mono eyebrow and regular-weight Geist H1 sit above the supplied hero, followed by the overview and metadata. Preserve the bottom Work link and fixed chapter ruler. Keep the service blueprint’s Audience labels on one line and stack the labelled rows on phones. Product media grids fill the rail, with uncropped images centered in equal-height surfaces within each row and captions aligned below. Use a shared minimum 16px radius for the hero and product imagery. A 4px fine-pointer lift may move each inner screenshot independently. Keep the hero, surfaces and captions stationary, including the product screenshots in touch and reduced-motion modes.
+
 - HomePro workspace validates AI and cross-panel flows. Leep Ring validates hierarchy, chart decisions and health-data redaction. Cleaning Group validates parent and service architecture, ownership per site, reusable components, quote flows and site-level outcomes. Inspect approved Figma links when provided. Confirm Cleaning Group contributions with Naman before drafting.
 
 ## Design system and homepage styling
+
+### M04 reference-led revision
+
+The owner approved a refinement to the M04 layout. On desktop, use a 68vw rail capped at 1280px. Set the main name to weight 400. The homepage opens with a non-sticky availability link to Contact. The desktop navigation is 36px tall, with 12px Geist labels at weight 450 and lowercase 12px Geist Mono keycaps at weight 500. Position interpolates linearly from its grid-aligned origin to a centred position 10px below the viewport top. Progress runs from page top to the measured hero bottom and reverses with scrolling. Reduced motion keeps the navigation left-aligned and sticky.
+
+Each navigation item has a stable hit area and a magnetic inner visual. On mouse or pen hover, its grey background, label and keycap translate together up to 4px horizontally and 3px vertically. Other items stay put, with the active item white when idle. The inner visual returns in 175ms. Touch and reduced motion keep translation disabled, and keyboard focus remains visible.
+
+The homepage has a 19-tick desktop ruler that tracks actual document progress and uses the existing Lenis instance for jumps. Each tick shows its section name on hover or keyboard focus. The navigation reads the hero boundary even when a large scroll skips the boundary between frames. The H, W and C shortcuts accept unmodified letters by default, with the legacy Alt + Shift chords retained. The ? control opens the guide and a locally remembered single-letter preference. Skip editable fields, composition and repeated keystrokes.
+
+The owner rejected the first M04 layout. Use the seven captures in the M04 resource ZIP as the visual baseline for the professional homepage. This supersedes the wider split hero and text-led rows in the original layout handoff below. The reference establishes proportions and rhythm. Use Naman's approved copy, distorted portrait, Geist and Geist Mono, and the project's contrast-tested red. Keep the reference screenshots and third-party work out of published assets.
+
+- Center the homepage on an approximately 1128px desktop rail, with faint inner and outer vertical guides, an off-white surface and thin horizontal section rules. Use a compact left-aligned keycap nav that docks centrally on desktop scroll. Keys use Alt + Shift with H, W or C. Standard links work independently.
+- Place the transparent portrait above the compact name and role band. Keep the introduction, the sourced 10-project highlight and the Selected Work link directly below it. At small widths, stack the identity and allow the rail and its contents to reflow.
+- Give project entries a roughly one-sixth desktop title rail and a wide cover and caption column. Preserve reserved cover space until cleared images are available. Use the project names where the capture uses years, since project dates are pending. Only link to released studies.
+- Use the Experience capture's compact employer, role, dotted leader and date row. Keep the confirmed role visible and use a native disclosure for scope. Use ruled ticket-style credentials, grouped skills, and a compact contact footer. The ZIP does not include dedicated Education, Skills or Contact captures.
+- Keep mascot, radio, music, visitors, guestbook and the other future features outside M04. Screenshots and the comparison accompany the visual review. Hold M05 until the owner approves this revision.
+
 
 White Swiss editorial. Use a consistent baseline, visible alignment, thin rules and relatively flat surfaces. Use physical treatments where they clarify the content, such as an education ticket or a guestbook receipt. Intimate object details belong in their own sections.
 
@@ -166,6 +192,8 @@ Suggested paths: `src/app` for routes, `src/components/ui` for primitives, `src/
 
 Server components render reading paths and metadata. Small client components own navigation enhancement, disclosures, audio controls or playable canvases. Share only the minimal global preferences and audio focus state. Keep ephemeral state local, and persist approved preferences with safe defaults if storage is blocked. Use responsive optimized image sizes, explicit image dimensions, Geist font subsets and local assets when possible. Lazy load optional feature bundles, iframe, audio and GPU assets on the relevant route and explicit activity. Add per-feature fallback UI for blocked requests and rendering failure.
 
+Generate WebP deliveries from approved master assets where suitable. Preserve the full frame, transparency and readable UI details. Keep optimized WebPs and SVGs when they already meet the visual requirements. Give image slots dimensions before loading, derive explicit responsive sizes from the layout, and preload only the primary case-study hero. Avoid lazy `sizes="auto"` until Chromium releases detached routes reliably in the navigation stress test. Share approved artwork across placements and use content-hashed imports or versioned filenames for cache invalidation.
+
 Setup uses ESLint CLI, TypeScript and a single Playwright smoke check when practical. Keep a lockfile and pin Node in local and CI settings. Add tests to the smallest relevant layer when a requirement calls for them. CI installs from the lockfile and runs lint, typecheck, tests and production build. Preview builds use approved content and isolated credentials only. Connect Vercel after owner approval, verify preview visibility, smoke test, then promote production with owner approval. Roll back by redeploying the previous known-good version. Verify migration compatibility separately from application rollback.
 
 ## Backend proposal
@@ -202,14 +230,16 @@ For P0, use build-time inclusion or a small typed release configuration for navi
 
 ## Global interactions and release gates
 
+The owner approved Lenis for subtle desktop wheel and trackpad easing. Mount one root instance and keep touch scrolling, reduced-motion wheel input, keyboard scrolling, fragment focus and browser history restoration native. Keep the existing sticky-header offsets on fragment targets.
+
 Default states are static and audio is off. Use the design-system motion tokens. Verify each feature with keyboard, touch, reduced motion, 320px viewport and missing dependencies. Keep overlays within safe-area insets and out of the reading and focus paths. On small displays show fewer optional controls and allow dismissal.
 
 | ID / feature | Trigger, states and reset | Accessibility, mobile and acceptance |
 |---|---|---|
-| INT-101 Navigation | Single nav starts left in hero. Sentinel beyond introduction toggles centered floating style with 180–240ms movement and small threshold hysteresis. Backscroll restores it. Preserve DOM node/focus. | Mobile uses compact sticky nav or accessible disclosure when links wrap. Reduced motion applies immediate state. Skip link and anchors land below sticky content. |
+| INT-101 Navigation | Single nav starts left in hero. Interpolate both axes from actual scroll progress as the hero passes. Hold the centred position after the hero exits. Backscroll continuously reverses the movement. Preserve DOM node and focus. | Mobile uses compact sticky nav or accessible disclosure when links wrap. Reduced motion keeps a stable left-aligned position. Skip link and anchors land below sticky content. |
 | INT-102 Shortcuts | Directory opened from named button. Optional single keys H/W/R after consent for Home/Work/Résumé, with visible keycaps on wide screens. Allow disable and remap if useful. | Globally ignore modifier chords, composition, repeats, inputs/contenteditable, active dialogs and games. Jam owns keys only while its playing surface is focused. Escape closes the active layer. Ordinary links work throughout. |
 | INT-103 Ruler | Active section follows measured reading position using Intersection Observer with sticky offset and stable tie-break. Named anchors allow jumps. | Use a labelled nav when interactive, decorative display otherwise. Mobile can omit it. Verify direct deep links, back navigation and zoom. |
-| INT-104 Blur | Apply soft fading treatment to peripheral areas when overflow exists. At boundaries and on short pages it clears. | Keep outside text, focus outlines and controls with pointer-events disabled. Use a static fade or omit for reduced motion, small viewports or slow devices. |
+| INT-104 Blur | Use three masked backdrop-filter bands at each viewport edge. Desktop uses 80px top / 12px max blur and 64px bottom / 10px max. Mobile uses 48px / 7px and 44px / 6px, plus safe-area insets. Fade the top in as scrolling starts and the bottom out approaching the footer. | Decorative overlays sit beneath navigation and ruler, ignore pointer events, and clear for keyboard focus in content. Disable the effect with reduced motion or when backdrop filtering or masks are unavailable. |
 | INT-105 Portrait eyes | Fine-pointer movement relative to portrait, bounded displacement. Reset on leave/blur. | Static on touch and reduced motion. No global pointer tracking or loading blocker. Coalesce updates per frame while near portrait. |
 | INT-106 Photos | Optional bounded drag offsets while gallery active. Reset control restores positions. | Tap/click opens a photo detail if implemented. Give buttons for move/reset where position matters. Preserve scrolling, captions and DOM order. Use static stack under reduced motion. |
 | INT-107 Route transitions | Optional 120–180ms visual polish after navigation starts. Standard route loading anchors and history remain intact. | Move focus appropriately on navigation, keep browser back behavior, skip animation for reduced motion. |
@@ -266,6 +296,8 @@ Exact red shades and layouts need browser and contrast review. Photos, playable 
 
 - 2026-12-13 · DEC-16. 24/7 Cleaning Group replaces the standalone fleet washing case as the third P0 feature. M07 is now 24/7 Cleaning Group and its proposed route is `/work/cleaning-group`. Fleet washing is one service in the ecosystem. Ownership and outcome evidence will be verified site by site.
 
+- 2026-12-13 · M04 handoff approved the supplied distorted portrait as the default at every viewport and motion preference. At this checkpoint, Work and Contact use homepage anchors. Project rows use the supplied summaries while publishable covers and case links are pending.
+
 ## Delivery roadmap
 
 1. Review the five master files and choose the repo. Start gathering approved public résumé, contact and case source materials in parallel.
@@ -289,7 +321,9 @@ Evidence: Matthew Trent's public page text and the 14 supplied desktop captures 
 
 [Matthew Trent public portfolio](https://matthewtrent.me/)
 
-## Homepage layout handoff
+## Original homepage layout handoff
+
+The M04 reference-led revision above governs the homepage where these starter values differ.
 
 - At 1024px and wider, align the 12-column grid with 48px minimum desktop gutters and a 1200px cap. Hero uses roughly 7 columns for copy and 4 for a portrait or a quiet empty area. An empty area collapses gracefully without the asset. Keep the portrait in a restrained square crop and use a purpose-made responsive export. Start at 320–440 CSS px wide. Do not derive the pixel variant from the reference artwork.
 - Use a 64–96px desktop rhythm between principal sections, 40–64px on mobile. Keep spacing between heading and its first item tighter than the section gap. Within selected work use three ordered editorial rows, each with a project label, concise summary and approved cover if available. Favor image/text across the grid over repeated boxed cards. On tablet reduce to 8 columns and stack when text or images get cramped. Below 640px follow the 4-column grid, 20px gutters and single-column content order.

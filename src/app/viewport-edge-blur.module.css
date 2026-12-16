@@ -1,0 +1,60 @@
+.edge {
+  --edge-strength: 0;
+  display: none;
+  position: fixed;
+  z-index: 1;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.top {
+  --edge-direction: to bottom;
+  --edge-blur: 12px;
+  inset-block-start: 0;
+  block-size: calc(80px + env(safe-area-inset-top, 0px));
+}
+
+.bottom {
+  --edge-direction: to top;
+  --edge-blur: 10px;
+  inset-block-end: 0;
+  block-size: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+.edge > span {
+  position: absolute;
+  inset-inline: 0;
+  block-size: var(--band-height);
+  -webkit-backdrop-filter: blur(var(--band-blur));
+  backdrop-filter: blur(var(--band-blur));
+  /* Mask each band so its filter can sample the page behind it. */
+  mask-image: linear-gradient(var(--edge-direction), rgb(0 0 0 / var(--edge-strength)), transparent);
+}
+
+.top > span { inset-block-start: 0; }
+.bottom > span { inset-block-end: 0; }
+.edge > span:nth-child(1) { --band-height: 100%; --band-blur: calc(var(--edge-blur) * .25); }
+.edge > span:nth-child(2) { --band-height: 68%; --band-blur: calc(var(--edge-blur) * .55); }
+.edge > span:nth-child(3) { --band-height: 38%; --band-blur: var(--edge-blur); }
+
+@supports (mask-image: linear-gradient(black, transparent)) and
+  ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-motion: no-preference) {
+    .edge { display: block; }
+    /* Keep the page clear when keyboard focus moves to content under an edge. */
+    body:has(main:focus-visible, main :focus-visible, footer:focus-visible, footer :focus-visible) .edge {
+      visibility: hidden;
+    }
+  }
+}
+
+@media (max-width: 40rem) {
+  .top {
+    --edge-blur: 7px;
+    block-size: calc(48px + env(safe-area-inset-top, 0px));
+  }
+  .bottom {
+    --edge-blur: 6px;
+    block-size: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+}
