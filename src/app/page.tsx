@@ -4,26 +4,63 @@ import Link from "next/link";
 import editorial from "../styles/editorial.module.css";
 import styles from "./home.module.css";
 import homeProHero from "../assets/homepro-hero.webp";
+import leepCover from "../assets/leep-cover.webp";
+import { ExperienceRows, Interests } from "./home-details";
+import ToolIcons, { projectTools } from "./home-tools";
 
-const selectedWork: readonly {
-  name: string;
-  summary: string;
-  caseStudy?: { href: string; cover: typeof homeProHero };
-}[] = [
+const selectedWork = [
   {
     name: "HomePro",
-    summary: "AI-assisted service booking across customer, provider and admin tools, with flows for one-time and recurring services.",
-    caseStudy: { href: "/work/homepro", cover: homeProHero },
+    title: "HomePro: Rethinking home services through one connected ecosystem.",
+    summary: "Designed an AI-powered home services ecosystem spanning customer and service provider apps, supported by an admin dashboard.",
+    year: "2026",
+    cover: homeProHero,
+    coverAlt: "HomePro customer and provider apps alongside the admin dashboard",
+    app: "https://play.google.com/store/apps/details?id=com.dow.homeprouser",
+    href: "/work/homepro",
+    tools: projectTools,
+    timeline: "March — May 2026",
   },
   {
     name: "Leep Ring",
-    summary: "Smart-ring home and vitals redesign focused on making sleep, heart and activity data easier to read.",
+    summary: "Redesigning a smart-ring companion app to make everyday health data more personal, accessible and meaningful.",
+    cover: leepCover,
+    coverAlt: "A smart ring frames a phone showing the Leep app against a white background",
+    href: "/work/leep-ring",
+  },
+  { name: "24/7 Cleaning Group", summary: "A UK cleaning group project spanning the parent site, fleet, pressure and truck washing sites, and a CRM. The case focuses on reusable design and quotation journeys." },
+] as const;
+
+const education = [
+  {
+    institution: "Aryaman Vikram Birla Institute of Learning",
+    qualification: "Haldwani, India",
+    dates: "2014 — 2021",
+    result: "79.8%",
+    bullets: ["Physics, Chemistry & Mathematics (PCM)"],
   },
   {
-    name: "24/7 Cleaning Group",
-    summary: "A UK cleaning group project spanning the parent site, fleet, pressure and truck washing sites, and a CRM. The case focuses on reusable design and quotation journeys.",
+    institution: "Chandigarh University",
+    qualification: "Computer Science & Engineering",
+    dates: "2022 — 2026",
+    result: "7.37 CGPA",
+    bullets: [
+      "2020 & 2022 Inter-house Football Winner",
+      "2023 Battle of the Bands Winner — IIT Ropar",
+      "2024 Inter-house Football Competition Winner",
+      "2024 CU Fest Battle of the Bands Winner",
+    ],
   },
-];
+  {
+    institution: "Google",
+    qualification: "UX Design Professional Certificate",
+    dates: "August 12, 2025",
+    result: "Professional Certificate",
+    bullets: ["UX research", "Wireframing", "Prototyping", "Usability testing"],
+    platform: "Coursera",
+    href: "https://coursera.org/verify/professional-cert/K6H5GZVCBHNW",
+  },
+] as const;
 
 const contactProfiles = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/naman-mehta21/" },
@@ -64,77 +101,80 @@ export default function HomePage() {
         </section>
 
         <section id="work" aria-labelledby="work-title" className={styles.section} tabIndex={-1}>
-          <h2 id="work-title" className={styles.sectionTitle}>Selected work</h2>
+          <h2 id="work-title" className={styles.sectionTitle}>Featured Projects</h2>
           <ul className={styles.projects} role="list">
-            {selectedWork.map(({ name, summary, caseStudy }) => {
-              const content = (
-                <>
-                  <div className={styles.projectRail}>
-                    <h3>{name}</h3>
-                  </div>
-                  <div className={styles.projectMedia} aria-hidden="true">
-                    {caseStudy && (
-                      <Image
-                        className={styles.projectCover}
-                        src={caseStudy.cover}
-                        alt=""
-                        fill
-                        sizes="(min-width: 64rem) calc((min(68vw, 1280px) - 2px) * 5 / 6 - 2px), (min-width: 40rem) calc((100vw - 66px) * 5 / 6 - 2px), calc(100vw - 44px)"
-                      />
+            {selectedWork.map(project => (
+              <li key={project.name} className={styles.projectRow}>
+                <article className={"cover" in project ? styles.project : undefined}>
+                  {"cover" in project && (
+                    <>
+                      {"year" in project
+                        ? <time className={styles.projectRail} dateTime={project.year}>{project.year}</time>
+                        : <span className={styles.projectRail} aria-hidden="true">{project.name}</span>}
+                      <div className={styles.projectMedia}>
+                        <Image className={styles.projectCover} src={project.cover} alt={project.coverAlt} fill
+                          sizes="(min-width: 64rem) calc((min(68vw, 1280px) - 2px) * 5 / 6 - 2px), (min-width: 40rem) calc((100vw - 66px) * 5 / 6 - 2px), calc(100vw - 44px)" />
+                      </div>
+                    </>
+                  )}
+                  <div className={styles.projectCaption}>
+                    <h3>{"title" in project ? project.title : project.name}</h3>
+                    <p>{project.summary}</p>
+                    {"href" in project && (
+                      <div className={styles.projectLinks}>
+                        {"app" in project && (
+                          <>
+                            <a className={styles.inlineLink} href={project.app} target="_blank" rel="noopener noreferrer">View app <span aria-hidden="true">↗</span></a>
+                            <span aria-hidden="true">/</span>
+                          </>
+                        )}
+                        <Link className={`${styles.inlineLink} ${"app" in project ? "" : styles.coverLink}`} href={project.href}
+                          aria-label={`View case study: ${project.name}`} prefetch={false}>View case study <span aria-hidden="true">↗</span></Link>
+                      </div>
                     )}
                   </div>
-                  <p className={styles.projectCaption}>{summary}</p>
-                </>
-              );
-
-              return (
-                <li key={name} className={styles.projectRow}>
-                  <article>
-                    {caseStudy ? (
-                      <Link href={caseStudy.href} prefetch={false} className={`${styles.project} ${styles.projectLink}`} aria-label={`${name} case study`}>
-                        {content}
-                      </Link>
-                    ) : (
-                      <div className={styles.project}>{content}</div>
-                    )}
-                  </article>
-                </li>
-              );
-            })}
+                  {"tools" in project && <div className={styles.projectMeta}><ToolIcons tools={project.tools} /><span>{project.timeline}</span></div>}
+                </article>
+              </li>
+            ))}
           </ul>
         </section>
 
         <section aria-labelledby="experience-title" className={styles.section}>
           <h2 id="experience-title" className={styles.sectionTitle}>Experience</h2>
-          <details className={styles.experience}>
-            <summary>
-              <span className={styles.experienceName}>
-                <strong>DesignOWeb</strong> <span>UX Designer</span>
-              </span>
-              <span className={styles.leader} aria-hidden="true" />
-              <span className={styles.date}><time dateTime="2026-02">Feb 2026</time> – present</span>
-              <span className={styles.disclosureIcon} aria-hidden="true" />
-            </summary>
-            <p>Contributed to 10 delivered projects across apps, websites and CRM tools.</p>
-          </details>
+          <ExperienceRows />
         </section>
 
         <section aria-labelledby="education-title" className={styles.section}>
-          <h2 id="education-title" className={styles.sectionTitle}>Education</h2>
+          <h2 id="education-title" className={styles.sectionTitle}>Education <span className={styles.muted}>&amp; Areas of Interest</span></h2>
           <ul className={styles.tickets} role="list">
-            <li className={styles.ticket}>
-              <div>
-                <h3>B.E. Computer Science &amp; Engineering</h3>
-                <p>Chandigarh University</p>
-              </div>
-              <span className={editorial.meta}><time dateTime="2026">2026</time></span>
-            </li>
-            <li className={styles.ticket}>
-              <div>
-                <h3>Google UX Design Professional Certificate</h3>
-              </div>
-            </li>
+            {education.map(item => (
+              <li key={item.institution} className={styles.ticket}>
+                <article className={styles.ticketPaper}>
+                  <div className={styles.ticketStock}>
+                    <header>
+                      <h3>{item.institution}{"platform" in item ? (
+                        <span className={styles.muted}> · {item.platform} <Image className={styles.ticketBadge} src="/media/education/coursera.svg" width={15} height={15} alt="" unoptimized /></span>
+                      ) : (
+                        <> <Image className={styles.ticketBadge} src="/media/education/india.svg" width={18} height={12} alt="India" unoptimized /></>
+                      )}</h3>
+                      <p>{item.qualification}</p>
+                      <p>{item.dates}</p>
+                    </header>
+                    <div className={styles.ticketDetails}>
+                      <strong>{item.result}</strong>
+                      <ul className={styles.ticketBullets} role="list">
+                        {item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}
+                      </ul>
+                      {"href" in item && <a className={styles.inlineLink} href={item.href} target="_blank" rel="noopener noreferrer">Verify certificate <span aria-hidden="true">↗</span></a>}
+                      <span className={styles.barcode} aria-hidden="true" />
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
           </ul>
+          <Interests />
         </section>
 
         <section aria-labelledby="skills-title" className={styles.section}>

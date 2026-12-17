@@ -54,7 +54,7 @@ export default function SiteNavigation() {
   const isHome = pathname === "/";
   const currentHash = isHome
     ? (activeHash === "#main-content" ? "" : activeHash)
-    : pathname === "/work/homepro" ? "#work" : undefined;
+    : pathname.startsWith("/work/") ? "#work" : undefined;
 
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>("#home-hero, [data-nav-scroll-boundary]");

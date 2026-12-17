@@ -1,0 +1,18 @@
+export const leepMedia = {
+  product: [1920, 949],
+  "home-before": [750, 1790],
+  "home-score-detail": [750, 1434],
+  "home-exploration": [804, 1790],
+  "home-refined": [804, 1782],
+  "vitals-overview": [804, 1256],
+  "vitals-heart-rate": [804, 1116],
+  "vitals-other-metrics": [804, 1114],
+  "sleep-overview": [804, 2252],
+  "sleep-restorative": [804, 1216],
+  "sleep-rest-trends": [748, 824],
+  "sleep-steady-nights": [804, 2122],
+  "sleep-window": [804, 1926],
+  "activity-overview": [804, 1392],
+  "activity-movement": [804, 1922],
+  "activity-heart-rate-zones": [804, 1924],
+} as const;

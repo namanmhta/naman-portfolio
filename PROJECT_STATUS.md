@@ -1,8 +1,30 @@
-# Project status · 2026-12-13
+# Project status · 2026-12-17
 
-**Current checkpoint: M04 is approved. M05 HomePro implementation is complete for the v0.5.0 checkpoint, subject to final verification. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
+**M04 is approved. M05 HomePro is complete for the v0.5.0 checkpoint. M06 Leep Ring is ready for private review. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
+
+## M06 Leep Ring private review
+
+- CASE-002, HOME-005 and NAV-001. Added the static Leep Ring case at `/work/leep-ring`, linked its supplied white cover from Featured Projects, and kept Work selected on case routes. Both project covers and case heroes use 16:9. The case reuses the HomePro editorial rail, chapter index, shared exhibit interactions and root navigation. The existing homepage refinements remain in the working tree.
+- The [case handoff](case-studies/LEEP_RING.md) records what went live, what each supplied frame shows, the actual crops and bytes, and the limitations of the store feedback. The review originals, private prototype and source files stay outside the site and repository. Cloud egress blocked verification of the optional product website, so the case has no external product link.
+- `npm run lint`, `npm run typecheck` and `npm run build` passed with Node 24.22.3 and npm 11.19.1. Next.js 16.5.1 prerendered the homepage, HomePro and Leep Ring. Production Chromium checked 320, 390, 768, 1024, 1440 and 1920px. It found no horizontal overflow or exhibit load failures. The case used one image preload and 16 lazy images. The measured layout-shift score was 0–0.012 during the smoke passes. At 390px/DPR 2 the full-case scroll transferred approximately 482 kB of optimized images. At 1440px/DPR 1 it transferred approximately 246 kB.
+- In isolated local loads, the hero was requested once and was the largest contentful paint at 292 ms at 390px and 276 ms at 1440px. The responsive hero responses were 11.9 kB and 17.6 kB respectively. These are local production-server samples, with no simulated WAN latency.
+- Keyboard focus, skip link, direct chapter hashes, desktop chapter ruler, mobile chapter taps and reduced-motion feedback passed. The navigation retained its hover response, moved halfway to centre halfway through the hero and returned to its starting position on reverse scroll. The on-page text and accent ratios against the case background are 5.54:1 or greater. The separate chapter tick tone meets 3:1 against that background.
+- In one production run, Leep → Home with H took 74 ms from input to visible heading. The return by navbar click after 305 seconds idle took 70 ms. Home → Leep by case link took 121 ms. The nav stayed mounted, history restored within one pixel, and the run started one document request. This run did not reproduce the previously reported delay.
+- Three additional visible Chromium pages remained on Leep for 180 seconds on the final build. From input to visible destination heading, H took 102 ms, Work click took 108 ms and C took 139 ms. All three reached the expected URL without a new document request or navigation remount. Responsive and touch coverage used Chromium emulation. Safari, Firefox, physical mobile hardware and authenticated Cloud-edge access were not verified.
+- **P3 / M09**. Chromium requests `/favicon.ico` and receives 404 on all three routes because `src/app/` has no site icon. The missing icon has no effect on navigation or case media. Set approved favicon artwork as App Router icon metadata during launch QA.
+- Owner visual approval and separate public-release clearance remain pending. Verify the optional product destination, precise app-version and feature chronology, and publication scope before M10. Those checks do not block private visual review.
 
 ## v0.5.0 HomePro checkpoint
+
+### Homepage refinement awaiting review
+
+- Education ticket follow-up adds the owner-supplied Chandigarh University dates and achievements for private review. Verify achievement attribution before publication. The ticket artwork uses inset microprint, masked semicircular perforations, and aligned decorative barcodes. The India flag is adapted from Flag Icons and the Coursera mark is from Simple Icons. Existing hover transforms, timing and stacking remain in place. The official Jitter asset is still pending because the source endpoints were inaccessible from this environment.
+
+- HOME-005, HOME-006 and HOME-007. Implemented the HomePro year rail, approved artwork and headline, inline project actions, tool marks and contribution dates. At that checkpoint Leep Ring and 24/7 Cleaning Group were text-only.
+- Added separate Designoweb roles and the three education tickets. The full-time April 2026 start is provisional. Chandigarh University uses the verified degree and batch, with the owner-confirmed 7.37 CGPA. Start date and achievement bullets await source confirmation. Google certificate completion and the verification URL come from the supplied Coursera PDF.
+- Added CSS-only ticket and marquee motion, keyboard and touch expansion, and visible-only marquee playback with a pause control and a static reduced-motion view. Tool SVGs are local. Figma artwork is from Devicon, and the OpenAI, Claude and Canva marks are from Simple Icons. Jitter is pending an approved source asset. The supplied Play Store, Designoweb and Coursera URLs are linked, but the cloud proxy prevented end-to-end destination checks.
+- Owner review of the homepage refinement is pending. CONTENT.md and MASTER_SPEC.md will carry the approved homepage decisions after review.
+- Production Chromium verified widths of 320, 390, 768, 1024 and 1440px without horizontal overflow, including single-row experience expansion, keyboard focus, touch, reduced motion, ticket lift, marquee pause and client-side HomePro navigation. The transition after 180 seconds of homepage inactivity took 177ms in one local run. A separate simulated 301-second cache-age check took 142ms after the background prefetch had refreshed.
 
 - Lint, typecheck and production build passed. Chromium smoke checks covered desktop and mobile navigation, history, scroll, keyboard shortcuts, reduced motion, Data Saver and direct hashes. Verified all 31 tracked WebP files and checked staged paths and text for credential patterns, private source archives and generated output. Final hosted review and public deployment remain pending.
 
@@ -138,9 +160,9 @@ Track milestones independently. Prior roadmap baseline is 1/10 completed by coun
 | M01 | Creative direction | Approved |
 | M02 | Master documentation | Research and five documents delivered, pending owner review |
 | M03 | Verified repo foundation | Verified locally, ready for review |
-| M04 | Professional homepage | Reference-led revision awaiting owner visual approval |
+| M04 | Professional homepage | Approved. Later education refinements await review. |
 | M05 | HomePro | Updated artwork and layout corrections verified, awaiting private owner review |
-| M06 | Leep Ring | Pending dedicated workspace and clearance |
+| M06 | Leep Ring | Ready for private owner review. Public clearance pending. |
 | M07 | 24/7 Cleaning Group | Pending Figma links, ownership, evidence and clearance |
 | M08 | Résumé, contact and navigation | Pending |
 | M09 | Launch QA | Pending |

@@ -155,7 +155,7 @@
     content: "";
     inline-size: 20px;
     block-size: 2px;
-    background: #929292;
+    background: var(--chapter-tick-color, #929292);
   }
   .chapterRuler a[aria-current]::before { background: var(--color-accent); }
   .chapterRuler .chapterNumber { display: none; }
