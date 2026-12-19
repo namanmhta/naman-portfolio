@@ -29,7 +29,7 @@
   width: fit-content;
   max-width: 100%;
   gap: 2px;
-  padding: 2px;
+  padding: 2px 8px;
   background: #ececeb;
   border: var(--rule-width) solid var(--page-line);
   border-radius: 0.625rem;
@@ -66,6 +66,7 @@
 .nav :where(a[aria-current]) > .navVisual {
   border-color: var(--page-line);
   background: var(--color-canvas);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 4%);
 }
 
 .nav [data-magnetic-hover] > .navVisual,
@@ -184,7 +185,7 @@
     display: grid;
     align-items: center;
     inline-size: 44px;
-    block-size: clamp(10px, 2.3dvh, 18px);
+    block-size: var(--ruler-step);
     padding: 0 8px;
     border: 0;
     background: transparent;
@@ -193,37 +194,16 @@
 
   .ruler button::before {
     content: "";
-    inline-size: 22px;
-    block-size: 2px;
+    --ruler-rest: 22;
     background: #b7b7b7;
   }
 
   .ruler button[aria-current]::before {
-    inline-size: 26px;
+    --ruler-rest: 26;
     background: var(--color-accent);
   }
 
-  .ruler button:hover::before,
-  .ruler button:focus-visible::before {
-    inline-size: 32px;
-  }
 
-  .rulerLabel {
-    position: absolute;
-    inset-inline-start: 100%;
-    inset-block-start: 50%;
-    transform: translateY(-50%);
-    padding-inline-start: 4px;
-    color: var(--color-text);
-    font: 500 13px/1.2 var(--font-body);
-    white-space: nowrap;
-    visibility: hidden;
-  }
-
-  .ruler button:hover .rulerLabel,
-  .ruler button:focus-visible .rulerLabel {
-    visibility: visible;
-  }
 }
 
 @media (max-width: 63.999rem), (pointer: coarse) {

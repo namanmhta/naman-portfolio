@@ -2,6 +2,8 @@
 
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
+import { playInterfaceClick } from "./interface-sound";
+import { rulerProximity } from "./ruler-proximity";
 import styles from "./shell.module.css";
 
 const lastTick = 18;
@@ -62,9 +64,10 @@ export default function ScrollRuler() {
 
   if (!sections.length) return null;
   return (
-    <div className={styles.ruler} role="group" aria-label="Scroll progress">
+    <div data-peel-source="ruler" className={styles.ruler} role="group" aria-label="Scroll progress" {...rulerProximity}>
       {ticks.map(tick => (
-        <button key={tick} type="button" ref={element => { buttons.current[tick] = element; }}
+        <button data-ruler-tick key={tick} type="button" ref={element => { buttons.current[tick] = element; }}
+          data-tooltip={sections[tick]}
           aria-label={`Scroll to ${Math.round(100 * tick / lastTick)}% · ${sections[tick]}`}
           aria-current={active === tick ? "true" : undefined}
           tabIndex={active === tick ? 0 : -1} onClick={() => jump(tick)}
@@ -77,10 +80,9 @@ export default function ScrollRuler() {
             else return;
             event.preventDefault();
             buttons.current[next]?.focus({ preventScroll: true });
+            if (next !== tick) playInterfaceClick();
             jump(next);
-          }}>
-          <span className={styles.rulerLabel} aria-hidden="true">{sections[tick]}</span>
-        </button>
+          }} />
       ))}
     </div>
   );

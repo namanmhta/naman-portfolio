@@ -21,7 +21,7 @@ Draft for owner review. Confirm employment dates, public contact details, links,
 ## Short selected-work summaries
 
 - **HomePro** · AI-assisted service booking across customer, provider and admin tools, with flows for one-time and recurring services.
-- **Leep Ring** · Redesigning a smart-ring companion app to make everyday health data more personal, accessible and meaningful. The case covers the Home, Sleep and Activity redesigns and the first dedicated Vitals overview.
+- **Leep Ring** · Redesigning a smart-ring companion app to make everyday health data more personal, accessible and meaningful. The case covers the Home, Sleep and Activity redesigns and the first dedicated Vitals overview. The Featured Projects timeline is Aug — Sept 2026. The configurable, provisional tools are Figma, ChatGPT, Claude and Jitter.
 - **24/7 Cleaning Group** · A UK cleaning group project spanning the parent site, fleet, pressure and truck washing sites, and a CRM. The case focuses on reusable design and quotation journeys.
 
 Use approved URLs and proof before adding live links, case outcomes or testimonials. Keep contact labels paired with verified public destinations. Use the intro for the homepage description with an appropriate length; case descriptions come from the approved case files.

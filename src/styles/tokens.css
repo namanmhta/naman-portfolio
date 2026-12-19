@@ -3,7 +3,11 @@
 
   --color-canvas: #fff;
   --color-surface: #f7f7f5;
-  --color-text: #171717;
+  --color-text: #080808;
+  --tooltip-surface: #080808;
+  --tooltip-highlight: #1c1c1c;
+  --tooltip-border: #303030;
+  --tooltip-text: #fff;
   --color-secondary: #444;
   --color-muted: #606060;
   --color-divider: #dfdfdb;

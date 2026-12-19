@@ -2,6 +2,7 @@
 
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { rulerProximity } from "../../ruler-proximity";
 import styles from "./editorial.module.css";
 
 export default function ChapterIndex({ chapters }: {
@@ -49,23 +50,23 @@ export default function ChapterIndex({ chapters }: {
     lenis.scrollTo(section);
   }
 
-  const links = chapters.map(({ id, label }, index) => (
+  const links = (isRuler: boolean) => chapters.map(({ id, label }, index) => (
     <li key={id}>
-      <a href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={event => jump(event, id)}>
+      <a data-ruler-tick={isRuler || undefined} data-tooltip={isRuler ? label : undefined} aria-label={isRuler ? label : undefined} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={event => jump(event, id)}>
         <span aria-hidden="true" className={styles.chapterNumber}>{String(index + 1).padStart(2, "0")}</span>
-        <span className={styles.chapterLabel}>{label}</span>
+        {!isRuler && <span className={styles.chapterLabel}>{label}</span>}
       </a>
     </li>
   ));
 
   return (
     <>
-      <nav className={styles.chapterRuler} aria-label="Case study chapters">
-        <ol role="list">{links}</ol>
+      <nav className={styles.chapterRuler} aria-label="Case study chapters" {...rulerProximity}>
+        <ol role="list">{links(true)}</ol>
       </nav>
       <details ref={menu} className={styles.chapterMenu}>
         <summary>Chapters <span>{chapters.find(chapter => chapter.id === active)?.label}</span></summary>
-        <nav aria-label="Case study chapters"><ol role="list">{links}</ol></nav>
+        <nav aria-label="Case study chapters"><ol role="list">{links(false)}</ol></nav>
       </details>
     </>
   );

@@ -1,35 +1,48 @@
+import BehindTheDesign from "./behind-the-design";
 import ScrollRuler from "./scroll-ruler";
 import Image from "next/image";
-import Link from "next/link";
 import editorial from "../styles/editorial.module.css";
 import styles from "./home.module.css";
 import homeProHero from "../assets/homepro-hero.webp";
-import leepCover from "../assets/leep-cover.webp";
+import leepHero from "../assets/leep-hero.webp";
 import { ExperienceRows, Interests } from "./home-details";
-import ToolIcons, { projectTools } from "./home-tools";
+import { projectTools } from "./home-tools";
+import ProjectCard, { type FeaturedProject } from "./project-card";
+import { projectHeroNames } from "./work/_components/project-transition";
 
 const selectedWork = [
   {
     name: "HomePro",
     title: "HomePro: Rethinking home services through one connected ecosystem.",
     summary: "Designed an AI-powered home services ecosystem spanning customer and service provider apps, supported by an admin dashboard.",
-    year: "2026",
-    cover: homeProHero,
-    coverAlt: "HomePro customer and provider apps alongside the admin dashboard",
-    app: "https://play.google.com/store/apps/details?id=com.dow.homeprouser",
-    href: "/work/homepro",
-    tools: projectTools,
-    timeline: "March — May 2026",
+    study: {
+      href: "/work/homepro",
+      heroName: projectHeroNames.homepro,
+      cover: homeProHero,
+      hero: homeProHero,
+      coverAlt: "HomePro customer and provider apps alongside the admin dashboard",
+      year: "2026",
+      app: "https://play.google.com/store/apps/details?id=com.dow.homeprouser",
+      tools: projectTools,
+      timeline: "March — May 2026",
+    },
   },
   {
     name: "Leep Ring",
     summary: "Redesigning a smart-ring companion app to make everyday health data more personal, accessible and meaningful.",
-    cover: leepCover,
-    coverAlt: "A smart ring frames a phone showing the Leep app against a white background",
-    href: "/work/leep-ring",
+    study: {
+      href: "/work/leep-ring",
+      heroName: projectHeroNames.leepRing,
+      cover: leepHero,
+      hero: leepHero,
+      coverAlt: "A smart ring frames the Leep app’s Sleep screen against a dark background",
+      app: "https://apps.apple.com/us/app/leep-ring/id6751873126",
+      tools: ["Figma", "ChatGPT", "Claude", "Jitter"],
+      timeline: "Aug — Sept 2026",
+    },
   },
   { name: "24/7 Cleaning Group", summary: "A UK cleaning group project spanning the parent site, fleet, pressure and truck washing sites, and a CRM. The case focuses on reusable design and quotation journeys." },
-] as const;
+] satisfies readonly FeaturedProject[];
 
 const education = [
   {
@@ -69,7 +82,8 @@ const contactProfiles = [
 
 export default function HomePage() {
   return (
-    <div className={styles.rail}>
+    <div data-peel-source="rail" className={styles.rail}>
+      <BehindTheDesign />
       <ScrollRuler />
       <main id="main-content" tabIndex={-1}>
         <section id="home-hero" className={styles.hero} aria-labelledby="intro-title">
@@ -105,36 +119,7 @@ export default function HomePage() {
           <ul className={styles.projects} role="list">
             {selectedWork.map(project => (
               <li key={project.name} className={styles.projectRow}>
-                <article className={"cover" in project ? styles.project : undefined}>
-                  {"cover" in project && (
-                    <>
-                      {"year" in project
-                        ? <time className={styles.projectRail} dateTime={project.year}>{project.year}</time>
-                        : <span className={styles.projectRail} aria-hidden="true">{project.name}</span>}
-                      <div className={styles.projectMedia}>
-                        <Image className={styles.projectCover} src={project.cover} alt={project.coverAlt} fill
-                          sizes="(min-width: 64rem) calc((min(68vw, 1280px) - 2px) * 5 / 6 - 2px), (min-width: 40rem) calc((100vw - 66px) * 5 / 6 - 2px), calc(100vw - 44px)" />
-                      </div>
-                    </>
-                  )}
-                  <div className={styles.projectCaption}>
-                    <h3>{"title" in project ? project.title : project.name}</h3>
-                    <p>{project.summary}</p>
-                    {"href" in project && (
-                      <div className={styles.projectLinks}>
-                        {"app" in project && (
-                          <>
-                            <a className={styles.inlineLink} href={project.app} target="_blank" rel="noopener noreferrer">View app <span aria-hidden="true">↗</span></a>
-                            <span aria-hidden="true">/</span>
-                          </>
-                        )}
-                        <Link className={`${styles.inlineLink} ${"app" in project ? "" : styles.coverLink}`} href={project.href}
-                          aria-label={`View case study: ${project.name}`} prefetch={false}>View case study <span aria-hidden="true">↗</span></Link>
-                      </div>
-                    )}
-                  </div>
-                  {"tools" in project && <div className={styles.projectMeta}><ToolIcons tools={project.tools} /><span>{project.timeline}</span></div>}
-                </article>
+                <ProjectCard {...project} />
               </li>
             ))}
           </ul>

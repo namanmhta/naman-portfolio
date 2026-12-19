@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import "lenis/dist/lenis.css";
 import "../styles/globals.css";
 import styles from "./shell.module.css";
+import InterfaceFeedback from "./interface-feedback";
 import SiteNavigation from "./site-navigation";
 import SmoothScroll from "./smooth-scroll";
 import ViewportEdgeBlur from "./viewport-edge-blur";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <SiteNavigation />
         {children}
         <ViewportEdgeBlur />
+        <InterfaceFeedback />
       </body>
     </html>
   );

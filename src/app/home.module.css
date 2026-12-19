@@ -73,10 +73,6 @@
   padding: var(--space-4) var(--page-inset) 0;
 }
 
-.introduction > p {
-  max-inline-size: 75ch;
-}
-
 .introduction > p,
 .highlights p {
   margin: 0;
@@ -139,6 +135,8 @@
 .project {
   display: grid;
   position: relative;
+  isolation: isolate;
+  cursor: pointer;
   grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
   grid-template-areas: "year cover" "year copy" "year meta";
 }
@@ -155,12 +153,16 @@
   border: 1px solid var(--page-line);
 }
 .projectCover { object-fit: contain; background: #efedf3; }
-.coverLink::after {
+.caseLink::after {
   content: "";
   position: absolute;
-  grid-area: cover;
   inset: 0;
+  z-index: 1;
 }
+.projectExternal, .projectMeta .tools li[tabindex] { position: relative; z-index: 2; }
+.projectMeta .tools li[tabindex] { cursor: default; }
+.project:hover .caseLink { color: var(--color-accent); }
+.project .caseLink:active { color: var(--color-accent-active); }
 .projectCaption { grid-area: copy; padding: var(--space-3) var(--page-inset); }
 .projectCaption h3, .ticket h3 { margin: 0; font-size: 1em; font-weight: 550; }
 .projectCaption p, .ticket p { margin: var(--space-1) 0 0; color: var(--color-muted); }
@@ -198,21 +200,7 @@
 }
 .tools li { position: relative; }
 .tools img { display: block; }
-.tools li span {
-  position: absolute;
-  z-index: 3;
-  inset-block-end: 100%;
-  inset-inline-start: 0;
-  padding: 2px 5px;
-  background: var(--color-text);
-  color: var(--color-canvas);
-  white-space: nowrap;
-  font-size: .75rem;
-  visibility: hidden;
-  pointer-events: none;
-}
-.tools li:is(:hover,:focus-visible) span { visibility: visible; }
-
+.toolName { font-size: var(--type-meta); }
 .experience { border-block-end: 1px solid var(--page-line); }
 .experienceToggle {
   display: flex;

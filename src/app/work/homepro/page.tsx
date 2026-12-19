@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ProjectHero from "../_components/project-hero";
+import { projectHeroNames } from "../_components/project-transition";
 import Link from "next/link";
 import ChapterIndex from "../_components/chapter-index";
 import { CaseSection, Exhibit, Subheading } from "../_components/editorial";
@@ -43,7 +44,6 @@ function exhibitSizes(columns: number, isPhone = false) {
   });
 }
 
-const wide = railSizes(rail => `calc(${rail})`);
 const single = exhibitSizes(1);
 const split = exhibitSizes(2);
 const phone = exhibitSizes(3, true);
@@ -86,15 +86,14 @@ const issueReview = {
 export default function HomeProStudy() {
   return (
     <main className={styles.study} id="main-content" tabIndex={-1}>
-      <header className={styles.hero} data-nav-scroll-boundary>
+      <header className={editorial.hero} data-nav-scroll-boundary>
         <p className={editorial.eyebrow}>HomePro · AI-powered service marketplace</p>
-        <h1 className={styles.heroTitle}>Rethinking home services through one connected ecosystem.</h1>
-        <Image
+        <h1 className={editorial.heroTitle} data-project-heading>Rethinking home services through one connected ecosystem.</h1>
+        <ProjectHero
+          name={projectHeroNames.homepro}
           className={styles.heroImage}
           src={homeProHero}
-          sizes={wide}
           alt="HomePro customer and provider apps alongside the operations dashboard"
-          preload
         />
       </header>
 

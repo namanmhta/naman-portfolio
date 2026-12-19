@@ -23,6 +23,12 @@ Consult [Apple Design](.agents/skills/apple-design/SKILL.md) when implementing o
 
 [MASTER_SPEC.md](MASTER_SPEC.md) remains the primary authority for visual identity and architecture. Use the skill to improve responsiveness, natural movement, accessibility and performance within the approved Matthew Trent-inspired Swiss editorial direction. Preserve Geist and Geist Mono, the red accent, architectural grid, content width, spacing, scroll-linked navigation, magnetic hover, progressive viewport blur, keyboard shortcuts and Lenis. Avoid adopting Liquid Glass, Apple-style layouts, unnecessary gradients or oversized components from skill examples. Invoke it explicitly as `$apple-design` when needed.
 
+## Project layout and navigation
+
+- Let short copy use the available width within the approved rail. Keep intentional reading measures for long-form text and preserve purposeful grid columns.
+- Use the shared project card for each completed case study, with one native case link stretched across the cover, project rail, title, description and non-interactive metadata. Keep external links and accessible tooltips separately operable. Use per-project metadata and verified brand marks. Identify missing assets before changing approved artwork.
+- Give every cover and case hero a stable project-specific transition name. Use the shared hero-only transition as a progressive enhancement. Route navigation, scroll restoration and interaction must work independently of animation and media readiness. Keep reduced-motion and unsupported-browser navigation immediate.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

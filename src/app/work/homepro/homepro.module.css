@@ -7,19 +7,6 @@
   overflow-wrap: anywhere;
 }
 
-.hero { padding-block-start: var(--space-6); }
-
-.heroTitle {
-  max-inline-size: 29ch;
-  margin: var(--space-3) 0 var(--space-6);
-  font-family: var(--font-body);
-  font-size: clamp(2rem, 1.25rem + 2.6vw, 3.25rem);
-  font-weight: 450;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-
 .heroImage {
   display: block;
   inline-size: 100%;
@@ -69,8 +56,6 @@
 .insight h3 { font-size: clamp(1.375rem, 1.1rem + .7vw, 1.75rem); }
 
 @media (min-width: 48rem) {
-  .hero { padding-block-start: var(--space-7); }
-  .heroTitle { margin-block-start: var(--space-4); }
   .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr); }
   .metadata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -163,8 +148,4 @@
   .audiences div + div { padding-inline-start: var(--space-4); border-inline-start: var(--rule-width) solid var(--case-rule); }
   .mapping div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .mapping dd { margin-block-start: 0; }
-}
-
-@media (min-width: 64rem) {
-  .hero { padding-block-start: var(--space-8); }
 }

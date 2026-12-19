@@ -1,5 +1,7 @@
 "use client";
 
+import { loadInterfaceSound, playInterfaceClick, setInterfaceSound } from "./interface-sound";
+
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -157,11 +159,15 @@ export default function SiteNavigation() {
     };
   }, [isHome, router]);
 
+  const [interfaceSounds, setInterfaceSounds] = useState(false);
+
   const navigateByShortcut = useEffectEvent((destination: typeof destinations[number]) => navigate(destination));
 
   useEffect(() => {
     try { singlesEnabled.current = localStorage.getItem(preferenceKey) !== "off"; }
     catch { /* Storage can be unavailable. */ }
+    const savedSound = loadInterfaceSound();
+    queueMicrotask(() => setInterfaceSounds(savedSound));
     const savedPreference = singlesEnabled.current;
     queueMicrotask(() => setShortcutsEnabled(savedPreference));
 
@@ -172,6 +178,7 @@ export default function SiteNavigation() {
       if (guide.current?.open) return;
       if (event.key === "?" && !event.altKey) {
         event.preventDefault();
+        playInterfaceClick();
         guide.current?.showModal();
         return;
       }
@@ -181,6 +188,7 @@ export default function SiteNavigation() {
       const destination = destinations.find(item => item.key === key);
       if (!destination) return;
       event.preventDefault();
+      playInterfaceClick();
       navigateByShortcut(destination);
     }
     window.addEventListener("keydown", handleKey);
@@ -216,12 +224,12 @@ export default function SiteNavigation() {
   return (
     <>
       {isHome && (
-        <Link ref={banner} href="/#contact" className={styles.availability} prefetch={false}
+        <Link data-peel-source="banner" ref={banner} href="/#contact" className={styles.availability} prefetch={false}
           onNavigate={event => { event.preventDefault(); navigate(destinations[2]); }}>
           {availabilityMessage}
         </Link>
       )}
-      <header className={styles.header}>
+      <header data-peel-source="nav" className={styles.header}>
         <nav ref={nav} className={styles.nav} aria-label="Primary">
           {destinations.map(destination => (
             <Link key={destination.key} href={`/${destination.hash}`} prefetch={false}
@@ -253,6 +261,12 @@ export default function SiteNavigation() {
         </dl>
         <label><input type="checkbox" checked={shortcutsEnabled}
           onChange={event => toggleShortcuts(event.target.checked)} /> Enable single-letter shortcuts</label>
+        <label data-tooltip="Play a mechanical click on activation">
+          <input type="checkbox" data-sound-managed checked={interfaceSounds} onChange={event => {
+            setInterfaceSounds(event.target.checked);
+            setInterfaceSound(event.target.checked);
+          }} /> Interface sounds
+        </label>
         <form method="dialog"><button type="submit">Close</button></form>
       </dialog>
     </>

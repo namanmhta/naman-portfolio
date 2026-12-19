@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ProjectHero from "../_components/project-hero";
+import { projectHeroNames } from "../_components/project-transition";
 import Link from "next/link";
 import leepHero from "../../../assets/leep-hero.webp";
 import ChapterIndex from "../_components/chapter-index";
@@ -29,7 +30,6 @@ const chapters = [
 
 type Figure = { asset: keyof typeof leepMedia; title: string; alt: string; caption: string };
 
-const heroSizes = "(min-width: 64rem) calc(min(68vw, 1280px) - 24px), (min-width: 40rem) calc(100vw - 64px - 2 * clamp(8px, 1vw, 12px)), calc(100vw - 56px)";
 const productSizes = "(min-width: 64rem) calc(min(68vw, 1280px) - 24px - 2 * clamp(12px, 1.5vw, 24px)), (min-width: 40rem) calc(100vw - 64px - 2 * clamp(8px, 1vw, 12px) - 2 * clamp(12px, 1.5vw, 24px)), calc(100vw - 80px)";
 const phoneSizes = "(min-width: 30rem) 304px, min(304px, calc(100vw - 80px))";
 const chartSizes = "(min-width: 64rem) calc((min(68vw, 1280px) - 48px) / 2 - 2 * clamp(12px, 1.5vw, 24px)), (min-width: 48rem) calc((100vw - 112px) / 2 - 2 * clamp(12px, 1.5vw, 24px)), calc(100vw - 80px)";
@@ -52,13 +52,11 @@ function Figures({ items }: { items: readonly [Figure, Figure] | readonly [Figur
 export default function LeepRingStudy() {
   return (
     <main className={styles.study} id="main-content" tabIndex={-1}>
-      <header className={styles.hero} data-nav-scroll-boundary>
-        <p className={editorial.eyebrow}>SELECTED WORK / HEALTH TECHNOLOGY</p>
-        <h1>Leep Ring</h1>
-        <p className={styles.headline}>A clearer daily check‑in for smart‑ring users.</p>
-        <p className={styles.lead}>I redesigned Home, Sleep and Activity and created Leep’s first dedicated Vitals overview, helping users explore their health data through clearer information hierarchy, personalisation and meaningful daily insights.</p>
-        <Image className={styles.heroImage} src={leepHero} sizes={heroSizes}
-          alt="Leep smart ring and its companion app’s Sleep screen on a dark background" preload />
+      <header className={editorial.hero} data-nav-scroll-boundary>
+        <p className={editorial.eyebrow}>Leep Ring · Wearable health technology</p>
+        <h1 className={editorial.heroTitle} data-project-heading>Bringing a more human experience to personal health tracking.</h1>
+        <ProjectHero name={projectHeroNames.leepRing} className={styles.heroImage} src={leepHero}
+          alt="Leep smart ring and its companion app’s Sleep screen on a dark background" />
       </header>
 
       <section className={styles.overview} id="overview" tabIndex={-1} aria-labelledby="overview-title">

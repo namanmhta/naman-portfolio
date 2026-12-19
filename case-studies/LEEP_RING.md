@@ -2,7 +2,7 @@
 
 **Route** `/work/leep-ring` · Ready for owner review after verification. Public release requires separate approval.
 
-The case uses the shared editorial rail, static App Router rendering, the existing chapter index, and responsive image exhibits. The dark hero opens the study, the supplied white composition links to it from Featured Projects, and the closing links lead to Selected Work, Contact and HomePro. No project year is shown without verified dates.
+The case uses the shared editorial rail, static App Router rendering, the existing chapter index, and responsive image exhibits. The supplied dark composition opens the study and links to it from Featured Projects, and the closing links lead to Selected Work, Contact and HomePro. No project year is shown without verified dates.
 
 ## Narrative and evidence
 
@@ -24,7 +24,7 @@ The source column uses exact paths from the attached archive. Crop coordinates a
 | Source PNG | WebP | Frame | Dimensions | PNG bytes | WebP bytes |
 |---|---|---|---|---:|---:|
 | `hero 1.png` | `leep-hero.webp` | Full | 2560 × 1440 | 1,665,088 | 106,060 |
-| `hero 2.png` | `leep-cover.webp` | Full | 2560 × 1440 | 1,627,633 | 122,612 |
+| `hero 2.png` | `leep-cover.webp` (former cover) | Full | 2560 × 1440 | 1,627,633 | 122,612 |
 | `leep-ring-product.png` | `product.webp` | Full | 1920 × 949 | 682,945 | 117,860 |
 | `home/ex home.png` | `home-before.webp` | Full | 750 × 1790 | 791,795 | 81,328 |
 | `home/ex home.png` | `home-score-detail.webp` | 0, 210, 750, 1434 | 750 × 1434 | 791,795 | 66,904 |

@@ -2,33 +2,7 @@
   --chapter-tick-color: #8e8e8e;
   inline-size: calc(var(--page-rail) - 2 * var(--page-inset));
   margin-inline: auto;
-  padding-block-start: clamp(2rem, 4vw, 3rem);
   scroll-margin-block-start: 5rem;
-}
-
-.hero h1 {
-  margin: var(--space-3) 0 var(--space-2);
-  font-size: var(--type-display);
-  font-weight: 450;
-  letter-spacing: -0.05em;
-  line-height: 1.07;
-}
-
-.headline {
-  max-inline-size: 34ch;
-  margin: 0;
-  font-size: var(--type-heading);
-  font-weight: 450;
-  letter-spacing: -0.035em;
-  line-height: 1.16;
-  text-wrap: balance;
-}
-
-.lead {
-  margin: var(--space-4) 0 var(--space-6);
-  max-inline-size: var(--reading-measure);
-  color: var(--color-secondary);
-  line-height: 1.65;
 }
 
 .heroImage {
@@ -154,8 +128,4 @@
   .metadata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .categories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .split, .feedback { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 64rem) {
-  .lead { margin-block-end: var(--space-7); }
 }
