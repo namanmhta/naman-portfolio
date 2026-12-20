@@ -1,6 +1,9 @@
 export type PeelPoint = { x: number; y: number };
 
-export const rest: PeelPoint = { x: 23, y: 25 };
+export function restingCorner(width: number): PeelPoint {
+  const scale = Math.max(.56, Math.min(1, width / 720));
+  return { x: 73 * scale, y: 90 * scale };
+}
 
 const knee = .87;
 const softness = 1 - knee;

@@ -2,6 +2,32 @@
 
 **M04 is approved. M05 HomePro is complete for the v0.5.0 checkpoint. M06 Leep Ring is ready for private review. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
 
+## Portfolio branch checkpoint
+
+- The implemented routes are the homepage, HomePro and Leep Ring. This checkpoint includes the paper peel, interactive portrait and name, editorial spacing and heading hierarchy, navigation extensions and résumé preview, project navigation and lightbox, HomePro assistant exhibit, and approved interface audio.
+- The radio has interface effects and development-only Play/Pause state changes. Music playback and the Cleaning Group case-study route are pending. Public deployment and final cross-browser and physical-device review remain open.
+
+## Radio switch audio · awaiting review
+
+- The supplied 10,924-byte WAV replaces the procedural Play/Pause effect. Both activations use one full 340ms buffer at unity gain and normal speed. The radio asset is loaded and decoded once while effects are enabled, and playback stays gated on activation.
+- Chromium verified both transients on pointer Play and keyboard Pause, with one source per activation and one shared context. Scheduling took 1.9ms and 0.3ms in the instrumented run. The Misc. switch muted both activations, a reload retained the off preference, and Next still used the general click. Play/Pause state changes remain development-only.
+
+## HomePro assistant motion exhibit · awaiting review
+
+- CASE-002. Added the original 238,604-byte transparent WebM after the research findings and before the workflow subsection. The HomePro exhibit uses the shared lavender surface and a transparent still extracted from the source for reduced motion and playback failures.
+- Lint, typecheck and isolated production build passed. Chromium at 390px and 1440px verified the square layout, alpha decoding, lazy video requests, keyboard playback control, offscreen and hidden-tab pause, reduced motion and request-failure fallback.
+
+## Homepage identity · awaiting review
+
+- HOME-003. Reused the original transparent glitch portrait and the existing damped spring. The Canvas 2D disturbance tracks the pointer, restores the previous patch from a cached clean render, and stops drawing when settled. The name transition derives a four-decimal age on mouse entry using midnight IST birthday anniversaries. Its accessible name stays “Naman Mehta”.
+- Lint, typecheck, production build and birthday boundary checks passed. Chromium verified touch and reduced-motion fallbacks, size and placement at 390px, 768px, 1024px and 1440px, local pixel recovery, rapid hover, one portrait request, and zero layout shifts during interaction. The paper sketch reveal, Work shortcut and case image lightbox passed smoke checks. The short browser recording is ready for private review. Physical touch devices and other browser engines remain unverified.
+- In Chromium on the first identity build, the case heading appeared 131ms, 158ms and 131ms after keyboard activation following real idle periods of 3, 5 and 10 minutes. The final build refined only the portrait's pixel restoration and outline rendering. The final production server returned HTTP 200 for all three pages and their linked CSS and JavaScript.
+
+## Section spacing and editorial headings · awaiting review
+
+- HOME-005, HOME-006, HOME-008, HOME-009, HOME-015 and CASE-002. Chromium measured the Featured Projects reference at 24px for 390px, 768px and 1024px, and 32px for 1440px. The homepage and both implemented case studies use that spacing for headings above their content. The production comparison confirmed the same heading copy, font sizes, line heights, tracking, project dividers and chapter intro-to-content gaps. The wide overviews keep their side-by-side layout.
+- Lint, typecheck and isolated production build passed. Chromium verified the three routes at all four widths, including heading wrapping and accessible names, with no horizontal overflow or page errors. The desktop ruler, mobile chapter menu, keyboard shortcuts and lightbox passed smoke checks. Browser coverage was Chromium with mobile emulation. The Cleaning Group case study has no implemented route.
+
 ## Behind the Design · awaiting review
 
 - The revised inert SVG marks are positioned from live homepage bounds. The wireframe uses a quick pencil figure, hand-lettered name, measured empty nav boxes and rough strokes in place of other text. DOM measurements occur when preparing the reveal, and animation updates only the fold, light and clip paths.
@@ -202,7 +228,35 @@ Record actual preview, commit or test evidence for each completed milestone. P1 
 
 ## Shared tooltips and mechanical feedback
 
+- Chromium verified direct tooltip tracking, edge placement and dismissal across the homepage, HomePro and Leep Ring. Keyboard focus, reduced motion and touch retained their existing behavior. Tooltip dismissal on modal opening was verified on the earlier native-dialog probe and in the shared case study viewer.
 - The homepage design tools and scroll ruler, case-study chapter rulers, and sound preference share one black tooltip. The primary foreground token is `#080808`. Existing layout, accent, artwork, and navigation styling are preserved.
 - The keyboard shortcuts dialog includes an opt-in interface sound preference. The shared engine generates three original provisional 62ms mechanical clicks at 18% gain. It uses no sample downloads or third-party recordings and stores the preference in localStorage.
 - Lint, TypeScript and the production build passed. Production Chromium covered the homepage, HomePro and Leep Ring, including animated pointer tracking, viewport containment, focus and Escape dismissal, reduced motion, touch suppression, route navigation, sound counts, one audio context, persisted opt-in and immediate muting. Physical devices, other browser engines and acoustic quality on speakers remain unverified.
-- The current checkout has no radio implementation or playback assets. The idle-only radio tooltip and playback coexistence remain pending the radio component.
+- The miniature radio is mounted once in the root shell and retains its state across navigation. Production displays the paused controls. Development can preview the playing indicator without making a music request.
+
+## Case viewer, native cursors and activation feedback · awaiting review
+
+- Removed all four custom SVG cursors and their stylesheet. Chromium observed native scrolling and text selection, native peel grab/grabbing and no cursor asset requests on the homepage or either case study.
+- Project links give visible press and pending feedback while Next loads the case. The artwork transition no longer depends on a separate image warmup or decode. Both covers and their destination heroes select the same responsive image resource. In two local production samples per condition, median click-to-heading was 98 → 113 ms cold and 60 → 63 ms warm. Cold route requests started in 3–4 ms. The cold render time did not improve in this sample. Pressed feedback appeared within 49 ms even with a delayed route response, and both named hero transitions ran with image decoding stalled. Rapid client navigation and reduced motion passed. Across 16 route and viewer cycles the radio node stayed mounted. Chromium’s post-GC heap was 5.56 MiB after cycle 4 and 5.99 MiB after cycle 16.
+- Production Chromium returned Home after 3, 5 and 10 minutes on case routes in 162, 154 and 195 ms, respectively, without a new document. The tests used H, a navbar click and H, respectively. An extended navigation stall did not recur.
+- Chromium checked native lightbox opening, Escape, Close and backdrop dismissal, scroll and focus restoration, keyboard shortcut suspension, browser Back cleanup and repeated viewing on HomePro and Leep Ring at 1440px and 390px. The live URL stayed fixed in the viewer. Long images scroll inside the dialog. Chromium held the original for 800 ms, confirmed the loaded responsive image stayed visible, and then verified the decoded original replaced it.
+- The radio matches the approved three-control arrangement at 160 × 40px and remains fixed across routes. Chromium exercised independent magnetic feedback, the idle tooltip, development play/pause simulation and paused production rendering.
+- One shared Web Audio context plays three original procedural 62ms buffers at 18% gain, with no downloaded sound assets. Chromium verified one sound per tested activation, ordinary page clicks and touch taps, independent persistence, and silent scrolling, sustained dragging and muted clicks. The captured digital audio had a peak of −14.5 dBFS. Physical speakers and browser engines other than Chromium were outside this verification.
+- Lint, TypeScript and the production build passed in a separate project copy. The development preview retains its own output.
+
+## Approved mechanical click
+
+- The exact owner-supplied WAV is served from `public/audio/mechanical-click.wav` (146,894 bytes). It supersedes the procedural clicks. All controls use the first click from the preview at 100% gain and its original pitch.
+- Chromium captured actual Web Audio output and verified one request, one decode, one context, one sound per tested activation, persistent opt-in, and silence when disabled. The lightbox Close button computes to a 10px radius. Lint, typecheck and the isolated production build passed.
+
+## Navbar extensions and approved click · awaiting review
+
+- The navbar keeps its existing Home, Work and shortcut-guide behavior and adds the grouped Résumé, Socials and Misc. controls. Socials links to the existing Contact section, LinkedIn and the supplied Instagram account. The email copy button reports success only after the clipboard accepts the address. No functional contact form, résumé file or résumé route exists in this checkout. Résumé is disabled pending the approved asset.
+- Misc. contains the Sound effects switch. The new default is On for visitors with no saved preference. Saved opt-outs persist. The exact 106,062-byte owner-supplied WAV replaces the earlier preview, and only the radio’s central control uses a separate 84ms procedural switch. Static content stays silent.
+- Chromium verified hover handoff, outside and Escape dismissal, keyboard shortcuts, clipboard success and failure, link targets, single-row navigation at 320px, 390px and 768px, viewport bounds, and reduced motion. Captured Web Audio verified one source per tested activation, one context and WAV decode, distinct radio playback, and silence when disabled. After three minutes idle, HomePro and Leep Ring returned Home in 258ms and 217ms without reloading the document.
+
+## Targeted navbar fixes
+
+- The previous Résumé entry was disabled because the source file was missing, and the preview was not mounted. The newly supplied PDF is available through the toolbar and r. Chromium verified the centred sheet rising, retreating, reversing mid-flight and working with the docked navbar. Touch opens the PDF directly.
+- The full Email row is one magnetic copy button. Chromium verified left, centre, right and keyboard activation, the correct clipboard value and one sound on each activation. The visible question-mark button has been removed. The ? key still opens the guide.
+- Lint, TypeScript and the isolated production build passed.

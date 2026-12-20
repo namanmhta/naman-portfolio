@@ -2,7 +2,7 @@
 
 .heroTitle {
   max-inline-size: 29ch;
-  margin: var(--space-3) 0 var(--space-6);
+  margin: var(--space-3) 0 var(--section-heading-gap);
   font-family: var(--font-body);
   font-size: clamp(2rem, 1.25rem + 2.6vw, 3.25rem);
   font-weight: 450;
@@ -32,6 +32,7 @@
 }
 
 .chapterHeading { margin-block-end: clamp(1.5rem, 2.5vw, 2rem); }
+.chapterHeading:not(:has(.intro)) { margin-block-end: var(--section-heading-gap); }
 .chapterHeading > .eyebrow,
 .subheading > .eyebrow { margin-block-end: var(--space-2); }
 
@@ -52,6 +53,7 @@
   color: var(--color-secondary);
   line-height: 1.68;
 }
+.intro { margin-block-start: var(--section-heading-gap); }
 
 .subheading {
   margin-block-start: clamp(2.5rem, 5.5vw, 5rem);
@@ -100,8 +102,17 @@
   box-shadow: 0 4px 16px rgb(20 20 30 / 4.5%);
 }
 
-.imageLink { display: block; inline-size: 100%; min-inline-size: 0; border-radius: var(--case-image-radius, 1rem); }
-.imageLink[data-phone] { max-inline-size: 19rem; }
+.imageTrigger {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--case-image-radius, 1rem);
+  background: transparent;
+  cursor: zoom-in;
+}
+.imageTrigger[data-phone] { max-inline-size: 19rem; }
 .exhibit figcaption {
   padding-block-start: var(--space-3);
   font-size: 0.875rem;
@@ -113,8 +124,8 @@
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .exhibit img { transition: transform 275ms ease-out, box-shadow 275ms ease-out; }
-  .mediaSurface:has(> .imageLink:only-child):hover img,
-  .imageLink:hover img {
+  .mediaSurface:has(> .imageTrigger:only-child):hover img,
+  .mediaSurface .imageTrigger:hover img {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgb(20 20 30 / 8%);
   }

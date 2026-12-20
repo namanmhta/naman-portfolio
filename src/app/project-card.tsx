@@ -1,4 +1,4 @@
-import Image, { getImageProps, type StaticImageData } from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import ProjectLink from "./project-link";
 import ToolIcons, { type Tool } from "./home-tools";
 import styles from "./home.module.css";
@@ -12,7 +12,6 @@ export interface FeaturedProject {
     href: string;
     heroName: string;
     cover: StaticImageData;
-    hero: StaticImageData;
     coverAlt: string;
     year?: string;
     app?: string;
@@ -21,11 +20,7 @@ export interface FeaturedProject {
   };
 }
 
-const coverSizes = "(min-width: 64rem) calc((min(68vw, 1280px) - 2px) * 5 / 6 - 2px), (min-width: 40rem) calc((100vw - 66px) * 5 / 6 - 2px), calc(100vw - 44px)";
-
 export default function ProjectCard({ name, title, summary, study }: FeaturedProject) {
-  const hero = study && getImageProps({ src: study.hero, sizes: caseHeroSizes, alt: "" }).props;
-
   return (
     <article className={study ? styles.project : undefined}>
       {study && (
@@ -35,7 +30,7 @@ export default function ProjectCard({ name, title, summary, study }: FeaturedPro
             : <span className={styles.projectRail} aria-hidden="true">{name}</span>}
           <div className={styles.projectMedia}>
             <ProjectArtwork name={study.heroName}>
-              <Image className={styles.projectCover} src={study.cover} alt={study.coverAlt} fill sizes={coverSizes} />
+              <Image className={styles.projectCover} src={study.cover} alt={study.coverAlt} fill sizes={caseHeroSizes} />
             </ProjectArtwork>
           </div>
         </>
@@ -43,7 +38,7 @@ export default function ProjectCard({ name, title, summary, study }: FeaturedPro
       <div className={styles.projectCaption}>
         <h3>{title ?? name}</h3>
         <p>{summary}</p>
-        {study && hero && (
+        {study && (
           <div className={styles.projectLinks}>
             {study.app && (
               <>
@@ -51,9 +46,7 @@ export default function ProjectCard({ name, title, summary, study }: FeaturedPro
                 <span aria-hidden="true">/</span>
               </>
             )}
-            <ProjectLink className={`${styles.inlineLink} ${styles.caseLink}`} href={study.href} name={name} hero={{
-              src: hero.src, srcSet: hero.srcSet, sizes: hero.sizes,
-            }} />
+            <ProjectLink className={`${styles.inlineLink} ${styles.caseLink}`} href={study.href} name={name} />
           </div>
         )}
       </div>

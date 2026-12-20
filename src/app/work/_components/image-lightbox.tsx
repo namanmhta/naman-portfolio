@@ -1,0 +1,132 @@
+"use client";
+
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { playInterfaceClick } from "../../interface-sound";
+import styles from "./image-lightbox.module.css";
+
+type Artwork = {
+  title: string;
+  preview: string;
+  original: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+export default function ImageLightbox() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const releaseScroll = useRef<((restore: boolean) => void) | null>(null);
+  const [artwork, setArtwork] = useState<Artwork | null>(null);
+  const [fullSize, setFullSize] = useState<Artwork | null>(null);
+  const lenis = useLenis();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    function open(event: MouseEvent) {
+      if (!(event.target instanceof Element) || dialog.current?.open) return;
+      const button = event.target.closest<HTMLButtonElement>("button[data-lightbox-src]");
+      const image = button?.querySelector("img");
+      if (!button || !image || !button.dataset.lightboxSrc || !button.dataset.lightboxTitle) return;
+      trigger.current = button;
+      setArtwork({
+        title: button.dataset.lightboxTitle,
+        preview: image.currentSrc || image.src,
+        original: button.dataset.lightboxSrc,
+        width: Number(image.getAttribute("width")),
+        height: Number(image.getAttribute("height")),
+        alt: image.alt,
+      });
+    }
+
+    document.addEventListener("click", open);
+    return () => document.removeEventListener("click", open);
+  }, []);
+
+  useLayoutEffect(() => {
+    const viewer = dialog.current;
+    return () => {
+      if (viewer?.open) viewer.close();
+      releaseScroll.current?.(false);
+      releaseScroll.current = null;
+      trigger.current = null;
+    };
+  }, [pathname]);
+
+  useLayoutEffect(() => {
+    const viewer = dialog.current;
+    if (!artwork || !viewer || viewer.open || !trigger.current) return;
+    const position = window.scrollY;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    if (lenis) lenis.stop();
+    else root.style.overflow = "hidden";
+    releaseScroll.current = restore => {
+      if (lenis) lenis.start();
+      else root.style.overflow = previousOverflow;
+      if (restore) window.scrollTo({ top: position, behavior: "instant" });
+    };
+
+    viewer.showModal();
+    if (canvas.current) canvas.current.scrollTop = 0;
+    closeButton.current?.focus({ preventScroll: true });
+  }, [artwork, lenis]);
+
+  useEffect(() => {
+    if (!artwork) return;
+    const preview = new URL(artwork.preview, location.href);
+    const original = new URL(artwork.original, location.href);
+    if (preview.href === original.href || Number(preview.searchParams.get("w")) >= artwork.width) return;
+    const image = new window.Image();
+    image.fetchPriority = "low";
+    image.src = original.href;
+    let active = true;
+    void image.decode().then(() => {
+      if (active && dialog.current?.open) setFullSize(artwork);
+    }, () => { /* Keep the already-visible preview if the original cannot load. */ });
+    return () => { active = false; };
+  }, [artwork]);
+
+  function onClose() {
+    if (dialog.current?.open) return;
+    releaseScroll.current?.(true);
+    releaseScroll.current = null;
+    trigger.current?.focus({ preventScroll: true });
+    trigger.current = null;
+  }
+
+  return (
+    <dialog ref={dialog} className={styles.dialog} aria-labelledby="case-image-title" onClose={onClose}
+      onKeyDown={event => {
+        if (event.key !== "Tab") return;
+        const edge = event.shiftKey ? closeButton.current : canvas.current;
+        if (event.target !== edge) return;
+        event.preventDefault();
+        (event.shiftKey ? canvas.current : closeButton.current)?.focus();
+      }}>
+      <header className={styles.header}>
+        <h2 id="case-image-title">{artwork?.title}</h2>
+        <button type="button" ref={closeButton} onClick={() => dialog.current?.close()}>
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div ref={canvas} className={styles.canvas} role="region" aria-label="Enlarged image" tabIndex={0} data-lenis-prevent
+        onClick={event => {
+          if (event.target !== event.currentTarget) return;
+          playInterfaceClick();
+          dialog.current?.close();
+        }}>
+        {artwork && (
+          <Image className={styles.image} src={fullSize === artwork ? artwork.original : artwork.preview}
+            alt={artwork.alt} width={artwork.width} height={artwork.height} unoptimized
+            style={{ "--lightbox-image-width": `${artwork.width}px` } as CSSProperties} />
+        )}
+      </div>
+    </dialog>
+  );
+}

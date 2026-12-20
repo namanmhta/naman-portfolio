@@ -6,6 +6,7 @@ import "lenis/dist/lenis.css";
 import "../styles/globals.css";
 import styles from "./shell.module.css";
 import InterfaceFeedback from "./interface-feedback";
+import Radio from "./radio";
 import SiteNavigation from "./site-navigation";
 import SmoothScroll from "./smooth-scroll";
 import ViewportEdgeBlur from "./viewport-edge-blur";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <SiteNavigation />
         {children}
         <ViewportEdgeBlur />
+        <Radio />
         <InterfaceFeedback />
       </body>
     </html>

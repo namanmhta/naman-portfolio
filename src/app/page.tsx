@@ -1,3 +1,4 @@
+import { linkedIn } from "./contact-details";
 import BehindTheDesign from "./behind-the-design";
 import ScrollRuler from "./scroll-ruler";
 import Image from "next/image";
@@ -6,6 +7,7 @@ import styles from "./home.module.css";
 import homeProHero from "../assets/homepro-hero.webp";
 import leepHero from "../assets/leep-hero.webp";
 import { ExperienceRows, Interests } from "./home-details";
+import { InteractiveName, InteractivePortrait } from "./home-identity";
 import { projectTools } from "./home-tools";
 import ProjectCard, { type FeaturedProject } from "./project-card";
 import { projectHeroNames } from "./work/_components/project-transition";
@@ -19,7 +21,6 @@ const selectedWork = [
       href: "/work/homepro",
       heroName: projectHeroNames.homepro,
       cover: homeProHero,
-      hero: homeProHero,
       coverAlt: "HomePro customer and provider apps alongside the admin dashboard",
       year: "2026",
       app: "https://play.google.com/store/apps/details?id=com.dow.homeprouser",
@@ -34,7 +35,6 @@ const selectedWork = [
       href: "/work/leep-ring",
       heroName: projectHeroNames.leepRing,
       cover: leepHero,
-      hero: leepHero,
       coverAlt: "A smart ring frames the Leep app’s Sleep screen against a dark background",
       app: "https://apps.apple.com/us/app/leep-ring/id6751873126",
       tools: ["Figma", "ChatGPT", "Claude", "Jitter"],
@@ -76,7 +76,7 @@ const education = [
 ] as const;
 
 const contactProfiles = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/naman-mehta21/" },
+  { name: "LinkedIn", href: linkedIn },
   { name: "Behance", href: "https://www.behance.net/namanmehta21" },
 ] as const;
 
@@ -87,7 +87,7 @@ export default function HomePage() {
       <ScrollRuler />
       <main id="main-content" tabIndex={-1}>
         <section id="home-hero" className={styles.hero} aria-labelledby="intro-title">
-          <div className={styles.portrait}>
+          <InteractivePortrait>
             <Image
               src="/media/naman-portrait-distorted.webp"
               alt="Naman Mehta in profile, with pixelated edges around his hair and shoulders"
@@ -97,9 +97,9 @@ export default function HomePage() {
               loading="eager"
               unoptimized
             />
-          </div>
+          </InteractivePortrait>
           <div className={styles.identity}>
-            <h1 id="intro-title" className={styles.name}>Naman Mehta</h1>
+            <InteractiveName />
             <p className={styles.positioning}>Product Designer &amp; Design Engineer</p>
           </div>
           <div className={styles.introduction}>
@@ -115,7 +115,7 @@ export default function HomePage() {
         </section>
 
         <section id="work" aria-labelledby="work-title" className={styles.section} tabIndex={-1}>
-          <h2 id="work-title" className={styles.sectionTitle}>Featured Projects</h2>
+          <h2 id="work-title" className={styles.sectionTitle}><span className={editorial.headingSupport}>Featured</span> Projects</h2>
           <ul className={styles.projects} role="list">
             {selectedWork.map(project => (
               <li key={project.name} className={styles.projectRow}>
@@ -131,7 +131,7 @@ export default function HomePage() {
         </section>
 
         <section aria-labelledby="education-title" className={styles.section}>
-          <h2 id="education-title" className={styles.sectionTitle}>Education <span className={styles.muted}>&amp; Areas of Interest</span></h2>
+          <h2 id="education-title" className={styles.sectionTitle}>Education <span className={editorial.headingSupport}>&amp; Areas of Interest</span></h2>
           <ul className={styles.tickets} role="list">
             {education.map(item => (
               <li key={item.institution} className={styles.ticket}>
@@ -163,7 +163,7 @@ export default function HomePage() {
         </section>
 
         <section aria-labelledby="skills-title" className={styles.section}>
-          <h2 id="skills-title" className={styles.sectionTitle}>Skills &amp; tools</h2>
+          <h2 id="skills-title" className={styles.sectionTitle}>Skills <span className={editorial.headingSupport}>&amp; tools</span></h2>
           <dl className={styles.skills}>
             <div className={editorial.grid}>
               <dt>Skills</dt>
@@ -178,7 +178,7 @@ export default function HomePage() {
       </main>
 
       <footer id="contact" aria-labelledby="contact-title" className={`${styles.section} ${styles.footer}`} tabIndex={-1}>
-        <h2 id="contact-title" className={styles.sectionTitle}>Get in touch</h2>
+        <h2 id="contact-title" className={styles.sectionTitle}><span className={editorial.headingSupport}>Get in</span> touch</h2>
         <div className={styles.contactRow}>
           <ul className={styles.profiles} role="list">
             {contactProfiles.map(({ name, href }) => (

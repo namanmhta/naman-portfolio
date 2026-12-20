@@ -29,6 +29,7 @@ Use approved URLs and proof before adding live links, case outcomes or testimoni
 ## Public link candidates and source notes
 
 - [LinkedIn](https://www.linkedin.com/in/naman-mehta21/) and [Behance](https://www.behance.net/namanmehta21) supplied directly for this portfolio.
+- [Instagram](https://www.instagram.com/namanmhta/) supplied directly for the Socials menu.
 - Résumé lists mehtanaman21@gmail.com. Confirm the public contact address and review the PDF for personal details before publishing. Omit the phone number from homepage copy unless requested.
 - The submitted PDF and current revised résumé support DesignOWeb dates, CSE education, 10 delivered projects and the three project summaries. They record design work across four Cleaning Group websites and a CRM, and component reuse across follow-up designs. Treat these as owner-supplied claims. Confirm per-site role, timing and outcomes in the dedicated workspace before publication.
 - Draft privacy headings: Hosting and site usage, External links, Contact. Write the actual disclosures after confirming deployment behavior. The P0 scope includes direct contact, without an on-site submission form.

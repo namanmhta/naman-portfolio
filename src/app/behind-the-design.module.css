@@ -42,5 +42,11 @@
   cursor: grab;
 }
 
-.handle[data-pulling] { cursor: grabbing; }
+.handle[data-pulling],
+.fold:has(+ .handle[data-pulling]) {
+  cursor: grabbing;
+}
+
+/* Keep hit testing on the existing fold layer while the pointer is captured. */
+.fold:has(+ .handle[data-pulling]) { pointer-events: auto; }
 .handle:focus-visible { outline-offset: -3px; }

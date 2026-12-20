@@ -17,7 +17,7 @@
 .overview {
   scroll-margin-block-start: 6rem;
   display: grid;
-  gap: var(--space-3) var(--space-7);
+  gap: var(--section-heading-gap) var(--space-7);
   margin-block: clamp(3rem, 6vw, 5rem) var(--space-6);
 }
 

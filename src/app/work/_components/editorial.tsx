@@ -5,7 +5,7 @@ import styles from "./editorial.module.css";
 export function CaseSection({ id, label, title, intro, children }: {
   id: string;
   label: string;
-  title: string;
+  title: ReactNode;
   intro?: string;
   children: ReactNode;
 }) {
@@ -20,6 +20,23 @@ export function CaseSection({ id, label, title, intro, children }: {
       </header>
       {children}
     </section>
+  );
+}
+
+export function ImageTrigger({ src, title, className, description, phone, children }: {
+  src: string;
+  title: string;
+  className?: string;
+  description?: string;
+  phone?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <button type="button" className={`${styles.imageTrigger} ${className ?? ""}`}
+      data-phone={phone || undefined} data-lightbox-src={src} data-lightbox-title={title}
+      aria-label={`Inspect image: ${title}`} aria-describedby={description} aria-haspopup="dialog">
+      {children}
+    </button>
   );
 }
 
@@ -42,12 +59,10 @@ export function Exhibit({ images, sizes }: {
     <figure className={styles.exhibit} data-paired={paired || undefined}>
       <div className={styles.mediaSurface}>
         {images.map(({ src, width, height, alt, title, caption }, index) => (
-          <a key={src} className={styles.imageLink} href={src}
-            data-phone={height > width * 1.35 || undefined}
-            aria-label={`Inspect image: ${title}`}
-            aria-describedby={caption ? `${id}-${index}` : undefined}>
+          <ImageTrigger key={src} src={src} title={title} phone={height > width * 1.35}
+            description={caption ? `${id}-${index}` : undefined}>
             <Image src={src} width={width} height={height} sizes={sizes} loading="lazy" alt={alt} />
-          </a>
+          </ImageTrigger>
         ))}
       </div>
       <figcaption>
@@ -62,7 +77,7 @@ export function Exhibit({ images, sizes }: {
   );
 }
 
-export function Subheading({ title, label, children }: { title: string; label?: string; children: ReactNode }) {
+export function Subheading({ title, label, children }: { title: ReactNode; label?: string; children: ReactNode }) {
   return (
     <div className={styles.subheading}>
       {label && <p className={styles.eyebrow}>{label}</p>}

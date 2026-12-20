@@ -3,11 +3,12 @@
 import { playInterfaceClick } from "./interface-sound";
 
 import { useEffect, useRef } from "react";
-import { constrainPull, foldGeometry, keyboardPull, rest, spring, type PeelPoint } from "./peel-motion";
+import { constrainPull, foldGeometry, keyboardPull, restingCorner, spring, type PeelPoint } from "./peel-motion";
 import { syncSketch } from "./peel-sketch";
 import styles from "./behind-the-design.module.css";
 
 const still = { x: 0, y: 0 };
+let homepageMounted = false;
 
 export default function BehindTheDesign() {
   const root = useRef<HTMLDivElement>(null);
@@ -35,6 +36,7 @@ export default function BehindTheDesign() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const fine = matchMedia("(any-hover: hover) and (any-pointer: fine)");
     const inspection = process.env.NODE_ENV === "development" && new URLSearchParams(location.search).has("inspect-sketch");
+    let rest = restingCorner(document.documentElement.clientWidth);
     let position = rest;
     let velocity = still;
     let bounds = { x: 40, y: 42 };
@@ -42,6 +44,7 @@ export default function BehindTheDesign() {
     let portraitBottom = 0;
     let frame = 0;
     let timer = 0;
+    let entering = false;
     let holding = false;
     let recovering = false;
     let drag: { id: number; target: Element; start: PeelPoint; origin: PeelPoint } | undefined;
@@ -66,8 +69,9 @@ export default function BehindTheDesign() {
       contact.setAttribute("d", fold.opening);
       contact.setAttribute("opacity", String(.52 + fold.lift * .48));
       cast.setAttribute("d", fold.shadow);
-      cast.style.filter = `blur(${2.4 + fold.lift * 10}px)`;
-      cast.style.opacity = String(.36 + fold.lift * .56);
+      const cornerShade = Math.min(1, fold.lift * 6) * Math.max(0, 1 - fold.lift * 2);
+      cast.style.filter = `blur(${2.4 + fold.lift * 10 + cornerShade * 7}px)`;
+      cast.style.opacity = String(.36 + fold.lift * .56 + cornerShade * .28);
       const contactWidth = 4 + fold.lift * 19;
       aimGradient(gradient, fold.origin, fold.tip);
       aimGradient(castInk, fold.origin, fold.tip);
@@ -79,7 +83,8 @@ export default function BehindTheDesign() {
       pickup.setAttribute("cy", String(fold.tip.y));
       const canRegrab = recovering && lifted > 26 && fine.matches && !reduced.matches;
       pickup.toggleAttribute("data-active", canRegrab);
-      paper.toggleAttribute("data-active", canRegrab);
+      paper.toggleAttribute("data-active", canRegrab ||
+        (!drag && !holding && !recovering && fine.matches && !reduced.matches));
     };
 
     const moveTo = (target: PeelPoint, momentum: PeelPoint, rate: number, finish?: () => void) => {
@@ -110,6 +115,7 @@ export default function BehindTheDesign() {
 
     const close = (animated: boolean, momentum: PeelPoint = still) => {
       clearTimeout(timer);
+      entering = false;
       holding = false;
       recovering = animated && !layer.hidden;
       const canRegrab = recovering && fine.matches && !reduced.matches &&
@@ -124,10 +130,11 @@ export default function BehindTheDesign() {
       moveTo(rest, momentum, animated ? 10.7 : 0, () => {
         recovering = false;
         pickup.removeAttribute("data-active");
-        paper.removeAttribute("data-active");
+        paper.toggleAttribute("data-active", fine.matches && !reduced.matches);
         layer.hidden = true;
         cut.removeAttribute("visibility");
         layer.replaceChildren();
+        showRestingSketch();
       });
     };
 
@@ -135,6 +142,10 @@ export default function BehindTheDesign() {
       if (layer.hidden || inspection) syncSketch(layer, sources, hero);
       cut.setAttribute("visibility", "hidden");
       layer.hidden = false;
+    };
+
+    const showRestingSketch = () => {
+      if (scrollY === 0 && !handle.hidden && layer.hidden) reveal();
     };
 
     const showCorner = () => {
@@ -146,7 +157,9 @@ export default function BehindTheDesign() {
     const measure = () => {
       const image = portrait.getBoundingClientRect();
       portraitBottom = image.bottom + scrollY;
-      const topReach = document.documentElement.clientWidth * .8;
+      const width = document.documentElement.clientWidth;
+      rest = restingCorner(width);
+      const topReach = width * .8;
       const workTop = document.getElementById("work")?.getBoundingClientRect().top ?? innerHeight;
       // Budget for a diagonal across the portrait, while ending before Featured Projects.
       const portraitEdge = image.left + image.width * .9;
@@ -167,7 +180,7 @@ export default function BehindTheDesign() {
       } else close(false);
     };
 
-    const observer = new ResizeObserver(reset);
+    const observer = new ResizeObserver(() => entering ? measure() : reset());
     sources.filter(node => node.dataset.peelSource !== "rail").forEach(node => observer.observe(node));
     observer.observe(hero);
     const listeners = new AbortController();
@@ -178,6 +191,7 @@ export default function BehindTheDesign() {
       event.preventDefault();
       playInterfaceClick();
       clearTimeout(timer);
+      entering = false;
       holding = false;
       recovering = false;
       handle.setAttribute("aria-pressed", "false");
@@ -224,17 +238,19 @@ export default function BehindTheDesign() {
     component.addEventListener("pointercancel", release, options);
     component.addEventListener("lostpointercapture", release, options);
     handle.addEventListener("pointerenter", event => {
-      if (!drag && layer.hidden && fine.matches && !reduced.matches && event.pointerType !== "touch") {
-        moveTo({ x: 29, y: 32 }, still, 30);
+      if (!entering && !drag && !holding && !recovering && fine.matches && !reduced.matches && event.pointerType !== "touch") {
+        moveTo({ x: rest.x + 6, y: rest.y + 7 }, still, 30);
       }
     }, options);
     handle.addEventListener("pointerleave", () => {
-      if (!drag && layer.hidden) moveTo(rest, velocity, 28);
+      if (!entering && !drag && !holding && !recovering) moveTo(rest, velocity, 28);
     }, options);
     handle.addEventListener("click", event => {
       if (event.detail !== 0 && fine.matches && !reduced.matches && (event as PointerEvent).pointerType !== "touch") return;
       playInterfaceClick();
       if (holding) { close(true); return; }
+      clearTimeout(timer);
+      entering = false;
       measure();
       reveal();
       holding = true;
@@ -245,7 +261,7 @@ export default function BehindTheDesign() {
     }, options);
 
     window.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !layer.hidden && !inspection) {
+      if (event.key === "Escape" && (entering || drag || holding || recovering) && !inspection) {
         playInterfaceClick();
         close(true);
       }
@@ -254,11 +270,27 @@ export default function BehindTheDesign() {
     window.addEventListener("blur", reset, options);
     window.addEventListener("scroll", () => {
       if (inspection) return;
-      if (!layer.hidden) close(false);
+      if (entering || drag || holding || recovering || (scrollY !== 0 && !layer.hidden)) close(false);
       showCorner();
+      showRestingSketch();
     }, { ...options, passive: true });
     reduced.addEventListener("change", reset, options);
     reset();
+    // Strict Mode discards the first setup synchronously. Only the live setup claims the entrance.
+    queueMicrotask(() => {
+      if (listeners.signal.aborted || homepageMounted) return;
+      homepageMounted = true;
+      const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (!navigation || new URL(navigation.name).pathname !== location.pathname ||
+          navigation.type === "back_forward" || inspection || reduced.matches || scrollY !== 0 || handle.hidden) return;
+
+      entering = true;
+      paint({ x: rest.x / 12, y: rest.y / 12 });
+      timer = window.setTimeout(() => {
+        reveal();
+        moveTo(rest, still, 8.4, () => close(false));
+      }, 175);
+    });
 
     return () => {
       listeners.abort();
@@ -298,10 +330,10 @@ export default function BehindTheDesign() {
         <path data-cut fill="#f5f5f5" />
         <path data-cast fill="url(#peel-cast)" />
         <path data-contact fill="url(#peel-contact)" />
-        <path data-paper fill="url(#peel-paper)" />
+        <path data-paper data-sound-managed fill="url(#peel-paper)" />
         <path data-grain fill="url(#peel-fibre)" />
         <path data-crease fill="none" stroke="#757575" strokeWidth=".6" strokeOpacity=".25" />
-        <circle className={styles.pickup} r="26" fill="transparent" />
+        <circle data-sound-managed className={styles.pickup} r="26" fill="transparent" />
       </svg>
       <button className={styles.handle} type="button" data-sound-managed aria-label="Behind the design" aria-pressed="false" hidden />
     </div>

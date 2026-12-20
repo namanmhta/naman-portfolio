@@ -25,6 +25,10 @@
   letter-spacing: -0.035em;
 }
 
+.headingSupport {
+  color: var(--color-heading-secondary);
+}
+
 .meta {
   font-family: var(--font-mono);
   font-size: var(--type-meta);

@@ -1,48 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useLayoutEffect, useRef } from "react";
 import { playInterfaceClick } from "./interface-sound";
 
+const pointerOffset = 20;
+const aboveGap = 4;
+const viewportInset = 8;
+
 export default function InterfaceFeedback() {
+  const pathname = usePathname();
   const surface = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const tooltip = surface.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const fine = matchMedia("(any-hover: hover) and (any-pointer: fine)");
     const controller = new AbortController();
     const options = { signal: controller.signal, passive: true };
     let target: Element | null = null;
-    let pointer: PointerEvent | null = null;
-    let frame = 0;
-    let x = 0, y = 0, nextX = 0, nextY = 0, vx = 0, vy = 0;
-    let previous = 0;
-
-    function tick(time: number) {
-      frame = 0;
-      const dt = Math.min(.032, (time - previous) / 1000);
-      previous = time;
-      const decay = Math.exp(-37 * dt);
-      // Exact critically damped spring, independent of refresh rate.
-      const dx = x - nextX, dy = y - nextY;
-      const bx = vx + 37 * dx, by = vy + 37 * dy;
-      x = nextX + (dx + bx * dt) * decay;
-      y = nextY + (dy + by * dt) * decay;
-      vx = (vx - 37 * bx * dt) * decay;
-      vy = (vy - 37 * by * dt) * decay;
-      draw();
-      if (Math.hypot(x - nextX, y - nextY, vx / 37, vy / 37) > .15) frame = requestAnimationFrame(tick);
-    }
-
-    function draw() {
-      tooltip.style.translate = `${x}px ${y}px`;
-    }
+    let pointer = false;
+    let width = 0;
+    let height = 0;
+    let press: { x: number; y: number; managed: boolean } | null = null;
 
     function hide() {
-      cancelAnimationFrame(frame);
-      frame = 0;
+      if (!target) return;
       target = null;
-      pointer = null;
+      pointer = false;
       tooltip.removeAttribute("data-visible");
       if (tooltip.matches(":popover-open")) tooltip.hidePopover();
     }
@@ -50,32 +35,38 @@ export default function InterfaceFeedback() {
     function show(element: Element | null, event: PointerEvent | null) {
       const label = element?.getAttribute("data-tooltip");
       if (!element || !label) { hide(); return; }
-      const fresh = target !== element || Boolean(pointer) !== Boolean(event);
-      target = element;
-      pointer = event;
-      if (reduced.matches) event = null;
-      if (fresh) tooltip.textContent = label;
-      if (typeof tooltip.showPopover === "function" && !tooltip.matches(":popover-open")) tooltip.showPopover();
-      const width = tooltip.offsetWidth, height = tooltip.offsetHeight;
-      const rect = element.getBoundingClientRect();
-      const px = event?.clientX ?? rect.left, py = event?.clientY ?? rect.bottom;
-      const right = innerWidth - width - 8, bottom = innerHeight - height - 8;
-      nextX = Math.max(8, Math.min(right, event ? (px + 14 <= right ? px + 14 : px - width - 14) : px));
-      nextY = py + 14;
-      if (nextX < rect.right && nextX + width > rect.left && nextY < rect.bottom && nextY + height > rect.top) nextY = rect.bottom + 8;
-      if (nextY > bottom) nextY = Math.min(event ? py - 14 : rect.top - 8, rect.top - 8) - height;
-      nextY = Math.max(8, Math.min(bottom, nextY));
-      if (fresh || !event || reduced.matches) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        x = nextX;
-        y = nextY;
-        vx = vy = 0;
-        draw();
-      } else if (!frame) {
-        previous = performance.now();
-        frame = requestAnimationFrame(tick);
+      if (element !== target || tooltip.textContent !== label) {
+        tooltip.textContent = label;
+        if (typeof tooltip.showPopover === "function" && !tooltip.matches(":popover-open")) tooltip.showPopover();
+        width = tooltip.offsetWidth;
+        height = tooltip.offsetHeight;
       }
+      target = element;
+      pointer = event !== null;
+
+      const viewport = document.documentElement;
+      const right = viewport.clientWidth - width - viewportInset;
+      const bottom = viewport.clientHeight - height - viewportInset;
+      let x: number;
+      let y: number;
+      if (event && !reduced.matches) {
+        const { clientX, clientY } = event;
+        const left = clientX - width - pointerOffset;
+        const flipLeft = clientX + pointerOffset > right &&
+          (left >= viewportInset || clientX > viewport.clientWidth / 2);
+        x = flipLeft ? left : clientX + pointerOffset;
+        y = clientY - height - aboveGap;
+        if (y < viewportInset) y = clientY + pointerOffset;
+      } else {
+        const rect = element.getBoundingClientRect();
+        x = rect.left;
+        y = rect.bottom + 14;
+        if (y > bottom) y = rect.top - height - viewportInset;
+      }
+
+      x = Math.max(viewportInset, Math.min(x, right));
+      y = Math.max(viewportInset, Math.min(y, bottom));
+      tooltip.style.translate = `${x}px ${y}px`;
       tooltip.setAttribute("data-visible", "");
     }
 
@@ -86,9 +77,19 @@ export default function InterfaceFeedback() {
       if (element || pointer) show(element, event);
     }, options);
     document.addEventListener("pointerout", event => {
-      if (pointer && !event.relatedTarget) hide();
+      if (pointer && !anchor(event.relatedTarget)) hide();
     }, options);
-    document.addEventListener("pointerdown", hide, options);
+    document.addEventListener("pointerdown", event => {
+      hide();
+      press = event.isPrimary && event.button === 0 ? {
+        x: event.clientX,
+        y: event.clientY,
+        managed: event.target instanceof Element && Boolean(event.target.closest("[data-sound-managed]")),
+      } : null;
+    }, { ...options, capture: true });
+    document.addEventListener("beforetoggle", event => {
+      if (event.target instanceof HTMLDialogElement && (event as ToggleEvent).newState === "open") hide();
+    }, { ...options, capture: true });
     document.addEventListener("focusin", event => {
       const element = anchor(event.target);
       if (element && event.target instanceof Element && event.target.matches(":focus-visible")) show(element, null);
@@ -100,10 +101,17 @@ export default function InterfaceFeedback() {
     document.addEventListener("keydown", event => { if (event.key === "Escape") hide(); }, options);
     function activate(event: MouseEvent) {
       if (!event.isTrusted || (event.type === "auxclick" && event.button !== 1) || !(event.target instanceof Element)) return;
-      const control = event.target.closest("a[href], button, summary, input:is([type=checkbox],[type=radio],[type=submit],[type=button]), [data-interface-click]");
+      const control = event.target.closest('a[href], button, summary, select, input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]), label, [data-interface-click]');
+      if (control?.matches('a[href], [data-interface-click]')) hide();
+      const origin = press;
+      press = null;
+      if (event.type === "auxclick" && !control?.matches("a[href]")) return;
       if (!control || control.matches(":disabled, [aria-disabled=true], [data-sound-managed]")) return;
-      if (event.type === "auxclick" && !control.matches("a[href]")) return;
-      playInterfaceClick(control.matches('[data-interface-click="deep"]'));
+      // A label forwards its click to the associated control.
+      if (control instanceof HTMLLabelElement && control.control) return;
+      if (event.detail && origin &&
+          (origin.managed || Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 8)) return;
+      playInterfaceClick(control.hasAttribute("data-radio-switch") ? "radio" : "click");
     }
     document.addEventListener("cancel", event => {
       if (event.isTrusted && event.target instanceof HTMLDialogElement) playInterfaceClick();
@@ -111,7 +119,7 @@ export default function InterfaceFeedback() {
     document.addEventListener("click", activate, { ...options, capture: true });
     document.addEventListener("auxclick", activate, { ...options, capture: true });
     return () => { controller.abort(); hide(); };
-  }, []);
+  }, [pathname]);
 
   return <div ref={surface} popover="manual" className="interface-tooltip" aria-hidden="true" />;
 }

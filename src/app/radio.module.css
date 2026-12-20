@@ -1,0 +1,75 @@
+.radio {
+  position: fixed;
+  z-index: 3;
+  inset-inline: 0;
+  inset-block-end: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 35px;
+  margin-inline: auto;
+  inline-size: 160px;
+  block-size: 40px;
+  padding: 3px;
+  border: var(--rule-width) solid var(--page-line);
+  border-radius: 15px;
+  background: linear-gradient(#f1f1f1, #e8e8e8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 86%);
+  color: var(--color-text);
+  font: 450 14px/1 var(--font-body);
+}
+
+.radio button {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.visual {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+}
+
+.radio button:is([data-magnetic-hover], :focus-visible) .visual { background: #d7d7d7; }
+.radio button:active .visual { translate: 0 1px; }
+
+.triangle {
+  flex: none;
+  inline-size: 8px;
+  block-size: 9px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.previous { scale: -1 1; }
+
+.pause {
+  inline-size: 8px;
+  block-size: 9px;
+  border-inline: 2px solid currentColor;
+}
+
+.indicator {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 7px;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .indicator { animation: indicator-in 140ms ease-out both; }
+}
+
+@keyframes indicator-in {
+  from { opacity: 0; scale: .8; }
+}

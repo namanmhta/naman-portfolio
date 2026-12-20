@@ -7,6 +7,7 @@
   --dock-height: 5.5rem;
 
   min-block-size: 100svh;
+  padding-block-end: calc(58px + env(safe-area-inset-bottom, 0px));
   background: var(--page-paper);
 }
 
@@ -36,8 +37,9 @@
   pointer-events: auto;
 }
 
-.nav a,
-.guideButton {
+
+.nav > a,
+.navButton {
   display: inline-flex;
   min-block-size: 30px;
   min-inline-size: 30px;
@@ -63,7 +65,7 @@
   pointer-events: none;
 }
 
-.nav :where(a[aria-current]) > .navVisual {
+.nav :where(a[aria-current], button[aria-expanded="true"]) > .navVisual {
   border-color: var(--page-line);
   background: var(--color-canvas);
   box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 4%);
@@ -120,15 +122,52 @@
     transition: transform 175ms cubic-bezier(.22, 1, .36, 1), background-color 120ms ease-out;
   }
 
-  .nav [data-magnetic-hover] > .navVisual {
+  [data-magnetic-hover] > .navVisual {
     transition-duration: 65ms, 120ms;
   }
 }
 
-.guideButton {
+.navButton {
   background: transparent;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   cursor: pointer;
+}
+
+.navButton:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.navSeparator {
+  align-self: center;
+  inline-size: var(--rule-width);
+  block-size: 15px;
+  margin-inline: 3px;
+  background: var(--page-line);
+}
+
+.resumePreview { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .resumePreview {
+    display: block;
+    position: fixed;
+    z-index: 2;
+    inset: 100% 0 auto;
+    inline-size: min(86vw, 850px);
+    aspect-ratio: 595.304 / 841.89;
+    margin-inline: auto;
+    background: white url("/resume/preview.webp") center top / 100% 100% no-repeat;
+    box-shadow: 0 2px 22px rgb(0 0 0 / 14%);
+    pointer-events: none;
+    translate: 0 32px;
+  }
+
+  .header:has([data-resume-link]:hover) + .resumePreview { translate: 0 -44svh; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .resumePreview { transition: translate 370ms cubic-bezier(.22, .9, .32, 1); }
 }
 
 .availability {
@@ -207,6 +246,13 @@
 }
 
 @media (max-width: 63.999rem), (pointer: coarse) {
-  .nav a,
-  .guideButton { min-block-size: var(--target-min); min-inline-size: var(--target-min); }
+  .nav > a,
+  .navButton { min-block-size: var(--target-min); min-inline-size: var(--target-min); }
+}
+
+@media (max-width: 39.999rem) {
+  .nav { flex-wrap: nowrap; gap: 1px; }
+  .nav > a, .navButton { min-inline-size: 26px; }
+  .nav > a > .navVisual, .navButton > .navVisual { padding-inline: clamp(2px, 1vw, 5px); }
+  .navSeparator { margin-inline: 2px; }
 }

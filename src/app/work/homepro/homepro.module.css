@@ -19,7 +19,7 @@
 
 .overview {
   display: grid;
-  gap: var(--space-4) var(--space-6);
+  gap: var(--section-heading-gap) var(--space-6);
   margin-block: clamp(4rem, 6vw, 6rem) var(--space-6);
   scroll-margin-block-start: 6rem;
 }
@@ -148,4 +148,46 @@
   .audiences div + div { padding-inline-start: var(--space-4); border-inline-start: var(--rule-width) solid var(--case-rule); }
   .mapping div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .mapping dd { margin-block-start: 0; }
+}
+
+.study .assistantExhibit { margin-block: clamp(var(--space-7), 5vw, var(--space-8)); }
+
+.assistantExhibit + div { margin-block-start: 0; }
+
+.assistantSurface { position: relative; }
+
+.assistantMedia {
+  position: relative;
+  inline-size: min(100%, 25rem);
+  aspect-ratio: 1;
+}
+
+.assistantSurface .assistantMedia img { box-shadow: none; border-radius: 0; }
+
+.assistantMedia video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  visibility: hidden;
+}
+
+.assistantMedia[data-video] video { visibility: visible; }
+.assistantMedia[data-video] img { visibility: hidden; }
+
+.assistantToggle {
+  position: absolute;
+  inset: auto var(--space-2) var(--space-2) auto;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
+  border: 0;
+  border-radius: .5rem;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistantMedia[data-video] video, .assistantToggle { display: none; }
+  .assistantMedia[data-video] img { visibility: visible; }
 }

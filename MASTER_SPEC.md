@@ -33,7 +33,7 @@ Each section uses the shared editorial container. Follow DOM reading order on mo
 | ID / section | Content and layout | Interaction, dependencies and acceptance |
 |---|---|---|
 | HOME-002 Availability | Short line near intro, conditional on owner-confirmed status | Plain text and optional contact link. Remove when stale. |
-| HOME-003 Intro / portrait | Name, role, concise proposition, work and résumé CTAs. Approved pixel portrait adjacent on wide screens. | Text and CTAs stand alone. Static portrait with alt if informative. Eyes are a later opt-in enhancement under the motion policy. |
+| HOME-003 Intro / portrait | Name, role, concise proposition, work and résumé CTAs. Approved glitch portrait with its original transparent artwork. | The portrait and name have independent desktop mouse interactions. Keep the original portrait, name and layout as the resting state and on touch or reduced-motion devices. |
 | HOME-004 Highlights | Small row or list of defensible achievements, including 10 delivered projects | Permit only sourced claims. Stack on narrow viewports. |
 | HOME-005 Selected work | Case title, product problem, ownership, cover and configurable tools and timeline per case | Use a single descriptive case link across each completed card. Keep external links and tooltips independently operable. Use the supplied 16:9 frame for approved covers. |
 | HOME-006 Experience | Role and dates above concise accomplishments | Native disclosure for detail. Primary responsibilities visible without expanding. Requires verified résumé. |
@@ -183,6 +183,12 @@ All numeric values below are starter proposals for desktop and mobile browser re
 
 Test foreground/background pairs to 4.5:1 for regular text and 3:1 for qualifying large text and essential non-text boundaries. Test all hover, active and focus combinations, including over photos. Review the hero and project rows at 390px and 1440px, reflow at 320px and text/browser zoom before locking tokens.
 
+### Section spacing and editorial headings
+
+- Use `--section-heading-gap: clamp(24px, 2.3vw, 32px)` from the heading box to the first associated content block. Featured Projects is the reference and measures 24px at 390px, 768px and 1024px, and 32px at 1440px. Apply it to homepage section headings, case study heroes, and chapters. In a case study with a lead paragraph, the paragraph is the first content block. Keep the existing rhythm between that paragraph and subsequent content. Apply the token to stacked overviews and keep the side-by-side layout at wider widths.
+- Keep the existing major section separation, nested heading and media rhythm, list spacing, and inter-project hatching. Use the normal layout edge of the content block for alignment, including for the group of overlapping education tickets. Interests shares the Education & Areas of Interest heading.
+- Keep major section headings in Geist at weight 450. Use `--color-text` (#080808) for the principal phrase and `--color-heading-secondary` (#707070) for supporting words. The secondary tone measures 4.66:1 on the portfolio paper (#F8F8F8) and 4.95:1 on white. Select each phrase explicitly inside a single semantic heading, retain the original text and natural wrapping, and keep single-word headings and proper names in the primary tone. This treatment is for editorial headings.
+
 ## Shared technical architecture
 
 ## Baseline and staged choices
@@ -243,7 +249,7 @@ For P0, use build-time inclusion or a small typed release configuration for navi
 
 The owner approved Lenis for subtle desktop wheel and trackpad easing. Mount one root instance and keep touch scrolling, reduced-motion wheel input, keyboard scrolling, fragment focus and browser history restoration native. Keep the existing sticky-header offsets on fragment targets.
 
-Default states are static and audio is off. Use the design-system motion tokens. Verify each feature with keyboard, touch, reduced motion, 320px viewport and missing dependencies. Keep overlays within safe-area insets and out of the reading and focus paths. On small displays show fewer optional controls and allow dismissal.
+Default states are static. Music playback is off, and interface sounds use the preference below. Use the design-system motion tokens. Verify each feature with keyboard, touch, reduced motion, 320px viewport and missing dependencies. Keep overlays within safe-area insets and out of the reading and focus paths. On small displays show fewer optional controls and allow dismissal.
 
 | ID / feature | Trigger, states and reset | Accessibility, mobile and acceptance |
 |---|---|---|
@@ -253,15 +259,20 @@ Default states are static and audio is off. Use the design-system motion tokens.
 | INT-104 Blur | Use three masked backdrop-filter bands at each viewport edge. Desktop uses 80px top / 12px max blur and 64px bottom / 10px max. Mobile uses 48px / 7px and 44px / 6px, plus safe-area insets. Fade the top in as scrolling starts and the bottom out approaching the footer. | Decorative overlays sit beneath navigation and ruler, ignore pointer events, and clear for keyboard focus in content. Disable the effect with reduced motion or when backdrop filtering or masks are unavailable. |
 | INT-105 Portrait eyes | Fine-pointer movement relative to portrait, bounded displacement. Reset on leave/blur. | Static on touch and reduced motion. No global pointer tracking or loading blocker. Coalesce updates per frame while near portrait. |
 | INT-106 Photos | Optional bounded drag offsets while gallery active. Reset control restores positions. | Tap/click opens a photo detail if implemented. Give buttons for move/reset where position matters. Preserve scrolling, captions and DOM order. Use static stack under reduced motion. |
-| INT-107 Route transitions | A completed project card can share its artwork with the destination hero in a forward navigation. The root shell and route content remain available independently of motion and loading. | Use native links and history. Keep destination scroll at the top and restore listing scroll on Back. Skip movement when reduced motion is set or the matching hero is unavailable. |
-| INT-108 Optional sounds | Off by default. Explicit toggle permits quiet click and hover feedback from licensed local assets. | Mute, unavailable or active Jam suppresses SFX. Hover sounds off on touch. Avoid playback on every rapid pointer entry. Audio failure leaves controls functional. |
+| INT-107 Route transitions | A completed project card can share its artwork with the destination hero in a forward navigation. The root shell and route content remain available independently of motion and loading. | Use native links and history. Keep destination scroll at the top and restore listing scroll on Back. Skip movement for reduced motion or unsupported browsers. Give native links immediate press feedback and let Next prefetch eligible case routes. The shared transition must start without waiting for separate image decoding. |
+| INT-108 Optional sounds | On for new visitors. The Sound effects switch under Misc. remembers explicit opt-outs and controls both interface sound buffers. | Feedback runs once per deliberate activation of a functional control or the start of a paper pull. Static surfaces, selection, hover, scroll and continued dragging stay silent. Audio failure leaves controls functional. |
 | INT-109 Physical objects | Native disclosures and buttons first. Vinyl reveal, education tickets and testimonial receipts use CSS transform or shadow when enabled. | Same information available from static states and keyboard. No hover-only content. |
-| INT-110 Radio / Jam | Radio idle until Play. Acquiring audio ownership for Jam pauses radio and suspends SFX. Radio remains paused when Jam exits. | Play, pause, mute, volume and actual selected track announced without noisy repeated live regions. Embed playback stays separate. Test tab visibility and route transitions. |
+| INT-110 Radio / Jam | The root shell mounts the miniature radio UI across routes. Development can preview pause and play visuals. Public builds keep the radio paused until playback is available. | The 160 × 40px strip sits 18px above the viewport bottom plus its safe-area inset. Use the same magnetic feedback as the navbar and keep the radio below modal viewers. No music engine or tracks ship with this phase. |
 | INT-111 Mascot | Optional bottom-left entry, collapse/hide off the main focus order. Route and activity reactions are bounded. | Pauses under modal, offscreen or hidden tab. Static version for reduced motion. See the future releases below. |
 | INT-112 Presence | Show only successful fresh aggregate. Loading and stale states hide the count or provide a quiet unavailable status. | Label counted sessions and optional country grouping. No animated avatars or fake activity. Avoid live-region chatter. |
 | INT-113 Guestbook | Idle → validating → submitting → pending review feedback, or error with recoverable draft. Public list is approved receipts. | Label input, retain content on transient errors, return focus to actionable errors, never imply immediate publication. |
 
 ## Shared behavior
+
+### Homepage identity
+
+- Keep the approved transparent portrait at its original size and position. Move only its inner visual layer, up to 6px per axis and 3% scale, using the existing damped spring. On mouse hover, add a subtle silhouette outline and cast shadow. A local Canvas 2D overlay samples only the original portrait near the cursor, restores the previous area, and stops drawing once the pointer and spring have settled.
+- Keep the accessible H1 as “Naman Mehta”. On mouse entry, calculate the visual age from the elapsed fraction of the current birthday-to-birthday interval, with anniversaries at midnight IST. Display four decimal places and `y/o` using the existing name typography. Overlap and stagger the character transitions, preserve the name's layout footprint, and restore the name on exit. Recalculate on entry without a timer. Both effects are decorative, silent, and inactive on touch and under reduced motion.
 
 ### Behind the Design
 
@@ -374,7 +385,28 @@ Shared deliverables follow the professional sequence: M02 planning, M03 foundati
 ## Interface tooltips and feedback
 
 - Use the shared primary foreground token `#080808` for headings, body copy, primary labels and monochrome controls. Retain muted metadata, accent red, brand colours and intentional text colours on contrasting surfaces.
-- Use the root tooltip surface for meaningful hover and focus guidance. Use white Geist Mono at 11px and weight 400, 6px × 9px padding, a 5px radius, charcoal border, subtle top highlight and soft shadow. Opt in with `data-tooltip` and give each target an accessible name or description. Use a 14px pointer offset with viewport collision handling, a stationary focus position and no pointer tracking on touch or under reduced motion.
-- When the radio is available, use the exact tooltip `hear me play` on the idle radio and dismiss it immediately when playback starts. Preserve its red playback indicator and keep interface sound preferences independent of playback.
-- Mechanical interface clicks are off by default and persisted in localStorage. The keyboard shortcuts dialog houses the preference. Native activations use the shared listener. Custom keyboard and gesture handlers call the same sound engine and mark explicitly handled controls with `data-sound-managed` to prevent duplicate playback. Ordinary hover and scrolling are silent.
-- Use one gesture-initialized Web Audio context, three reusable original 62ms click buffers and 18% gain. The sounds are provisional procedural effects with zero downloaded audio assets. Future radio controls can opt in to the deeper playback rate using `data-interface-click="deep"`. Keep the combined downloaded click assets below 50 KB if the sounds are replaced.
+- Use the root tooltip surface for meaningful hover and focus guidance. Opt in with `data-tooltip` and give each target an accessible name or description. Use unboxed 12px Geist at weight 450 in the primary foreground color. Position pointer tooltips 20px to the right and 4px above the pointer, measured from the tooltip’s bottom edge. Flip 20px to the left or 20px below when space runs out and keep an 8px viewport inset. Keep keyboard and reduced-motion tooltips stationary and suppress cursor tracking on touch.
+- Use the exact tooltip `hear me play` on the idle radio, and hide it during the development-only playing preview. The preview swaps Play for Pause and shows a static red indicator. Interface click sounds stay independent of any future music playback.
+- The Sound effects switch in Misc. defaults to On for new visitors and persists intentional changes in localStorage. The shared listener covers semantic controls. Custom keyboard and gesture handlers call the same sound engine and mark directly handled controls with `data-sound-managed` where needed to prevent duplicate playback. Static content, hover and scrolling are silent.
+- Use one shared Web Audio context. Resume it on user activation when required. Decode the latest owner-approved `/audio/mechanical-click.wav` once per document and reuse its buffer at the original pitch and 100% gain. Skip only its leading digital silence when playing. Radio Play/Pause uses the same owner-approved `/audio/radio-switch-double-click.wav` for both states. Prefetch the file when effects are enabled and decode once in the shared audio context. Play the complete recording at its original speed and gain, with no offset. Previous and Next use the approved WAV.
+
+## Native pointers and case study artwork viewer
+
+- Use native cursor keywords for browsing, activation, text editing, zooming into exhibits, and grabbing the paper corner. During a captured pull, keep the existing fold layer as the cursor hit target until release or cancellation.
+- Case study artwork, including heroes and shared exhibits, opens in one in-page native dialog without changing the URL. The viewer uses a light surface, image title and Close control. Show the loaded responsive resource immediately. Upgrade to the original WebP after it decodes when it offers more pixels.
+- Keep the background inert and suspend Lenis while the viewer is open. Scroll long artwork inside the dialog. Allow closing with Escape, Close or empty space, and restore the original scroll position and trigger focus. Use a 220ms fade and scale, with an immediate reduced-motion fallback. This behavior is shared by current and future case studies.
+
+## Navbar extensions
+
+The shared toolbar shows Home (h), Work (w), Résumé (r), a vertical separator, Socials (s), and Misc. (m). The keyboard shortcut guide remains available on ?, and c opens Contact. Preserve the magnetic control visuals, active treatment, and scroll-linked centring.
+
+- Socials uses the existing Contact section, an Email row that copies the sourced address with clipboard confirmation, LinkedIn and the owner-supplied Instagram link. The Contact row can become a contact-form destination when a working form is available.
+- Misc. contains one Sound effects switch. The popovers support hover and click, keyboard, touch, Escape and outside dismissal. Only one extension is active at a time.
+- The Résumé item opens the owner’s supplied PDF by click, tap or r. Its optimized first page rises from the viewport bottom on fine-pointer hover, outside the navbar’s transformed container. Reduced motion positions the sheet immediately.
+
+
+## Current implementation checkpoint
+
+- The implemented portfolio routes are `/`, `/work/homepro` and `/work/leep-ring`. The Cleaning Group remains a homepage entry pending its case-study route.
+- The HomePro research section places the supplied transparent assistant WebM after the findings and before the workflow subsection. Start muted inline looping only in view, pause offscreen or in a hidden tab, and provide a keyboard-operable pause/play control. Use the transparent still for reduced motion or when playback or alpha decoding fails.
+- The résumé PDF, résumé preview and approved interface WAVs are first-party assets in the repository. The radio does not play music. Its visual playing state is development-only.

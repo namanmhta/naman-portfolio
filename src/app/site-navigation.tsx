@@ -5,43 +5,23 @@ import { loadInterfaceSound, playInterfaceClick, setInterfaceSound } from "./int
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { magneticEvents } from "./magnetic-control";
+import { NavExtension, SocialLinks, SoundSwitch } from "./nav-extensions";
 import styles from "./shell.module.css";
 
 const availabilityMessage = "Open to new projects — let's build something together.";
+const resumeHref = "/resume/naman-mehta.pdf";
 const preferenceKey = "portfolio-single-key-shortcuts";
 // Next reuses a fresh prefetch. Check often enough to keep the window after
 // its five-minute stale time short without starting a request on every check.
 const routePrefetchCheckMs = 5_000;
+type Extension = "s" | "m";
 const destinations = [
   { key: "h", label: "Home", hash: "", target: "main-content" },
   { key: "w", label: "Work", hash: "#work", target: "work" },
   { key: "c", label: "Contact", hash: "#contact", target: "contact" },
 ] as const;
-
-function moveMagneticItem(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-  const item = event.currentTarget;
-  const { left, top, width, height } = item.getBoundingClientRect();
-  const axis = (position: number, size: number) => Math.max(-1, Math.min(1, position / size * 2 - 1));
-  item.dataset.magneticHover = "";
-  item.style.setProperty("--magnetic-x", `${4 * axis(event.clientX - left, width)}px`);
-  item.style.setProperty("--magnetic-y", `${3 * axis(event.clientY - top, height)}px`);
-}
-
-function resetMagneticItem(event: PointerEvent<HTMLElement>) {
-  const item = event.currentTarget;
-  delete item.dataset.magneticHover;
-  item.style.removeProperty("--magnetic-x");
-  item.style.removeProperty("--magnetic-y");
-}
-
-const magneticEvents = {
-  onPointerEnter: moveMagneticItem,
-  onPointerMove: moveMagneticItem,
-  onPointerLeave: resetMagneticItem,
-  onPointerCancel: resetMagneticItem,
-};
 
 export default function SiteNavigation() {
   const pathname = usePathname();
@@ -52,6 +32,7 @@ export default function SiteNavigation() {
   const singlesEnabled = useRef(true);
   const banner = useRef<HTMLAnchorElement>(null);
   const [activeHash, setActiveHash] = useState("");
+  const [extension, setExtension] = useState<{ key: Extension; pinned: boolean } | null>(null);
   const [shortcutsEnabled, setShortcutsEnabled] = useState(true);
   const isHome = pathname === "/";
   const currentHash = isHome
@@ -159,9 +140,19 @@ export default function SiteNavigation() {
     };
   }, [isHome, router]);
 
-  const [interfaceSounds, setInterfaceSounds] = useState(false);
+  const [interfaceSounds, setInterfaceSounds] = useState(true);
 
   const navigateByShortcut = useEffectEvent((destination: typeof destinations[number]) => navigate(destination));
+  const openByShortcut = useEffectEvent((key: Extension) => {
+    nav.current?.querySelector<HTMLButtonElement>(`[data-shortcut="${key}"]`)?.focus();
+    setExtension(current => key === "m" && current?.key === key ? null : { key, pinned: true });
+  });
+  const escapeExtension = useEffectEvent(() => {
+    if (!extension) return false;
+    nav.current?.querySelector<HTMLButtonElement>(`[data-shortcut="${extension.key}"]`)?.focus();
+    setExtension(null);
+    return true;
+  });
 
   useEffect(() => {
     try { singlesEnabled.current = localStorage.getItem(preferenceKey) !== "off"; }
@@ -176,26 +167,54 @@ export default function SiteNavigation() {
       if (event.target instanceof Element &&
           event.target.closest("input, textarea, select, [contenteditable], [role='textbox'], dialog[open]")) return;
       if (guide.current?.open) return;
+      if (event.key === "Escape" && escapeExtension()) { event.preventDefault(); return; }
       if (event.key === "?" && !event.altKey) {
         event.preventDefault();
         playInterfaceClick();
+        setExtension(null);
         guide.current?.showModal();
         return;
       }
       const legacy = event.altKey && event.shiftKey;
       if (!legacy && (event.altKey || !singlesEnabled.current)) return;
-      const key = legacy ? event.code.match(/^Key([HWC])$/)?.[1].toLowerCase() : event.key.toLowerCase();
+      const key = legacy ? event.code.match(/^Key([HWRCSM])$/)?.[1].toLowerCase() : event.key.toLowerCase();
+      if (key === "r") {
+        event.preventDefault();
+        playInterfaceClick();
+        setExtension(null);
+        window.open(resumeHref, "_blank", "noopener,noreferrer");
+        return;
+      }
+      if (key === "s" || key === "m") {
+        event.preventDefault();
+        playInterfaceClick();
+        openByShortcut(key);
+        return;
+      }
       const destination = destinations.find(item => item.key === key);
       if (!destination) return;
       event.preventDefault();
       playInterfaceClick();
       navigateByShortcut(destination);
     }
+    function closeOutside(event: PointerEvent) {
+      const component = event.target instanceof Element ? event.target.closest("[data-nav-extension]") : null;
+      if (!component || !nav.current?.contains(component)) setExtension(null);
+    }
+
+    const closeExtension = () => setExtension(null);
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    document.addEventListener("pointerdown", closeOutside);
+    window.addEventListener("popstate", closeExtension);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      document.removeEventListener("pointerdown", closeOutside);
+      window.removeEventListener("popstate", closeExtension);
+    };
   }, []);
 
   function navigate(destination: typeof destinations[number]) {
+    setExtension(null);
     if (!isHome) {
       lenis?.reset();
       router.push(`/${destination.hash}`);
@@ -231,7 +250,7 @@ export default function SiteNavigation() {
       )}
       <header data-peel-source="nav" className={styles.header}>
         <nav ref={nav} className={styles.nav} aria-label="Primary">
-          {destinations.map(destination => (
+          {destinations.slice(0, 2).map(destination => (
             <Link key={destination.key} href={`/${destination.hash}`} prefetch={false}
               aria-current={currentHash === destination.hash
                 ? (destination.hash ? "location" : "page") : undefined}
@@ -243,12 +262,28 @@ export default function SiteNavigation() {
               </span>
             </Link>
           ))}
-          <button type="button" {...magneticEvents} className={styles.guideButton} aria-label="Keyboard shortcuts" aria-haspopup="dialog"
-            aria-keyshortcuts="?" onClick={() => guide.current?.showModal()}>
-            <span className={styles.navVisual}>?</span>
-          </button>
+          <a href={resumeHref} target="_blank" rel="noopener noreferrer" data-resume-link {...magneticEvents}
+            aria-keyshortcuts={shortcutsEnabled ? "R" : undefined}>
+            <span className={styles.navVisual}>Résumé <kbd aria-hidden="true" className={styles.keycap}>r</kbd></span>
+          </a>
+          <span className={styles.navSeparator} aria-hidden="true" />
+          {(["s", "m"] as const).map(key => (
+            <NavExtension key={key} label={key === "s" ? "Socials" : "Misc."} shortcut={key}
+              shortcutsEnabled={shortcutsEnabled} open={extension?.key === key}
+              onHover={() => setExtension(current => current?.key === key ? current : { key, pinned: false })}
+              onExit={() => setExtension(current => current?.key === key ? null : current)}
+              onBlur={() => setExtension(current => current?.key === key ? null : current)}
+              onToggle={() => setExtension(current => current?.key === key && current.pinned ? null : { key, pinned: true })}>
+              {key === "s" ? <SocialLinks onContact={() => navigate(destinations[2])} /> :
+                <SoundSwitch enabled={interfaceSounds} onToggle={() => {
+                  setInterfaceSounds(!interfaceSounds);
+                  setInterfaceSound(!interfaceSounds);
+                }} />}
+            </NavExtension>
+          ))}
         </nav>
       </header>
+      <div className={styles.resumePreview} aria-hidden="true" />
       <dialog ref={guide} className={styles.guide} aria-labelledby="shortcut-title">
         <h2 id="shortcut-title">Keyboard shortcuts</h2>
         <dl>
@@ -257,16 +292,13 @@ export default function SiteNavigation() {
               <dt><kbd className={styles.keycap}>{destination.key}</kbd></dt><dd>{destination.label}</dd>
             </div>
           ))}
+          <div><dt><kbd className={styles.keycap}>r</kbd></dt><dd>Open résumé</dd></div>
+          <div><dt><kbd className={styles.keycap}>s</kbd></dt><dd>Socials</dd></div>
+          <div><dt><kbd className={styles.keycap}>m</kbd></dt><dd>Miscellaneous settings</dd></div>
           <div><dt><kbd className={styles.keycap}>?</kbd></dt><dd>Open this guide</dd></div>
         </dl>
         <label><input type="checkbox" checked={shortcutsEnabled}
           onChange={event => toggleShortcuts(event.target.checked)} /> Enable single-letter shortcuts</label>
-        <label data-tooltip="Play a mechanical click on activation">
-          <input type="checkbox" data-sound-managed checked={interfaceSounds} onChange={event => {
-            setInterfaceSounds(event.target.checked);
-            setInterfaceSound(event.target.checked);
-          }} /> Interface sounds
-        </label>
         <form method="dialog"><button type="submit">Close</button></form>
       </dialog>
     </>

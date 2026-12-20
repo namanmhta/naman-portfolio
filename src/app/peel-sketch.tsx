@@ -111,9 +111,9 @@ export function syncSketch(layer: HTMLDivElement, sources: readonly HTMLElement[
     drawing.append(mark);
   });
 
-  const image = hero.querySelector("img");
-  if (image) {
-    const { x, y, width, height } = image.getBoundingClientRect();
+  const portraitBounds = hero.querySelector("[data-home-portrait]");
+  if (portraitBounds) {
+    const { x, y, width, height } = portraitBounds.getBoundingClientRect();
     const figure = vector("svg", { x, y, width, height, viewBox: "0 0 100 100" });
     figure.append(...portrait.map((d, i) => vector("path", {
       d, "stroke-width": [.32, 1.05, .85, .83, .9, .45][i], opacity: [.38, .93, .97, .91, .92, .62][i],
