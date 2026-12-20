@@ -53,6 +53,10 @@ function audioState() {
   return audio = { context, gain, buffers: {} };
 }
 
+export function getInterfaceAudioContext() {
+  return audioState().context;
+}
+
 function decode(state: ReturnType<typeof audioState>, sound: Sound) {
   return state.buffers[sound] ??= (sound === "radio" ? loadRadioBytes() : fetchSound("/audio/mechanical-click.wav"))
     .then(bytes => state.context.decodeAudioData(sound === "radio" ? bytes.slice(0) : bytes))

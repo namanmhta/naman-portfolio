@@ -73,3 +73,12 @@
 @keyframes indicator-in {
   from { opacity: 0; scale: .8; }
 }
+
+.status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

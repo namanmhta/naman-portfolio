@@ -131,6 +131,7 @@ a:active {
 }
 
 .interface-tooltip[data-visible] { opacity: 1; scale: 1; }
+.interface-tooltip[data-tooltip-suppressed] { transition: none; }
 
 @starting-style {
   .interface-tooltip[data-visible] { opacity: 0; scale: .97; }

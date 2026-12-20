@@ -2,15 +2,57 @@
 
 **M04 is approved. M05 HomePro is complete for the v0.5.0 checkpoint. M06 Leep Ring is ready for private review. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
 
+## Interactive footer checkpoint
+
+- This checkpoint includes the SIGNAL / 001 contact footer and waveform, the Behance dropdown link, the paper-peel hint, the living portrait, and persistent radio playback. It is a source checkpoint for review.
+- Checkpoint validation passed lint, typecheck and production build. Chromium rechecked both form states at 320–1440px, waveform input and 30 fps drawing, four radio-active route round trips, the playlist and fade ramps, Socials and the case lightbox.
+- Live contact delivery remains pending a server-side Resend key and verified sender. The repository has no privacy page. Physical-device and Safari verification, track distribution clearance, and public deployment remain open.
+
+## SIGNAL / 001 waveform and footer rows
+
+- HOME-015. Reduced the base waveform band by 40%, separated red selection from the density mask and gave the square pixels more negative space. Separated the scoped uppercase navigation and credits rows. The interaction, radio graph and contact form retain the previous implementation.
+- Chromium checked the footer across mobile and desktop widths, both form states, keyboard focus, waveform shockwaves and actual radio response. Lint, typecheck and production build passed.
+
+## SIGNAL / 001 final refinements · awaiting review
+
+- HOME-015 and INT-110. The supplied reference guided the left-aligned heading, dense travelling pixel signal and inline centered form. Existing typography, rails, theme tokens and the independent radio graph remain in place. The form enclosure transitions over 450ms and keeps draft contents in the current tab session.
+- Chromium at 320px, 390px, 768px, 1024px and 1440px verified centering, focus, Escape, draft retention and no horizontal overflow. The waveform ran at 30–31 fps, with zero idle rendering offscreen or in reduced motion. A radio-active stress pass with 32 shockwaves and four route round trips retained one canvas loop and uninterrupted audio. Local navigation timings were 79–592ms versus 69–607ms in the previous footer build. Lint, typecheck and production build passed.
+- The contact endpoint passed origin, request-size, validation, honeypot and rate-limit checks, plus mocked provider success and failure. The browser preserved drafts on failure and only showed confirmation on a successful response. Live delivery requires a Resend key and verified sender. Public multi-instance operation needs a shared rate-limit store if a global cap is required. No existing privacy page was found.
+
+## SIGNAL / 001 contact footer · awaiting review
+
+- HOME-015 and INT-110. Replaced the homepage footer with a deterministic halftone waveform, fine-pointer displacement, a silent post-gain analyser on the existing radio, and a native contact dialog. Used the written layout brief because no Concept A image was included. No privacy route exists to link.
+- Lint, typecheck and production build passed. Chromium checked 320px, 390px, 768px, 1024px and 1440px without horizontal overflow or radio overlap. The three email links, clipboard action, Escape and focus restoration, and Back to top passed. The active analyser produced nonzero bins and 30 canvas frames in one second. The waveform recovered exactly to its resting pixels and stopped drawing or sampling when idle, offscreen, hidden, or in reduced motion.
+- The four radio tracks and 250/300/400ms gain ramps passed retesting. Four route round trips retained a single 30 Hz sampling loop. During a real-time production run, navigation after 3, 5 and 10 minutes showed the destination in 114ms, 108ms and 132ms while retaining the same audio element and advancing playback. Mobile and reduced-motion checks used Chromium emulation.
+
+## Behance in Socials
+
+- NAV-001. Added the same Behance profile already linked in the homepage footer to Socials. Chromium verified desktop hover, mobile-emulated tap and link focus. Lint, typecheck and production build passed.
+
+## Paper-peel tooltip · awaiting review
+
+- The shared tooltip now responds within 24px of the folded edge and over the original handle. Chromium verified proximity outside the draggable area, immediate suppression during dragging, stationary reappearance after spring recovery, viewport edge flipping and the reduced-motion fallback. Lint, typecheck and production build passed.
+
+## Radio music playback · awaiting review
+
+- INT-110. Root-mounted native audio now plays the four supplied, unmodified MP3s. The shared Web Audio context uses a dedicated 30% music gain, with 300ms Play/Resume, 250ms Pause, and sequential 400ms track fades. The existing mechanical switch and Misc. preference remain independent.
+- Lint, typecheck and isolated production build passed. Instrumented desktop and mobile Chromium verified actual music output, no initial MP3 download, playlist order and wrap, pause/resume, rapid inputs, re-entry after an audio error, and one media element across route changes. Captured gain ramps matched 250, 300 and 400ms. Pointer and keyboard activation used one switch recording per Play/Pause activation. Distribution rights and physical Safari/iOS verification remain open.
+- In a real-time Chromium production run, the same media element continued through destinations shown in 110ms, 137ms and 45ms after 3, 5 and 10 minutes of playback. Ten automatic starts were observed by the final checkpoint.
+
+## Living portrait particles · awaiting review
+
+- HOME-003. The existing portrait canvas now uses stable sampled fragments, a 54px pointer field, independent drift and damped returns. The padded drawing area lets particles cross the silhouette without changing the portrait's layout, resting asset, or magnetic movement.
+- Lint, typecheck and production build passed. Chromium verified slow and rapid pointer movement, continuous motion during a five-second stationary hover, re-entry during recovery, detached pixels within the padded canvas, exact resting-image restoration, and no idle redraws. Touch and reduced-motion checks passed in emulation. The browser recording is available for review.
+
 ## Portfolio branch checkpoint
 
 - The implemented routes are the homepage, HomePro and Leep Ring. This checkpoint includes the paper peel, interactive portrait and name, editorial spacing and heading hierarchy, navigation extensions and résumé preview, project navigation and lightbox, HomePro assistant exhibit, and approved interface audio.
-- The radio has interface effects and development-only Play/Pause state changes. Music playback and the Cleaning Group case-study route are pending. Public deployment and final cross-browser and physical-device review remain open.
+- At this checkpoint the radio had interface effects and development-only Play/Pause state changes. The current music implementation is recorded above. The Cleaning Group case-study route is pending. Public deployment and final cross-browser and physical-device review remain open.
 
 ## Radio switch audio · awaiting review
 
 - The supplied 10,924-byte WAV replaces the procedural Play/Pause effect. Both activations use one full 340ms buffer at unity gain and normal speed. The radio asset is loaded and decoded once while effects are enabled, and playback stays gated on activation.
-- Chromium verified both transients on pointer Play and keyboard Pause, with one source per activation and one shared context. Scheduling took 1.9ms and 0.3ms in the instrumented run. The Misc. switch muted both activations, a reload retained the off preference, and Next still used the general click. Play/Pause state changes remain development-only.
+- Chromium verified both transients on pointer Play and keyboard Pause, with one source per activation and one shared context. Scheduling took 1.9ms and 0.3ms in the instrumented run. The Misc. switch muted both activations, a reload retained the off preference, and Next still used the general click. At that checkpoint, Play/Pause state changes were development-only.
 
 ## HomePro assistant motion exhibit · awaiting review
 

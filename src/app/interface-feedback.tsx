@@ -18,16 +18,19 @@ export default function InterfaceFeedback() {
     const fine = matchMedia("(any-hover: hover) and (any-pointer: fine)");
     const controller = new AbortController();
     const options = { signal: controller.signal, passive: true };
+    const proximity = document.querySelector<SVGPathElement>("[data-tooltip-proximity]");
+    let lastPointer: PointerEvent | null = null;
     let target: Element | null = null;
     let pointer = false;
     let width = 0;
     let height = 0;
     let press: { x: number; y: number; managed: boolean } | null = null;
 
-    function hide() {
+    function hide(immediate = false) {
       if (!target) return;
       target = null;
       pointer = false;
+      tooltip.toggleAttribute("data-tooltip-suppressed", immediate);
       tooltip.removeAttribute("data-visible");
       if (tooltip.matches(":popover-open")) tooltip.hidePopover();
     }
@@ -41,6 +44,7 @@ export default function InterfaceFeedback() {
         width = tooltip.offsetWidth;
         height = tooltip.offsetHeight;
       }
+      tooltip.removeAttribute("data-tooltip-suppressed");
       target = element;
       pointer = event !== null;
 
@@ -71,16 +75,34 @@ export default function InterfaceFeedback() {
     }
 
     const anchor = (element: EventTarget | null) => element instanceof Element ? element.closest("[data-tooltip]") : null;
+    function nearCorner(event: PointerEvent, hit: EventTarget | null = event.target) {
+      if (!proximity?.hasAttribute("data-tooltip-ready")) return null;
+      // The fixed fold SVG uses viewport coordinates.
+      const point = new DOMPoint(event.clientX, event.clientY);
+      const onHandle = hit instanceof Element && hit.hasAttribute("data-peel-handle");
+      return (onHandle || proximity.isPointInFill(point) || proximity.isPointInStroke(point)) &&
+        !document.querySelector(":modal") ? proximity : null;
+    }
+
+    document.addEventListener("tooltip-proximity-change", () => {
+      if (!proximity?.hasAttribute("data-tooltip-ready")) {
+        if (target === proximity) hide(true);
+      } else if (lastPointer && fine.matches && nearCorner(lastPointer, document.elementFromPoint(lastPointer.clientX, lastPointer.clientY))) {
+        show(proximity, lastPointer);
+      }
+    }, options);
     document.addEventListener("pointermove", event => {
       if (event.pointerType === "touch" || !fine.matches) return;
-      const element = anchor(event.target);
+      lastPointer = event;
+      const element = anchor(event.target) ?? nearCorner(event);
       if (element || pointer) show(element, event);
     }, options);
     document.addEventListener("pointerout", event => {
-      if (pointer && !anchor(event.relatedTarget)) hide();
+      if (!event.relatedTarget) lastPointer = null;
+      if (pointer && (!event.relatedTarget || (target !== proximity && !anchor(event.relatedTarget)))) hide();
     }, options);
     document.addEventListener("pointerdown", event => {
-      hide();
+      hide(target !== null && target === proximity);
       press = event.isPrimary && event.button === 0 ? {
         x: event.clientX,
         y: event.clientY,
@@ -94,10 +116,10 @@ export default function InterfaceFeedback() {
       const element = anchor(event.target);
       if (element && event.target instanceof Element && event.target.matches(":focus-visible")) show(element, null);
     }, options);
-    document.addEventListener("focusout", hide, options);
-    document.addEventListener("scroll", hide, { ...options, capture: true });
-    window.addEventListener("resize", hide, options);
-    window.addEventListener("blur", hide, options);
+    document.addEventListener("focusout", () => hide(), options);
+    document.addEventListener("scroll", () => hide(), { ...options, capture: true });
+    window.addEventListener("resize", () => hide(), options);
+    window.addEventListener("blur", () => { lastPointer = null; hide(); }, options);
     document.addEventListener("keydown", event => { if (event.key === "Escape") hide(); }, options);
     function activate(event: MouseEvent) {
       if (!event.isTrusted || (event.type === "auxclick" && event.button !== 1) || !(event.target instanceof Element)) return;

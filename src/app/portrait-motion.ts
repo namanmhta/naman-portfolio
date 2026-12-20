@@ -2,62 +2,74 @@ import { spring } from "./peel-motion";
 
 export const portraitHover = "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)";
 
-const cell = 4;
-const radius = 34;
-const maxShift = 7;
+const spacing = 6;
+const radius = 54;
+const maxShift = 29;
 
-type Area = { x: number; y: number; width: number; height: number };
+type Particle = {
+  x: number;
+  y: number;
+  size: number;
+  phase: number;
+  rate: number;
+  dx: number;
+  dy: number;
+  vx: number;
+  vy: number;
+};
 
-function drawFragments(context: CanvasRenderingContext2D, image: HTMLImageElement, clean: HTMLCanvasElement,
-  width: number, height: number,
-  x: number, y: number, strength: number, previous: Area | undefined) {
-  const sampleX = image.naturalWidth / width;
-  const sampleY = image.naturalHeight / height;
-  if (previous) {
-    // Restore whole backing pixels so repeated partial redraws cannot leave sampling seams.
-    const scaleX = clean.width / width;
-    const scaleY = clean.height / height;
-    const left = Math.floor(previous.x * scaleX);
-    const top = Math.floor(previous.y * scaleY);
-    const w = Math.ceil((previous.x + previous.width) * scaleX) - left;
-    const h = Math.ceil((previous.y + previous.height) * scaleY) - top;
-    context.save();
-    context.resetTransform();
-    context.clearRect(left, top, w, h);
-    context.drawImage(clean, left, top, w, h, left, top, w, h);
-    context.restore();
-  }
+function sampleParticles(clean: HTMLCanvasElement, width: number, height: number) {
+  const context = clean.getContext("2d");
+  if (!context) return [];
+  const { data } = context.getImageData(0, 0, clean.width, clean.height);
+  const particles: Particle[] = [];
 
-  const startX = Math.max(0, Math.floor((x - radius) / cell) * cell);
-  const startY = Math.max(0, Math.floor((y - radius) / cell) * cell);
-  const endX = Math.min(width, x + radius);
-  const endY = Math.min(height, y + radius);
-  const fragments = [];
-
-  for (let row = startY; row < endY; row += cell) {
-    for (let column = startX; column < endX; column += cell) {
-      const pattern = ((column * 19) ^ (row * 43) ^ ((column + row) * 7)) % 97;
-      const distance = Math.hypot(column + cell / 2 - x, row + cell / 2 - y);
-      const influence = Math.max(0, 1 - distance / radius);
-      const displacement = maxShift * influence * influence * strength;
-      if (pattern > 40 || displacement < .55) continue;
-
-      const w = Math.min(cell, width - column);
-      const h = Math.min(cell, height - row);
-      const angle = pattern * 2.4;
-      fragments.push({ column, row, w, h, dx: Math.cos(angle) * displacement, dy: Math.sin(angle) * displacement });
-      context.clearRect(column, row, w, h);
+  for (let y = 0; y + spacing <= height; y += spacing) {
+    for (let x = 0; x + spacing <= width; x += spacing) {
+      const seed = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+      if (seed % 7 > 3) continue;
+      const size = 2 + seed % 4;
+      const u = Math.floor((x + size / 2) * clean.width / width);
+      const v = Math.floor((y + size / 2) * clean.height / height);
+      if (data[(v * clean.width + u) * 4 + 3] < 160) continue;
+      particles.push({ x, y, size, phase: seed % 628 / 100, rate: 9 + seed % 6,
+        dx: 0, dy: 0, vx: 0, vy: 0 });
     }
   }
-  for (const { column, row, w, h, dx, dy } of fragments) {
-    context.drawImage(image, column * sampleX, row * sampleY, w * sampleX, h * sampleY, column + dx, row + dy, w, h);
+  return particles;
+}
+
+function moveParticle(particle: Particle, cursor: { x: number; y: number } | undefined, dt: number, seconds: number) {
+  let targetX = 0;
+  let targetY = 0;
+  if (cursor) {
+    const x = particle.x + particle.size / 2 - cursor.x;
+    const y = particle.y + particle.size / 2 - cursor.y;
+    const homeDistance = Math.hypot(x, y);
+    const flightX = x + particle.dx;
+    const flightY = y + particle.dy;
+    const flightDistance = Math.hypot(flightX, flightY);
+    const influence = Math.max(0, 1 - homeDistance / radius);
+    const nearby = Math.hypot(particle.dx, particle.dy) > 1 ? Math.max(0, 1 - flightDistance / 25) : 0;
+    const power = Math.min(maxShift, maxShift * influence ** 1.25 + nearby * 7);
+    const angle = Math.atan2(y, x) + Math.sin(particle.phase) * .48;
+    const drift = Math.max(influence, nearby * .6) * 5;
+    const phase = seconds * (2.6 + (particle.rate - 9) * .47) + particle.phase;
+    targetX = Math.cos(angle) * power + drift * Math.sin(phase) + nearby * 4 * flightX / Math.max(1, flightDistance);
+    targetY = Math.sin(angle) * power + drift * Math.cos(phase * .73 + particle.phase) + nearby * 4 * flightY / Math.max(1, flightDistance);
   }
 
-  const margin = maxShift + cell + 1;
-  const left = Math.max(0, startX - margin);
-  const top = Math.max(0, startY - margin);
-  return { x: left, y: top, width: Math.min(width, Math.ceil(endX + margin)) - left,
-    height: Math.min(height, Math.ceil(endY + margin)) - top };
+  if (!targetX && !targetY && Math.hypot(particle.dx, particle.dy, particle.vx / 12, particle.vy / 12) < .28) {
+    particle.dx = particle.dy = particle.vx = particle.vy = 0;
+    return false;
+  }
+  const sx = spring(particle.dx, targetX, particle.vx, dt, particle.rate, .84);
+  const sy = spring(particle.dy, targetY, particle.vy, dt, particle.rate, .84);
+  particle.dx = sx.position;
+  particle.dy = sy.position;
+  particle.vx = sx.velocity;
+  particle.vy = sy.velocity;
+  return true;
 }
 
 export function attachPortraitMotion(bounds: HTMLElement, visual: HTMLElement, canvas: HTMLCanvasElement, image: HTMLImageElement) {
@@ -67,7 +79,9 @@ export function attachPortraitMotion(bounds: HTMLElement, visual: HTMLElement, c
   const lift = { position: 0, velocity: 0 };
   let context: CanvasRenderingContext2D | null | undefined;
   let clean: HTMLCanvasElement | undefined;
-  let previous: Area | undefined;
+  let particles: Particle[] = [];
+  let bleed = 0;
+  let ready = false;
   let frame = 0;
   let time = 0;
   let width = 0;
@@ -97,22 +111,18 @@ export function attachPortraitMotion(bounds: HTMLElement, visual: HTMLElement, c
     }
     const moving = [step(x, targetX), step(y, targetY), step(lift, active ? 1 : 0)].some(Boolean);
 
-    if (!active && !moving) {
-      reset();
-      return;
-    }
-
     const shiftX = Math.max(-6, Math.min(6, x.position));
     const shiftY = Math.max(-6, Math.min(6, y.position));
     const strength = Math.max(0, Math.min(1, lift.position));
     const scale = 1 + .03 * strength;
     visual.style.transform = `translate(${shiftX}px, ${shiftY}px) scale(${scale})`;
 
-    let following = false;
-    if (point && image.complete && image.naturalWidth && width > 0 && height > 0) {
+    let drifting = false;
+    if (point && image.complete && image.naturalWidth) {
       if (context === undefined) context = canvas.getContext("2d");
       if (context) {
-        if (!previous || !clean) {
+        if (!ready || !clean) {
+          bleed = Number.parseFloat(getComputedStyle(canvas).getPropertyValue("--portrait-bleed"));
           const ratio = Math.min(devicePixelRatio, 2);
           const pixelWidth = Math.round(width * ratio);
           const pixelHeight = Math.round(height * ratio);
@@ -121,34 +131,58 @@ export function attachPortraitMotion(bounds: HTMLElement, visual: HTMLElement, c
             clean.width = pixelWidth;
             clean.height = pixelHeight;
             clean.getContext("2d")?.drawImage(image, 0, 0, pixelWidth, pixelHeight);
+            particles = sampleParticles(clean, width, height);
           }
-          canvas.width = pixelWidth;
-          canvas.height = pixelHeight;
-          context.drawImage(clean, 0, 0);
-          context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+          canvas.width = Math.round((width + 2 * bleed) * ratio);
+          canvas.height = Math.round((height + 2 * bleed) * ratio);
+          const scaleX = canvas.width / (width + 2 * bleed);
+          const scaleY = canvas.height / (height + 2 * bleed);
+          context.setTransform(scaleX, 0, 0, scaleY, bleed * scaleX, bleed * scaleY);
           visual.dataset.distorted = "";
+          ready = true;
         }
         const target = sample ?? { ...point };
         const blend = 1 - Math.exp(-dt * 58);
         target.x += (point.x - target.x) * blend;
         target.y += (point.y - target.y) * blend;
-        following = Math.hypot(point.x - target.x, point.y - target.y) > .1;
-        sample = following ? target : { ...point };
+        sample = target;
 
-        // Undo the visual transform so the disturbance tracks the pointer in image space.
-        const localX = (sample.x - width / 2 - shiftX) / scale + width / 2;
-        const localY = (sample.y - height / 2 - shiftY) / scale + height / 2;
-        previous = drawFragments(context, image, clean, width, height, localX, localY, strength, previous);
+        // Convert the pointer to the same local coordinates as the magnetic image.
+        const cursor = active ? { x: (sample.x - width / 2 - shiftX) / scale + width / 2,
+          y: (sample.y - height / 2 - shiftY) / scale + height / 2 } : undefined;
+        const flying = particles.filter(particle => moveParticle(particle, cursor, dt, now / 1000));
+        drifting = flying.length > 0;
+
+        context.clearRect(-bleed, -bleed, width + 2 * bleed, height + 2 * bleed);
+        context.drawImage(clean, 0, 0, width, height);
+        // Leave a faint trace as each tile lifts, keeping facial features readable.
+        context.globalCompositeOperation = "destination-out";
+        for (const { x, y, size, dx, dy } of flying) {
+          context.globalAlpha = Math.min(.75, Math.hypot(dx, dy) / 13);
+          context.fillRect(x, y, size, size);
+        }
+        context.globalCompositeOperation = "source-over";
+        const sx = clean.width / width;
+        const sy = clean.height / height;
+        for (const { x, y, size, dx, dy } of flying) {
+          context.globalAlpha = Math.min(1, Math.hypot(dx, dy) / 2);
+          context.drawImage(clean, x * sx, y * sy, size * sx, size * sy, x + dx, y + dy, size, size);
+        }
+        context.globalAlpha = 1;
       }
     }
-    if (moving || following) frame = requestAnimationFrame(render);
+    if (moving || drifting) frame = requestAnimationFrame(render);
+    else if (!active) reset();
   }
 
   function aim(event: globalThis.PointerEvent) {
     if (event.pointerType !== "mouse" || !preference.matches) return;
     const box = bounds.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    if (width !== box.width || height !== box.height) previous = undefined;
+    if (width !== box.width || height !== box.height) {
+      ready = false;
+      clean = undefined;
+    }
     ({ width, height } = box);
     point = {
       x: Math.max(0, Math.min(width, event.clientX - box.left)),
@@ -171,7 +205,8 @@ export function attachPortraitMotion(bounds: HTMLElement, visual: HTMLElement, c
     frame = 0;
     active = false;
     point = sample = undefined;
-    previous = undefined;
+    ready = false;
+    for (const particle of particles) particle.dx = particle.dy = particle.vx = particle.vy = 0;
     for (const state of [x, y, lift]) {
       state.position = state.velocity = 0;
     }
@@ -180,6 +215,12 @@ export function attachPortraitMotion(bounds: HTMLElement, visual: HTMLElement, c
     delete visual.dataset.distorted;
   }
 
+  function onImageLoad() {
+    if (active) schedule();
+  }
+
+  image.addEventListener("load", onImageLoad);
+  window.addEventListener("blur", leave);
   bounds.addEventListener("pointerenter", aim);
   bounds.addEventListener("pointermove", aim);
   bounds.addEventListener("pointerleave", leave);
@@ -187,6 +228,8 @@ export function attachPortraitMotion(bounds: HTMLElement, visual: HTMLElement, c
   preference.addEventListener("change", reset);
   window.addEventListener("resize", reset);
   return () => {
+    image.removeEventListener("load", onImageLoad);
+    window.removeEventListener("blur", leave);
     bounds.removeEventListener("pointerenter", aim);
     bounds.removeEventListener("pointermove", aim);
     bounds.removeEventListener("pointerleave", leave);

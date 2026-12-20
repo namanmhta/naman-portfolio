@@ -18,6 +18,7 @@ export default function BehindTheDesign() {
     const layer = component?.querySelector<HTMLDivElement>("[data-sketch]");
     const handle = root.current?.querySelector("button");
     const drawing = root.current?.querySelector<SVGSVGElement>("[data-fold]");
+    const proximity = drawing?.querySelector("[data-tooltip-proximity]");
     const cut = drawing?.querySelector("[data-cut]");
     const paper = drawing?.querySelector<SVGPathElement>("[data-paper]");
     const grain = drawing?.querySelector("[data-grain]");
@@ -30,7 +31,7 @@ export default function BehindTheDesign() {
     const pickup = drawing?.querySelector("circle");
     const hero = document.getElementById("home-hero");
     const portrait = hero?.querySelector("img");
-    if (!component || !layer || !handle || !drawing || !cut || !paper || !grain || !crease || !gradient || !contactInk || !contact || !castInk || !cast || !pickup || !hero || !portrait) return;
+    if (!component || !layer || !handle || !drawing || !proximity || !cut || !paper || !grain || !crease || !gradient || !contactInk || !contact || !castInk || !cast || !pickup || !hero || !portrait) return;
 
     const sources = [...document.querySelectorAll<HTMLElement>("[data-peel-source]")];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -49,6 +50,13 @@ export default function BehindTheDesign() {
     let recovering = false;
     let drag: { id: number; target: Element; start: PeelPoint; origin: PeelPoint } | undefined;
 
+    const syncProximity = () => {
+      const ready = !inspection && !handle.hidden && !entering && !holding && !recovering && !drag && !reduced.matches;
+      if (proximity.hasAttribute("data-tooltip-ready") === ready) return;
+      proximity.toggleAttribute("data-tooltip-ready", ready);
+      proximity.dispatchEvent(new Event("tooltip-proximity-change", { bubbles: true }));
+    };
+
     const aimGradient = (fill: Element, from: PeelPoint, to: PeelPoint) => {
       fill.setAttribute("x1", String(from.x));
       fill.setAttribute("y1", String(from.y));
@@ -64,6 +72,7 @@ export default function BehindTheDesign() {
       layer.style.clipPath = `path("${fold.opening}")`;
       cut.setAttribute("d", fold.opening);
       paper.setAttribute("d", fold.sheet);
+      if (!entering && !holding && !recovering && !drag) proximity.setAttribute("d", fold.sheet);
       grain.setAttribute("d", fold.sheet);
       crease.setAttribute("d", fold.crease);
       contact.setAttribute("d", fold.opening);
@@ -126,6 +135,7 @@ export default function BehindTheDesign() {
       const pointer = drag;
       drag = undefined;
       delete handle.dataset.pulling;
+      syncProximity();
       if (pointer?.target.hasPointerCapture(pointer.id)) pointer.target.releasePointerCapture(pointer.id);
       moveTo(rest, momentum, animated ? 10.7 : 0, () => {
         recovering = false;
@@ -135,6 +145,8 @@ export default function BehindTheDesign() {
         cut.removeAttribute("visibility");
         layer.replaceChildren();
         showRestingSketch();
+        proximity.setAttribute("d", paper.getAttribute("d") ?? "");
+        syncProximity();
       });
     };
 
@@ -205,6 +217,7 @@ export default function BehindTheDesign() {
       };
       lastMove = performance.now();
       handle.dataset.pulling = "";
+      syncProximity();
       target.setPointerCapture(event.pointerId);
       pickup.removeAttribute("data-active");
       paper.removeAttribute("data-active");
@@ -255,6 +268,7 @@ export default function BehindTheDesign() {
       reveal();
       holding = true;
       recovering = false;
+      syncProximity();
       handle.setAttribute("aria-pressed", "true");
       moveTo(keyboardPull(bounds), still, 23);
       timer = window.setTimeout(() => close(true), 2400);
@@ -273,6 +287,7 @@ export default function BehindTheDesign() {
       if (entering || drag || holding || recovering || (scrollY !== 0 && !layer.hidden)) close(false);
       showCorner();
       showRestingSketch();
+      syncProximity();
     }, { ...options, passive: true });
     reduced.addEventListener("change", reset, options);
     reset();
@@ -285,6 +300,7 @@ export default function BehindTheDesign() {
           navigation.type === "back_forward" || inspection || reduced.matches || scrollY !== 0 || handle.hidden) return;
 
       entering = true;
+      syncProximity();
       paint({ x: rest.x / 12, y: rest.y / 12 });
       timer = window.setTimeout(() => {
         reveal();
@@ -331,11 +347,13 @@ export default function BehindTheDesign() {
         <path data-cast fill="url(#peel-cast)" />
         <path data-contact fill="url(#peel-contact)" />
         <path data-paper data-sound-managed fill="url(#peel-paper)" />
+        <path data-tooltip-proximity data-tooltip="hold & drag to peel" fill="transparent"
+          stroke="transparent" strokeWidth={48} strokeLinejoin="round" pointerEvents="none" />
         <path data-grain fill="url(#peel-fibre)" />
         <path data-crease fill="none" stroke="#757575" strokeWidth=".6" strokeOpacity=".25" />
         <circle data-sound-managed className={styles.pickup} r="26" fill="transparent" />
       </svg>
-      <button className={styles.handle} type="button" data-sound-managed aria-label="Behind the design" aria-pressed="false" hidden />
+      <button data-peel-handle className={styles.handle} type="button" data-sound-managed aria-label="Behind the design" aria-pressed="false" hidden />
     </div>
   );
 }

@@ -33,3 +33,15 @@ Use approved URLs and proof before adding live links, case outcomes or testimoni
 - Résumé lists mehtanaman21@gmail.com. Confirm the public contact address and review the PDF for personal details before publishing. Omit the phone number from homepage copy unless requested.
 - The submitted PDF and current revised résumé support DesignOWeb dates, CSE education, 10 delivered projects and the three project summaries. They record design work across four Cleaning Group websites and a CRM, and component reuse across follow-up designs. Treat these as owner-supplied claims. Confirm per-site role, timing and outcomes in the dedicated workspace before publication.
 - Draft privacy headings: Hosting and site usage, External links, Contact. Write the actual disclosures after confirming deployment behavior. The P0 scope includes direct contact, without an on-site submission form.
+
+
+## Radio playlist · private review
+
+| Order | Track | Artist | Source excerpt |
+|---|---|---|---|
+| 01 | Sober | TOOL | 00:09–01:09 |
+| 02 | Parabola | TOOL | 00:00–01:00 |
+| 03 | Forever Tonight | Pantera | 00:09–01:09 |
+| 04 | 10’s — Guitar Solo | Pantera | 02:50–03:50 |
+
+Use the four supplied MP3 excerpts unchanged. The fourth file is the updated Dimebag Darrell guitar-solo submission. The timestamps are the owner-supplied source ranges. Clear distribution rights before public release.

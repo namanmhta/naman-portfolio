@@ -40,11 +40,12 @@
 }
 
 .portraitCanvas {
+  --portrait-bleed: 44px;
   display: none;
   position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
+  inset: calc(-1 * var(--portrait-bleed));
+  inline-size: calc(100% + 2 * var(--portrait-bleed));
+  block-size: calc(100% + 2 * var(--portrait-bleed));
 }
 
 .identity,

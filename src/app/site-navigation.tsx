@@ -2,6 +2,7 @@
 
 import { loadInterfaceSound, playInterfaceClick, setInterfaceSound } from "./interface-sound";
 
+import { resumeHref } from "./contact-details";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,7 +12,6 @@ import { NavExtension, SocialLinks, SoundSwitch } from "./nav-extensions";
 import styles from "./shell.module.css";
 
 const availabilityMessage = "Open to new projects — let's build something together.";
-const resumeHref = "/resume/naman-mehta.pdf";
 const preferenceKey = "portfolio-single-key-shortcuts";
 // Next reuses a fresh prefetch. Check often enough to keep the window after
 // its five-minute stale time short without starting a request on every check.

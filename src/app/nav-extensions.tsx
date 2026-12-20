@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { contactEmail, instagram, linkedIn } from "./contact-details";
+import { behance, contactEmail, instagram, linkedIn } from "./contact-details";
 import { magneticEvents } from "./magnetic-control";
 import styles from "./nav-extensions.module.css";
 import shell from "./shell.module.css";
@@ -12,6 +12,7 @@ const icons = {
   email: "M3 4h12v10H3z M3 5l6 5 6-5",
   linkedin: "M3 3h12v12H3z M6.2 8v4.5m0-6.7v.2M9 12.5V8m0 2c0-2.4 3-2.4 3 0v2.5",
   instagram: "M6 3h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z M11.5 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M12.5 5.5h.05",
+  behance: "M2.5 5h3.4a2 2 0 0 1 0 4H2.5m3.4 0a2.2 2.2 0 0 1 0 4.4H2.5V5M11 6h4m.5 6.1a2.7 2.7 0 1 1 .4-2.1h-5.2",
   copy: "M6 6h9v9H6z M12 6V3H3v9h3",
   check: "M4 9l3 3 7-7",
 };
@@ -103,6 +104,9 @@ export function SocialLinks({ onContact }: { onContact: () => void }) {
       </a>
       <a href={instagram} target="_blank" rel="noopener noreferrer" className={styles.row} {...magneticEvents}>
         <span className={rowVisual}><Icon name="instagram" />Instagram</span>
+      </a>
+      <a href={behance} target="_blank" rel="noopener noreferrer" className={styles.row} {...magneticEvents}>
+        <span className={rowVisual}><Icon name="behance" />Behance</span>
       </a>
     </>
   );

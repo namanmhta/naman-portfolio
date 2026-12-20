@@ -1,4 +1,4 @@
-import { linkedIn } from "./contact-details";
+import SignalFooter from "./signal-footer";
 import BehindTheDesign from "./behind-the-design";
 import ScrollRuler from "./scroll-ruler";
 import Image from "next/image";
@@ -73,11 +73,6 @@ const education = [
     platform: "Coursera",
     href: "https://coursera.org/verify/professional-cert/K6H5GZVCBHNW",
   },
-] as const;
-
-const contactProfiles = [
-  { name: "LinkedIn", href: linkedIn },
-  { name: "Behance", href: "https://www.behance.net/namanmehta21" },
 ] as const;
 
 export default function HomePage() {
@@ -177,19 +172,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer id="contact" aria-labelledby="contact-title" className={`${styles.section} ${styles.footer}`} tabIndex={-1}>
-        <h2 id="contact-title" className={styles.sectionTitle}><span className={editorial.headingSupport}>Get in</span> touch</h2>
-        <div className={styles.contactRow}>
-          <ul className={styles.profiles} role="list">
-            {contactProfiles.map(({ name, href }) => (
-              <li key={name}>
-                <a href={href}>{name} <span aria-hidden="true">↗</span></a>
-              </li>
-            ))}
-          </ul>
-          <span className={editorial.meta}>namanmehta.me</span>
-        </div>
-      </footer>
+      <SignalFooter className={`${styles.section} ${styles.footer}`} />
     </div>
   );
 }
