@@ -2,6 +2,10 @@
 
 **M04 is approved. M05 HomePro is complete for the v0.5.0 checkpoint. M06 Leep Ring and M07 24/7 Cleaning Group are ready for private review. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
 
+## Leep Ring homepage year label
+
+- HOME-005. Leep Ring now shows 2026 in the shared project year rail. Production Chromium at 390px and 1440px confirmed matching placement, typography, spacing, borders and diagonal hatching across all three cards. Lint, typecheck and production build passed.
+
 ## Pre-launch Git checkpoint
 
 - Final isolated production build, lint, typecheck and Chromium M09 smoke passed. Production browser source maps are disabled, and the build emitted no public .map files. The checkpoint includes all three case studies, the audit fixes and the final portrait refinements.

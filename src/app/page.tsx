@@ -54,6 +54,7 @@ const selectedWork = [
       href: "/work/leep-ring",
       heroName: projectHeroNames.leepRing,
       cover: leepHero,
+      year: "2026",
       coverAlt: "A smart ring frames the Leep app’s Sleep screen against a dark background",
       app: "https://apps.apple.com/us/app/leep-ring/id6751873126",
       tools: ["Figma", "ChatGPT", "Claude", "Jitter"],
