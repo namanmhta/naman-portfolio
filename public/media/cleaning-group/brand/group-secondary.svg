@@ -1,0 +1,22 @@
+<svg width="24" height="24" viewBox="40 86 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="filter0_d_9_4967" x="0" y="0" width="197" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="4"></feOffset>
+<feGaussianBlur stdDeviation="2"></feGaussianBlur>
+<feComposite in2="hardAlpha" operator="out"></feComposite>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_9_4967"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_9_4967" result="shape"></feBlend>
+</filter>
+<filter id="filter1_d_9_4967" x="0" y="76" width="197" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="4"></feOffset>
+<feGaussianBlur stdDeviation="2"></feGaussianBlur>
+<feComposite in2="hardAlpha" operator="out"></feComposite>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_9_4967"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_9_4967" result="shape"></feBlend>
+</filter>
+</defs><path d="M59.95 107C57.8667 107 55.8083 106.546 53.775 105.638C51.7417 104.729 49.8917 103.442 48.225 101.775C46.5583 100.108 45.2708 98.2583 44.3625 96.225C43.4542 94.1917 43 92.1333 43 90.05C43 89.75 43.1 89.5 43.3 89.3C43.5 89.1 43.75 89 44.05 89H48.1C48.3333 89 48.5417 89.0792 48.725 89.2375C48.9083 89.3958 49.0167 89.5833 49.05 89.8L49.7 93.3C49.7333 93.5667 49.725 93.7917 49.675 93.975C49.625 94.1583 49.5333 94.3167 49.4 94.45L46.975 96.9C47.3083 97.5167 47.7042 98.1125 48.1625 98.6875C48.6208 99.2625 49.125 99.8167 49.675 100.35C50.1917 100.867 50.7333 101.346 51.3 101.788C51.8667 102.229 52.4667 102.633 53.1 103L55.45 100.65C55.6 100.5 55.7958 100.387 56.0375 100.312C56.2792 100.238 56.5167 100.217 56.75 100.25L60.2 100.95C60.4333 101.017 60.625 101.137 60.775 101.312C60.925 101.488 61 101.683 61 101.9V105.95C61 106.25 60.9 106.5 60.7 106.7C60.5 106.9 60.25 107 59.95 107Z" fill="#111111" transform="matrix(1 0 0 1 0 0)"></path></svg>

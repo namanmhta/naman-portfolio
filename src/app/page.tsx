@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import SignalFooter from "./signal-footer";
 import BehindTheDesign from "./behind-the-design";
 import ScrollRuler from "./scroll-ruler";
@@ -10,7 +11,25 @@ import { ExperienceRows, Interests } from "./home-details";
 import { InteractiveName, InteractivePortrait } from "./home-identity";
 import { projectTools } from "./home-tools";
 import ProjectCard, { type FeaturedProject } from "./project-card";
+import { cleaningCover, cleaningCoverAlt } from "./work/cleaning-group/media";
 import { projectHeroNames } from "./work/_components/project-transition";
+
+export const metadata: Metadata = {
+  title: "Naman Mehta",
+  alternates: { canonical: "https://namanmehta.me/" },
+  openGraph: {
+    type: "website",
+    url: "https://namanmehta.me/",
+    title: "Naman Mehta · Product Designer & Design Engineer",
+    description: "Product design and engineering for AI-enabled products and complex workflows.",
+    images: [{
+      url: "https://namanmehta.me/media/naman-portrait-distorted.webp",
+      width: 768,
+      height: 768,
+      alt: "Naman Mehta in profile",
+    }],
+  },
+};
 
 const selectedWork = [
   {
@@ -41,7 +60,19 @@ const selectedWork = [
       timeline: "Aug — Sept 2026",
     },
   },
-  { name: "24/7 Cleaning Group", summary: "A UK cleaning group project spanning the parent site, fleet, pressure and truck washing sites, and a CRM. The case focuses on reusable design and quotation journeys." },
+  {
+    name: "24/7 Cleaning Group",
+    summary: "Four websites and an AI-assisted CRM for a UK commercial cleaning group — from first enquiry to lead management.",
+    study: {
+      href: "/work/cleaning-group",
+      heroName: projectHeroNames.cleaningGroup,
+      cover: cleaningCover,
+      coverAlt: cleaningCoverAlt,
+      year: "2026",
+      tools: ["Figma", "Jitter", "ChatGPT", "Claude"],
+      timeline: "July – August 2026",
+    },
+  },
 ] satisfies readonly FeaturedProject[];
 
 const education = [

@@ -165,7 +165,7 @@ export default function SiteNavigation() {
     function handleKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.repeat || event.isComposing || event.metaKey || event.ctrlKey) return;
       if (event.target instanceof Element &&
-          event.target.closest("input, textarea, select, [contenteditable], [role='textbox'], dialog[open]")) return;
+          event.target.closest("form, input, textarea, select, [contenteditable], [role='textbox'], dialog[open]")) return;
       if (guide.current?.open) return;
       if (event.key === "Escape" && escapeExtension()) { event.preventDefault(); return; }
       if (event.key === "?" && !event.altKey) {

@@ -1,0 +1,22 @@
+<svg width="24" height="24" viewBox="138 10 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="filter0_d_9_4967" x="0" y="0" width="197" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="4"></feOffset>
+<feGaussianBlur stdDeviation="2"></feGaussianBlur>
+<feComposite in2="hardAlpha" operator="out"></feComposite>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_9_4967"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_9_4967" result="shape"></feBlend>
+</filter>
+<filter id="filter1_d_9_4967" x="0" y="76" width="197" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="4"></feOffset>
+<feGaussianBlur stdDeviation="2"></feGaussianBlur>
+<feComposite in2="hardAlpha" operator="out"></feComposite>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_9_4967"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_9_4967" result="shape"></feBlend>
+</filter>
+</defs><path d="M149.801 16.4895L151.287 15.0039C152.96 13.3312 155.149 12.6374 157.467 12.524C158.369 12.4799 158.819 12.4578 159.181 12.8193C159.542 13.1807 159.52 13.6314 159.476 14.5329C159.363 16.8505 158.669 19.0404 156.996 20.7131L155.51 22.1987C154.287 23.4221 153.939 23.77 154.196 25.097C154.45 26.1107 154.695 27.0923 153.958 27.8294C153.064 28.7235 152.248 28.7235 151.354 27.8294L144.171 20.646C143.276 19.7519 143.276 18.9363 144.171 18.0422C144.908 17.3051 145.889 17.5504 146.903 17.8039C148.23 18.0607 148.578 17.7129 149.801 16.4895Z" stroke-width="1.5" stroke-linejoin="round" stroke="white" transform="matrix(1 0 0 1 0 0)"></path><path d="M154.996 17H155.005" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white" transform="matrix(1 0 0 1 0 0)"></path><path d="M140.5 31.5L145.5 26.5" stroke-width="1.5" stroke-linecap="round" stroke="white" transform="matrix(1 0 0 1 0 0)"></path><path d="M146.5 31.5L148.5 29.5" stroke-width="1.5" stroke-linecap="round" stroke="white" transform="matrix(1 0 0 1 0 0)"></path><path d="M140.5 25.5L142.5 23.5" stroke-width="1.5" stroke-linecap="round" stroke="white" transform="matrix(1 0 0 1 0 0)"></path></svg>

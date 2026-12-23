@@ -29,6 +29,8 @@
 }
 
 .portrait img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
@@ -41,7 +43,7 @@
 
 .portraitCanvas {
   --portrait-bleed: 44px;
-  display: none;
+  display: block;
   position: absolute;
   inset: calc(-1 * var(--portrait-bleed));
   inline-size: calc(100% + 2 * var(--portrait-bleed));
@@ -100,7 +102,6 @@
   }
 
   .portraitVisual[data-distorted] img { opacity: 0; }
-  .portraitVisual[data-distorted] .portraitCanvas { display: block; }
 
   .nameMotion {
     transform: translate(calc(var(--magnetic-x, 0px) * .625), calc(var(--magnetic-y, 0px) * .83));

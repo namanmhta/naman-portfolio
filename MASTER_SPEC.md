@@ -102,6 +102,10 @@ Architecture is Next.js App Router with server-rendered professional content and
 
 ## M07 evidence gate
 
+- The Cleaning Group case uses the shared overview and 16:9 previews with on-demand full website views. Its approved Colour Ribbon presents five brand foundations using original logos, project-scoped fonts and the supplied palette values. The original loader runs only as a visible, optional exhibit and falls back to its poster with reduced motion.
+- Shared expandable images show a persistent icon and a contextual full-image or full-website label on pointer hover and keyboard focus.
+
+
 Before writing, verify who owned each parent or service-site deliverable. Use connected Figma when links arrive and confirm ownership with Naman. Record what he designed, co-designed, handed off or supported and credit collaborators. Show at least one approved example of a shared component and its service variant if available. An outcome needs its website, metric definition, baseline, period, source and clearance. Omit claims without evidence.
 
 ## Shared case study contract
@@ -243,6 +247,8 @@ Official sources checked 2026-12-13: [Next.js installation](https://nextjs.org/d
 
 ## Release controls
 
+Keep production browser source maps disabled. Verify that deployed public assets exclude private source, environment files and review-only archives. Browser-delivered JavaScript is inspectable, so confidential logic and credentials belong on the server.
+
 For P0, use build-time inclusion or a small typed release configuration for navigation and optional blocks where useful. Prefer leaving deferred public routes unregistered. If prototype files exist, exclude them from production or return a 404 from a server-side gate and exclude them from metadata, sitemap, prefetch and navigation. Keep restricted content outside any deployment. Do not install Three.js, Tone.js, game libraries or the backend SDK until the relevant post-launch milestone. Keep CSS/typed content and small client boundaries for P0. Run production build, accessibility and basic SEO checks, test direct access to deferred paths, then verify the publicly deployed professional routes and rollback point after release approval. The Jam proof should address audio gesture rules and device load. The backend proof should address moderation, stale aggregates and data minimization before enabling those routes.
 
 ## Global interactions and release gates
@@ -271,8 +277,8 @@ Default states are static. Music playback is off, and interface sounds use the p
 
 ### Homepage identity
 
-- Keep the approved transparent portrait at its original size and position. Move only its inner visual layer, up to 6px per axis and 3% scale, using the existing damped spring. On mouse hover, add a subtle silhouette outline and cast shadow. A padded Canvas 2D overlay samples square fragments from the original portrait. A local pointer field repels the fragments while independent drift keeps them moving during a stationary hover. On exit, damped springs restore the portrait and the canvas stops drawing after reconstruction.
-- Keep the accessible H1 as “Naman Mehta”. On mouse entry, calculate the visual age from the elapsed fraction of the current birthday-to-birthday interval, with anniversaries at midnight IST. Display four decimal places and `y/o` using the existing name typography. Overlap and stagger the character transitions, preserve the name's layout footprint, and restore the name on exit. Recalculate on entry without a timer. Both effects are decorative, silent, and inactive on touch and under reduced motion.
+- Keep the approved transparent portrait at its original size and position. Move only its inner visual layer, up to 6px per axis and 3% scale, using the existing damped spring. On mouse hover, add a subtle silhouette outline and cast shadow. A padded Canvas 2D overlay samples square fragments from the original portrait. A local pointer field repels the fragments while independent drift keeps them moving during a stationary hover. On exit, damped springs restore the portrait and return to the resting aura. The same canvas paints up to 58 portrait-coloured pixels drifting right from behind the silhouette at up to 60 draws per second at rest. Weight origins toward the hair and shoulder edges, with staggered, gently curved lifetimes and gradual fading. Pause offscreen and in hidden tabs. Use a static aura in reduced motion.
+- Keep the accessible H1 as “Naman Mehta”. On mouse entry, calculate the visual age from the elapsed fraction of the current birthday-to-birthday interval, with anniversaries at midnight IST. Display four decimal places and `y/o` using the existing name typography. Overlap and stagger the character transitions, preserve the name's layout footprint, and restore the name on exit. Recalculate on entry without a timer. The magnetic hover and age effects are decorative, silent, and inactive on touch and under reduced motion.
 
 ### Behind the Design
 
@@ -409,7 +415,11 @@ The shared toolbar shows Home (h), Work (w), Résumé (r), a vertical separator,
 
 ## Current implementation checkpoint
 
-- The implemented portfolio routes are `/`, `/work/homepro` and `/work/leep-ring`. The Cleaning Group remains a homepage entry pending its case-study route.
+- Homepage metadata targets `https://namanmehta.me/`. Sitemap includes the homepage while case studies remain in private review. Case routes retain noindex until public clearance. Crawler directives do not replace private access controls.
+- Responsive cover deliveries use the same approved uncropped artwork on the Cleaning Group card and case hero. The original export remains the viewer source.
+
+
+- The implemented portfolio routes are `/`, `/work/homepro`, `/work/leep-ring` and `/work/cleaning-group`. The Cleaning Group case study is ready for private review and awaits owner approval.
 - The HomePro research section places the supplied transparent assistant WebM after the findings and before the workflow subsection. Start muted inline looping only in view, pause offscreen or in a hidden tab, and provide a keyboard-operable pause/play control. Use the transparent still for reduced motion or when playback or alpha decoding fails.
 - The résumé PDF, résumé preview and approved interface WAVs are first-party assets in the repository. The root radio plays the supplied four-track playlist in private review, pending clearance for public distribution.
 

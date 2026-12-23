@@ -41,6 +41,10 @@
   text-align: start;
 }
 
+@media (min-width: 64rem) {
+  .footer h2 { font-size: 50px; }
+}
+
 .footer h2 span { display: block; color: var(--color-heading-secondary); }
 
 .stage {
@@ -108,7 +112,7 @@
   transition-delay: 0ms;
 }
 
-.hello span {
+.helloArrow {
   display: grid;
   place-items: center;
   inline-size: 43px;
@@ -117,13 +121,56 @@
   color: #fff;
 }
 
-.hello:is(:hover, :focus-visible) span, .send:is(:hover, :focus-visible) {
+.send:is(:hover, :focus-visible) {
   background: var(--color-accent-hover);
 }
 
-.hello:focus-visible { outline-offset: -3px; }
+.hello:focus-visible { outline-color: var(--color-text); outline-offset: -3px; }
 
-.hello:active span, .send:active { background: var(--color-accent-active); }
+.hello:active > .helloArrow, .send:active { background: var(--color-accent-active); }
+
+.rollDefinition {
+  position: absolute;
+  pointer-events: none;
+}
+
+.helloRoll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: inherit;
+  background: var(--color-accent);
+  color: var(--color-canvas);
+  pointer-events: none;
+}
+
+.helloRoll .helloArrow {
+  background: var(--color-canvas);
+  color: var(--color-accent);
+}
+
+.rollTile {
+  visibility: hidden;
+  transition: visibility 0ms calc(400ms - var(--pixel-delay));
+}
+
+.enclosure[data-expanded="false"] .hello:focus-visible .rollTile {
+  visibility: visible;
+  transition-delay: var(--pixel-delay);
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .enclosure[data-expanded="false"] .hello:hover .rollTile {
+    visibility: visible;
+    transition-delay: var(--pixel-delay);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello .rollTile { transition: none; }
+}
 
 .form {
   display: grid;
@@ -173,7 +220,7 @@
 }
 
 .send { padding-inline: var(--space-3); color: #fff; background: var(--color-accent); }
-.send:disabled { opacity: .72; cursor: wait; }
+.send[aria-disabled="true"] { opacity: .72; cursor: wait; }
 .honeypot { position: absolute; inset-inline-start: -10000px; inline-size: 1px; block-size: 1px; overflow: hidden; }
 
 .feedback {

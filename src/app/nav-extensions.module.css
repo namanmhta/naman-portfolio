@@ -60,7 +60,7 @@
 
 .row:is([data-magnetic-hover], :focus-visible) .rowVisual { background: #d7d7d7; }
 
-.copyFeedback {
+.copyFeedback, .trailingIcon {
   display: inline-flex;
   align-items: center;
   gap: 7px;

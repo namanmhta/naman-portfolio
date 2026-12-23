@@ -11,6 +11,8 @@ type Artwork = {
   title: string;
   preview: string;
   original: string;
+  originalWidth: number;
+  originalHeight: number;
   width: number;
   height: number;
   alt: string;
@@ -24,10 +26,12 @@ export default function ImageLightbox() {
   const releaseScroll = useRef<((restore: boolean) => void) | null>(null);
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [fullSize, setFullSize] = useState<Artwork | null>(null);
+  const [zoomed, setZoomed] = useState<Artwork | null>(null);
   const lenis = useLenis();
   const pathname = usePathname();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // The new case can receive input before its hero transition finishes.
     function open(event: MouseEvent) {
       if (!(event.target instanceof Element) || dialog.current?.open) return;
       const button = event.target.closest<HTMLButtonElement>("button[data-lightbox-src]");
@@ -38,6 +42,8 @@ export default function ImageLightbox() {
         title: button.dataset.lightboxTitle,
         preview: image.currentSrc || image.src,
         original: button.dataset.lightboxSrc,
+        originalWidth: Number(button.dataset.lightboxWidth || image.getAttribute("width")),
+        originalHeight: Number(button.dataset.lightboxHeight || image.getAttribute("height")),
         width: Number(image.getAttribute("width")),
         height: Number(image.getAttribute("height")),
         alt: image.alt,
@@ -81,7 +87,9 @@ export default function ImageLightbox() {
     if (!artwork) return;
     const preview = new URL(artwork.preview, location.href);
     const original = new URL(artwork.original, location.href);
-    if (preview.href === original.href || Number(preview.searchParams.get("w")) >= artwork.width) return;
+    const optimizedSource = preview.searchParams.get("url");
+    if (preview.href === original.href || (optimizedSource && new URL(optimizedSource, location.href).href === original.href &&
+      Number(preview.searchParams.get("w")) >= artwork.originalWidth)) return;
     const image = new window.Image();
     image.fetchPriority = "low";
     image.src = original.href;
@@ -100,6 +108,9 @@ export default function ImageLightbox() {
     trigger.current = null;
   }
 
+  const originalReady = !!artwork && fullSize === artwork;
+  const canZoom = originalReady && artwork.originalHeight !== artwork.height;
+
   return (
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="case-image-title" onClose={onClose}
       onKeyDown={event => {
@@ -111,9 +122,16 @@ export default function ImageLightbox() {
       }}>
       <header className={styles.header}>
         <h2 id="case-image-title">{artwork?.title}</h2>
-        <button type="button" ref={closeButton} onClick={() => dialog.current?.close()}>
-          Close <span aria-hidden="true">×</span>
-        </button>
+        <div className={styles.controls}>
+          <button type="button" ref={closeButton} onClick={() => dialog.current?.close()}>
+            Close <span aria-hidden="true">×</span>
+          </button>
+          {canZoom && (
+            <button type="button" aria-pressed={zoomed === artwork} onClick={() => setZoomed(zoomed === artwork ? null : artwork)}>
+              Actual size
+            </button>
+          )}
+        </div>
       </header>
       <div ref={canvas} className={styles.canvas} role="region" aria-label="Enlarged image" tabIndex={0} data-lenis-prevent
         onClick={event => {
@@ -122,9 +140,11 @@ export default function ImageLightbox() {
           dialog.current?.close();
         }}>
         {artwork && (
-          <Image className={styles.image} src={fullSize === artwork ? artwork.original : artwork.preview}
-            alt={artwork.alt} width={artwork.width} height={artwork.height} unoptimized
-            style={{ "--lightbox-image-width": `${artwork.width}px` } as CSSProperties} />
+          <Image className={styles.image} src={originalReady ? artwork.original : artwork.preview}
+            alt={artwork.alt} width={originalReady ? artwork.originalWidth : artwork.width}
+            height={originalReady ? artwork.originalHeight : artwork.height} unoptimized
+            data-actual-size={zoomed === artwork || undefined}
+            style={{ "--lightbox-image-width": `${originalReady ? artwork.originalWidth : artwork.width}px` } as CSSProperties} />
         )}
       </div>
     </dialog>

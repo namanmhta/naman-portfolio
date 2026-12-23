@@ -23,19 +23,30 @@ export function CaseSection({ id, label, title, intro, children }: {
   );
 }
 
-export function ImageTrigger({ src, title, className, description, phone, children }: {
+export function ImageTrigger({ src, title, className, description, phone, original, website, children }: {
   src: string;
   title: string;
   className?: string;
   description?: string;
   phone?: boolean;
+  website?: boolean;
+  original?: { src: string; width: number; height: number };
   children: ReactNode;
 }) {
+  const action = website ? "View full website" : "View full image";
   return (
     <button type="button" className={`${styles.imageTrigger} ${className ?? ""}`}
-      data-phone={phone || undefined} data-lightbox-src={src} data-lightbox-title={title}
-      aria-label={`Inspect image: ${title}`} aria-describedby={description} aria-haspopup="dialog">
+      data-phone={phone || undefined} data-lightbox-src={original?.src ?? src} data-lightbox-title={title}
+      data-lightbox-width={original?.width} data-lightbox-height={original?.height}
+      aria-label={`${action}: ${title}`} aria-describedby={description} aria-haspopup="dialog">
       {children}
+      <span className={styles.expand} aria-hidden="true">
+        <span className={styles.expandLabel}>{action}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M15 4h5v5M20 4l-6 6M9 20H4v-5M4 20l6-6" />
+        </svg>
+      </span>
     </button>
   );
 }

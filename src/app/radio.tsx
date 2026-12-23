@@ -25,7 +25,7 @@ export default function Radio() {
   const visual = `${shell.navVisual} ${styles.visual}`;
 
   return (
-    <div role="group" aria-label="Radio controls" data-radio
+    <aside aria-label="Radio controls" data-radio
       data-tooltip={state.requested || state.audible ? undefined : "hear me play"} className={styles.radio}>
       <audio ref={media} preload="none" hidden />
       <span className={styles.status} role="status">{state.error ? "Radio playback failed. Try Play again." : ""}</span>
@@ -44,6 +44,6 @@ export default function Radio() {
       <button type="button" aria-label="Next radio track" data-interface-click onClick={() => player.current?.skip(1)} {...magneticEvents}>
         <span className={visual} aria-hidden="true"><span className={styles.triangle} /></span>
       </button>
-    </div>
+    </aside>
   );
 }

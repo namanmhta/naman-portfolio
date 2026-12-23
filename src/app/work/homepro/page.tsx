@@ -100,12 +100,12 @@ export default function HomeProStudy() {
         />
       </header>
 
-      <section id="overview" className={styles.overview} tabIndex={-1} aria-labelledby="overview-title">
+      <section id="overview" className={editorial.overview} tabIndex={-1} aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
         <div>
           <p>HomePro is an AI-assisted home services platform connecting customers, service providers and business operations across three products.</p>
           <p>As the sole product designer, I designed the customer app, provider app and admin dashboard, created the design system, and supported developer handoff, implementation and QA.</p>
-          <dl className={styles.metadata}>
+          <dl className={editorial.metadata}>
             <div><dt>Role</dt><dd>Sole Product Designer</dd></div>
             <div><dt>Platform</dt><dd>Mobile &amp; desktop</dd></div>
             <div><dt>Design phase</dt><dd>2 months</dd></div>

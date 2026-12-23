@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  productionBrowserSourceMaps: false,
   images: {
     imageSizes: [32, 48, 64, 96, 128, 192, 256, 288, 320, 352, 384, 448, 512, 576],
     deviceSizes: [640, 704, 768, 832, 960, 1080, 1200, 1280, 1536, 1920, 2048, 2560, 3840],

@@ -198,3 +198,59 @@
 @media (min-width: 64rem) and (240px <= height < 320px) {
   .chapterRuler a { block-size: 20px; }
 }
+
+.overview {
+  display: grid;
+  gap: var(--section-heading-gap) var(--space-6);
+  margin-block: clamp(4rem, 6vw, 6rem) var(--space-6);
+  scroll-margin-block-start: 6rem;
+}
+
+.overview h2 {
+  margin: 0;
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.overview p { margin: 0; color: var(--color-secondary); line-height: 1.68; }
+.overview p + p { margin-block-start: var(--space-3); }
+
+.metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin-block: var(--space-6) 0;
+}
+.metadata dt { color: var(--color-muted); font: 400 0.75rem/1.5 var(--font-mono); }
+.metadata dd { margin: var(--space-1) 0 0; font-size: 1rem; font-weight: 400; }
+
+@media (min-width: 48rem) {
+  .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr); }
+  .metadata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.imageTrigger { position: relative; }
+.expand {
+  display: inline-flex;
+  position: absolute;
+  inset: .375rem .375rem auto auto;
+  align-items: center;
+  gap: .375rem;
+  max-inline-size: calc(100% - .75rem);
+  padding: .375rem;
+  border: 1px solid var(--color-divider);
+  border-radius: .375rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: .75rem;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.expand svg { flex: none; }
+.expandLabel { display: none; }
+.imageTrigger:focus-visible .expandLabel { display: inline; }
+@media (hover: hover) {
+  .imageTrigger:hover .expandLabel { display: inline; }
+}

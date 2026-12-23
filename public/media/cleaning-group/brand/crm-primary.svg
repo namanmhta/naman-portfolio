@@ -1,0 +1,16 @@
+<svg width="13" height="16" viewBox="59 16 13 16" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="filter0_dd_11_5063" x="0" y="0" width="227" height="50" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="1"></feOffset>
+<feGaussianBlur stdDeviation="1"></feGaussianBlur>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0627451 0 0 0 0 0.0941176 0 0 0 0 0.14902 0 0 0 0.04 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_11_5063"></feBlend>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="1"></feOffset>
+<feGaussianBlur stdDeviation="1.5"></feGaussianBlur>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0627451 0 0 0 0 0.0941176 0 0 0 0 0.14902 0 0 0 0.05 0"></feColorMatrix>
+<feBlend mode="normal" in2="effect1_dropShadow_11_5063" result="effect2_dropShadow_11_5063"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_11_5063" result="shape"></feBlend>
+</filter>
+</defs><path d="M60.3301 24H69.6601" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white" transform="matrix(1 0 0 1 0 0)"></path><path d="M65 19.3301V28.6601" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white" transform="matrix(1 0 0 1 0 0)"></path></svg>

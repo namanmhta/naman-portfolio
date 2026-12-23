@@ -36,6 +36,9 @@
   line-height: 1.68;
 }
 
+.reflection { composes: prose; }
+.reflection p { max-inline-size: none; }
+
 .prose p + p, .note { margin-block-start: var(--space-4); }
 
 .metadata, .categories, .outcomes {

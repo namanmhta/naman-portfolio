@@ -17,35 +17,18 @@
 
 .anchorTarget { scroll-margin-block-start: 6rem; }
 
-.overview {
-  display: grid;
-  gap: var(--section-heading-gap) var(--space-6);
-  margin-block: clamp(4rem, 6vw, 6rem) var(--space-6);
-  scroll-margin-block-start: 6rem;
-}
-
-.overview h2,
 .insight h3 {
   margin: 0;
-  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
   font-weight: 450;
   letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
-.overview p,
-.insight p { margin: 0; color: var(--color-secondary); line-height: 1.68; }
-.overview p + p,
-.insight p { margin-block-start: var(--space-3); }
-
-.metadata {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-4);
-  margin-block: var(--space-6) 0;
+.insight p {
+  margin: var(--space-3) 0 0;
+  color: var(--color-secondary);
+  line-height: 1.68;
 }
-.metadata dt { color: var(--color-muted); font: 400 0.75rem/1.5 var(--font-mono); }
-.metadata dd { margin: var(--space-1) 0 0; font-size: 1rem; font-weight: 400; }
 
 .insight {
   margin-block-start: clamp(2.5rem, 5vw, 5rem);
@@ -55,10 +38,6 @@
 }
 .insight h3 { font-size: clamp(1.375rem, 1.1rem + .7vw, 1.75rem); }
 
-@media (min-width: 48rem) {
-  .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr); }
-  .metadata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 .audiences,
 .mapping {

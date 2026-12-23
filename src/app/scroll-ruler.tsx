@@ -64,7 +64,7 @@ export default function ScrollRuler() {
 
   if (!sections.length) return null;
   return (
-    <div data-peel-source="ruler" className={styles.ruler} role="group" aria-label="Scroll progress" {...rulerProximity}>
+    <nav data-peel-source="ruler" className={styles.ruler} aria-label="Scroll progress" {...rulerProximity}>
       {ticks.map(tick => (
         <button data-ruler-tick key={tick} type="button" ref={element => { buttons.current[tick] = element; }}
           data-tooltip={sections[tick]}
@@ -84,6 +84,6 @@ export default function ScrollRuler() {
             jump(next);
           }} />
       ))}
-    </div>
+    </nav>
   );
 }

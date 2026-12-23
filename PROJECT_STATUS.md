@@ -1,6 +1,55 @@
 # Project status · 2026-12-17
 
-**M04 is approved. M05 HomePro is complete for the v0.5.0 checkpoint. M06 Leep Ring is ready for private review. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
+**M04 is approved. M05 HomePro is complete for the v0.5.0 checkpoint. M06 Leep Ring and M07 24/7 Cleaning Group are ready for private review. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
+
+## Pre-launch Git checkpoint
+
+- Final isolated production build, lint, typecheck and Chromium M09 smoke passed. Production browser source maps are disabled, and the build emitted no public .map files. The checkpoint includes all three case studies, the audit fixes and the final portrait refinements.
+- M09 remains in review. Clearances, contact delivery, independent accessibility and browser verification, and the measured return-navigation latency remain release gates. M10 remains pending.
+- GitHub reports a public repository with work as its default branch. Deployment and webhook settings could not be verified because the connected integration lacks access.
+
+## Homepage aura flow refinement · awaiting review
+
+- HOME-003. Increased the resting aura pool from 40 to 58, with more origins along the right-side hair and shoulder, independent lifetimes, curved rightward travel and gradual opacity envelopes. Retained the same canvas, hover scattering and visibility controls.
+- Lint, typecheck and production build passed. Chromium measured 30 → 60 draws per second on desktop. Renderer task time in the instrumented desktop samples was 54.8 → 59.2ms per second. Particle resets occurred below 4% opacity in the browser check.
+
+## Homepage portrait aura and browser tab · awaiting review
+
+- HOME-003. Added rightward portrait-coloured drift to the existing particle canvas, capped at 40 aura pixels. Static aura in reduced motion, with offscreen and hidden-tab rendering suspended. The homepage browser title is Naman Mehta and the favicon uses the portrait’s original transparency.
+- Lint, typecheck and production build passed. Chromium verified 320, 390, 768 and 1440px, hover recovery, static reduced motion, tab visibility handling, and a single transparent ICO with 16, 32, 48 and 64px frames. The icon was inspected against light and dark tab-colour swatches.
+- In an eight-round-trip Chromium comparison, median Home return was 69.5 → 78ms and case opening was 82.5 → 84ms. The 12-second visible-idle renderer task budget rose from 3.5 to 39.4ms per second. Idle heap and listener counts stayed essentially flat, and route-round-trip growth tracked the prior build. This short test did not measure long-session retention.
+
+## M09 · pre-launch quality audit · launch gates open
+
+- Resumed from the saved release candidate and recovered both full 0-, 3-, 5- and 10-minute navigation runs. Finalised the before/after metrics from the recorded Chromium and Lighthouse results. Marked browser source maps explicitly off in production. A fresh isolated lint, typecheck, build and browser smoke passed. Verified the public artifact inventory, Chromium forced-colour focus and touch-emulated résumé opening.
+
+- Branch `work` at `81bf162` had newer local portfolio work. The audit used a complete isolated working-tree baseline and did not commit, push or deploy.
+- Fixed keyboard focus during contact submission and the early case-image click after a hero transition. Added named landmarks, an accessible 404, a portrait favicon, homepage canonical/sharing metadata and a homepage-only sitemap. Responsive delivery now uses the same original Cleaning Group cover. Lint, typecheck and production build passed, with a focused browser smoke test at `scripts/m09-smoke.py`.
+- Chromium swept all four pages across nine widths. Before/after Lighthouse, interaction and idle-navigation measurements are in [M09-AUDIT.md](docs/M09-AUDIT.md). The owner retained the approved Fleet and CRM specimen colours after two AA contrast failures.
+- Public case and audio clearances, verified contact delivery, privacy and HTML résumé release scope, navigation latency, independent device/browser checks and external-link verification remain open. M09 is in review and M10 is pending.
+
+## M07 · Fleet artwork and Design system header · awaiting review
+
+- Added the supplied Fleet hero and full-page artwork, rebuilt the header around the five keyboard-accessible brand tabs, and gave the shallower full-width loader more space above it.
+- Lint, typecheck and production build passed. Chromium verified five widths from 320 to 1440px, Fleet on-demand viewing and zoom, brand selection and playback. Owner visual approval remains open.
+
+## M07 · second visual refinement · awaiting review
+
+- Applied full-width editorial alignment, the 60/40 quotation comparison, Leep Ring’s outcomes treatment, updated Fleet and Pressure brand artwork, accent-first swatches and the relocated 16:9 loader.
+- Lint, typecheck and production build passed. Chromium verified all five target widths and the existing viewer, brand tabs, clipboard, and loader. HomePro and Leep Ring passed image-viewer smoke checks.
+- The updated Fleet hero and full website screenshot are pending. The old Fleet preview and viewer entry are omitted. No push or public deployment.
+
+## M07 · final editorial and design system refinement · awaiting review
+
+- Refined the overview, website ecosystem, 16:9 hero previews and quotation comparison. Added five Colour Ribbon tabs, original logos, interactive button specimens and the original visibility-controlled loader. Added persistent expandable-image controls to the shared viewer triggers.
+- Lint, typecheck and isolated production build passed. Chromium verified all five target widths, exact palettes and clipboard, typography, reduced motion, loader playback, deferred image requests and keyboard viewer focus return. HomePro and Leep Ring viewer smoke checks and three active-radio navigation round trips passed. Initial desktop and mobile checks made no loader WebM or full-page image request.
+- Fleet is limited to the supplied 250px source. Owner approval, Safari and physical-device review remain open. No push or public deployment.
+
+## M07 · initial private review checkpoint
+
+- Implemented the eight-chapter case study and updated its homepage card. Both use the approved original 16:9 cover. The case distinguishes the four-step Pressure Washing example from the simplified form and labels the CRM data and proposed AI features.
+- Lint, typecheck and production build passed. Chromium verified 320–1440px, desktop and mobile layouts, keyboard routing, reduced motion, responsive ruler, viewer focus return and deferred full-image loading. HomePro and Leep Ring viewer smoke checks and radio continuity across three round trips passed.
+- Owner visual approval, Safari or physical-device QA, and public deployment remain open. The optional logo motion and CRM follow-up exhibit are outside this review.
 
 ## Interactive footer checkpoint
 
@@ -238,7 +287,7 @@ DEC-15 approved. P0 has no verified production release yet. The foundation and p
 
 ## DEC-16 scope update
 
-M07 · 24/7 Cleaning Group remains pending. Await Figma links, contribution confirmation, site-specific evidence and publication permissions. P0 launch sequence continues. No progress credit for the rename alone.
+At the scope-rename checkpoint, M07 still awaited contribution confirmation, site-specific evidence and publication permissions. The private-review implementation is recorded above.
 
 ## Master workspace organization
 
@@ -254,9 +303,9 @@ Track milestones independently. Prior roadmap baseline is 1/10 completed by coun
 | M04 | Professional homepage | Approved. Later education refinements await review. |
 | M05 | HomePro | Updated artwork and layout corrections verified, awaiting private owner review |
 | M06 | Leep Ring | Ready for private owner review. Public clearance pending. |
-| M07 | 24/7 Cleaning Group | Pending Figma links, ownership, evidence and clearance |
-| M08 | Résumé, contact and navigation | Pending |
-| M09 | Launch QA | Pending |
+| M07 | 24/7 Cleaning Group | Implemented and verified in Chromium for private review. Owner approval pending. |
+| M08 | Résumé, contact and navigation | PDF and navigation verified in Chromium. Contact provider, HTML résumé and privacy scope remain pending. |
+| M09 | Launch QA | Audit executed and fixes verified locally. Public readiness gates remain open. |
 | M10 | Verified public deployment | Pending |
 
 Record actual preview, commit or test evidence for each completed milestone. P1 can ship only if schedule-neutral. Review P2/P3 independently after production P0.

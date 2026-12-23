@@ -13,6 +13,7 @@ const icons = {
   linkedin: "M3 3h12v12H3z M6.2 8v4.5m0-6.7v.2M9 12.5V8m0 2c0-2.4 3-2.4 3 0v2.5",
   instagram: "M6 3h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z M11.5 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M12.5 5.5h.05",
   behance: "M2.5 5h3.4a2 2 0 0 1 0 4H2.5m3.4 0a2.2 2.2 0 0 1 0 4.4H2.5V5M11 6h4m.5 6.1a2.7 2.7 0 1 1 .4-2.1h-5.2",
+  arrowUpRight: "M5 13l8-8M6 5h7v7",
   copy: "M6 6h9v9H6z M12 6V3H3v9h3",
   check: "M4 9l3 3 7-7",
 };
@@ -85,7 +86,10 @@ export function SocialLinks({ onContact }: { onContact: () => void }) {
     <>
       <Link href="/#contact" prefetch={false} className={styles.row} {...magneticEvents}
         onNavigate={event => { event.preventDefault(); onContact(); }}>
-        <span className={rowVisual}><Icon name="contact" />Contact</span>
+        <span className={rowVisual}>
+          <Icon name="contact" />Contact
+          <span className={styles.trailingIcon}><Icon name="arrowUpRight" /></span>
+        </span>
       </Link>
       <button type="button" className={styles.row} {...magneticEvents} onClick={() => void copyEmail()}>
         <span className={rowVisual}>
@@ -100,13 +104,22 @@ export function SocialLinks({ onContact }: { onContact: () => void }) {
         {copyStatus === "copied" ? "Email copied" : copyStatus === "failed" ? "Copy unavailable" : ""}
       </span>
       <a href={linkedIn} target="_blank" rel="noopener noreferrer" className={styles.row} {...magneticEvents}>
-        <span className={rowVisual}><Icon name="linkedin" />LinkedIn</span>
+        <span className={rowVisual}>
+          <Icon name="linkedin" />LinkedIn
+          <span className={styles.trailingIcon}><Icon name="arrowUpRight" /></span>
+        </span>
       </a>
       <a href={instagram} target="_blank" rel="noopener noreferrer" className={styles.row} {...magneticEvents}>
-        <span className={rowVisual}><Icon name="instagram" />Instagram</span>
+        <span className={rowVisual}>
+          <Icon name="instagram" />Instagram
+          <span className={styles.trailingIcon}><Icon name="arrowUpRight" /></span>
+        </span>
       </a>
       <a href={behance} target="_blank" rel="noopener noreferrer" className={styles.row} {...magneticEvents}>
-        <span className={rowVisual}><Icon name="behance" />Behance</span>
+        <span className={rowVisual}>
+          <Icon name="behance" />Behance
+          <span className={styles.trailingIcon}><Icon name="arrowUpRight" /></span>
+        </span>
       </a>
     </>
   );

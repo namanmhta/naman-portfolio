@@ -1,11 +1,46 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { behance, instagram, linkedIn, resumeHref } from "./contact-details";
 import { attachSignalWave, type SignalPulse } from "./signal-wave";
 import styles from "./signal-footer.module.css";
 
 const draftKey = "signal-contact-draft";
+const rollDuration = 400;
+const rollPaths = Array.from({ length: 20 }, () => "");
+const columns = 33;
+const rows = 10;
+for (let y = 0; y < rows; y++) {
+  for (let x = 0; x < columns; x++) {
+    const jitter = ((x * 23 ^ y * 17 ^ (x + y) * 13) % 17) / 17;
+    const phase = x / (columns - 1) * .76 + y / (rows - 1) * .09 + jitter * .15;
+    const group = Math.min(rollPaths.length - 1, Math.floor(phase * rollPaths.length));
+    rollPaths[group] += `M${x / columns} ${y / rows}H${(x + 1) / columns}V${(y + 1) / rows}H${x / columns}Z`;
+  }
+}
+
+function HelloRoll() {
+  const clipId = useId();
+  return (
+    <>
+      <svg className={styles.rollDefinition} width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            {rollPaths.map((path, index) => (
+              <path key={index} className={styles.rollTile} d={path}
+                style={{ "--pixel-delay": `${index * rollDuration / rollPaths.length}ms` } as CSSProperties} />
+            ))}
+            <rect className={styles.rollTile} width="1" height="1"
+              style={{ "--pixel-delay": `${rollDuration}ms` } as CSSProperties} />
+          </clipPath>
+        </defs>
+      </svg>
+      <span className={styles.helloRoll} aria-hidden="true" style={{ clipPath: `url(#${clipId})` }}>
+        Say hello <span className={styles.helloArrow}>↗</span>
+      </span>
+    </>
+  );
+}
 
 export default function SignalFooter({ className }: { className: string }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -113,7 +148,8 @@ export default function SignalFooter({ className }: { className: string }) {
           <button ref={trigger} type="button" className={styles.hello} aria-controls="signal-contact-form"
             aria-expanded={expanded} inert={expanded}
             onClick={() => { setExpanded(true); pulse("open"); }}>
-            Say hello <span aria-hidden="true">↗</span>
+            Say hello <span className={styles.helloArrow} aria-hidden="true">↗</span>
+            <HelloRoll />
           </button>
           <form ref={form} id="signal-contact-form" className={styles.form} aria-label="Contact form"
             inert={!expanded} aria-busy={sending} onSubmit={send} onInput={saveDraft}
@@ -131,7 +167,7 @@ export default function SignalFooter({ className }: { className: string }) {
             <div className={styles.honeypot} aria-hidden="true">
               <input name="website" aria-label="Leave empty" autoComplete="off" tabIndex={-1} />
             </div>
-            <button type="submit" className={styles.send} disabled={sending}>Send message <span aria-hidden="true">→</span></button>
+            <button type="submit" className={styles.send} aria-disabled={sending}>Send message <span aria-hidden="true">→</span></button>
           </form>
           <p className={styles.feedback} role="status">{status}</p>
         </div>

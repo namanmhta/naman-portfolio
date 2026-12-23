@@ -1,0 +1,40 @@
+export const cleaningMedia = {
+  "cover": [2048, 1152],
+  "palette-fleet": [898, 1940],
+  "logo-fleet": [2048, 465],
+  "group-hero": [1920, 1080],
+  "group-full": [1440, 10073],
+  "fleet-hero": [1920, 1492],
+  "fleet-full": [1800, 14352],
+  "truck-hero": [1920, 1080],
+  "truck-full": [1440, 10279],
+  "pressure-hero": [1920, 1080],
+  "pressure-full": [1440, 11728],
+  "group-services": [1600, 3440],
+  "quote-before-01": [1500, 1079],
+  "quote-before-02": [1500, 1297],
+  "quote-before-03": [1500, 987],
+  "quote-before-04": [1500, 1030],
+  "quote-after": [1500, 1448],
+  "logo-group": [1500, 341],
+  "logo-truck": [1500, 341],
+  "typography": [1500, 963],
+  "palette-group": [898, 2434],
+  "palette-truck": [898, 2434],
+  "crm-dashboard": [1800, 2651],
+  "crm-leads": [1800, 1075],
+  "crm-lead-detail": [1800, 1288],
+  "crm-tasks": [1800, 1371],
+  "crm-communication": [1800, 3112],
+  "crm-dashboard-focus": [1920, 1080],
+  "crm-communication-focus": [1920, 1080],
+  "crm-ai-reply-focus": [1800, 1881],
+} as const;
+
+export const cleaningCover = {
+  src: "/media/cleaning-group/cover.webp",
+  width: cleaningMedia.cover[0],
+  height: cleaningMedia.cover[1],
+};
+
+export const cleaningCoverAlt = "24/7 Cleaning Group website and CRM interfaces presented in device mockups.";

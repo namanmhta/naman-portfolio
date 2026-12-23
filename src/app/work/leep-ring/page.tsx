@@ -206,7 +206,7 @@ export default function LeepRingStudy() {
       </CaseSection>
 
       <CaseSection id="reflection" label="09 / REFLECTION" title={<>Personalisation <span className={typography.headingSupport}>with purpose.</span></>}>
-        <div className={styles.prose}>
+        <div className={styles.reflection}>
           <p>The expressive Home exploration helped me see what made the app feel personal. The refined direction kept the context that spoke to the individual and gave useful measurements more room.</p>
           <p>With structured usability testing and post-launch data, I’d measure how quickly people can find a daily reading and check whether they understand it in relation to their usual patterns.</p>
         </div>
