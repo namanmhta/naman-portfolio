@@ -18,7 +18,6 @@ export const metadata: Metadata = {
 
 const chapters = [
   { id: "overview", label: "Overview" },
-  { id: "product", label: "Product" },
   { id: "challenge", label: "Challenge" },
   { id: "discovery", label: "Discovery" },
   { id: "designing-home", label: "Home redesign" },

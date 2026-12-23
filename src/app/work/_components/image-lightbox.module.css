@@ -43,7 +43,6 @@
   overflow-wrap: anywhere;
 }
 
-.controls { display: flex; gap: var(--space-2); }
 
 .header button {
   flex: none;
@@ -74,15 +73,12 @@
   transition: scale 220ms cubic-bezier(.22, 1, .36, 1);
 }
 
-.image[data-actual-size] { inline-size: var(--lightbox-image-width); max-inline-size: none; }
 
 .dialog[open] .image { scale: 1; }
 
 @starting-style {
   .dialog[open], .dialog[open]::backdrop { opacity: 0; }
-  .image[data-actual-size] { inline-size: var(--lightbox-image-width); max-inline-size: none; }
-
-.dialog[open] .image { scale: .96; }
+  .dialog[open] .image { scale: .96; }
 }
 
 @media (prefers-reduced-motion: reduce) {

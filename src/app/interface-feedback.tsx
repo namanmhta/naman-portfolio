@@ -53,7 +53,12 @@ export default function InterfaceFeedback() {
       const bottom = viewport.clientHeight - height - viewportInset;
       let x: number;
       let y: number;
-      if (event && !reduced.matches) {
+      if (element.hasAttribute("data-ruler-tick")) {
+        const rect = element.getBoundingClientRect();
+        // Expanded marks reach up to 54px from the mark's 8px inset.
+        x = rect.left + 70;
+        y = rect.top + (rect.height - height) / 2;
+      } else if (event && !reduced.matches) {
         const { clientX, clientY } = event;
         const left = clientX - width - pointerOffset;
         const flipLeft = clientX + pointerOffset > right &&

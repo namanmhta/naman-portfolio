@@ -177,7 +177,7 @@ export default function SignalFooter({ className }: { className: string }) {
           <nav aria-label="Contact links">
             <a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href={behance} target="_blank" rel="noopener noreferrer">Behance <span aria-hidden="true">↗</span></a>
-            <a href={resumeHref} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+            <a href={resumeHref} download>Download résumé <span aria-hidden="true">↓</span></a>
             <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
           </nav>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>

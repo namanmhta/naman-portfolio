@@ -26,7 +26,6 @@ const chapters = [
   { id: "quotation", label: "Quotation" },
   { id: "system", label: "Design system" },
   { id: "crm", label: "CRM" },
-  { id: "ai", label: "AI" },
   { id: "impact", label: "Impact" },
 ] as const;
 

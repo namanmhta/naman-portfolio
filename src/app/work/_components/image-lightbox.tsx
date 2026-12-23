@@ -26,7 +26,6 @@ export default function ImageLightbox() {
   const releaseScroll = useRef<((restore: boolean) => void) | null>(null);
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [fullSize, setFullSize] = useState<Artwork | null>(null);
-  const [zoomed, setZoomed] = useState<Artwork | null>(null);
   const lenis = useLenis();
   const pathname = usePathname();
 
@@ -109,7 +108,6 @@ export default function ImageLightbox() {
   }
 
   const originalReady = !!artwork && fullSize === artwork;
-  const canZoom = originalReady && artwork.originalHeight !== artwork.height;
 
   return (
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="case-image-title" onClose={onClose}
@@ -122,16 +120,9 @@ export default function ImageLightbox() {
       }}>
       <header className={styles.header}>
         <h2 id="case-image-title">{artwork?.title}</h2>
-        <div className={styles.controls}>
-          <button type="button" ref={closeButton} onClick={() => dialog.current?.close()}>
-            Close <span aria-hidden="true">×</span>
-          </button>
-          {canZoom && (
-            <button type="button" aria-pressed={zoomed === artwork} onClick={() => setZoomed(zoomed === artwork ? null : artwork)}>
-              Actual size
-            </button>
-          )}
-        </div>
+        <button type="button" ref={closeButton} onClick={() => dialog.current?.close()}>
+          Close <span aria-hidden="true">×</span>
+        </button>
       </header>
       <div ref={canvas} className={styles.canvas} role="region" aria-label="Enlarged image" tabIndex={0} data-lenis-prevent
         onClick={event => {
@@ -143,7 +134,6 @@ export default function ImageLightbox() {
           <Image className={styles.image} src={originalReady ? artwork.original : artwork.preview}
             alt={artwork.alt} width={originalReady ? artwork.originalWidth : artwork.width}
             height={originalReady ? artwork.originalHeight : artwork.height} unoptimized
-            data-actual-size={zoomed === artwork || undefined}
             style={{ "--lightbox-image-width": `${originalReady ? artwork.originalWidth : artwork.width}px` } as CSSProperties} />
         )}
       </div>

@@ -2,7 +2,14 @@
 
 **M04 is approved. M05 HomePro is complete for the v0.5.0 checkpoint. M06 Leep Ring and M07 24/7 Cleaning Group are ready for private review. Public deployment remains pending.** The selected repository is `namanmhta/naman-portfolio`.
 
-## Leep Ring homepage year label
+## Homepage and case study refinements
+
+- HOME-005. HomePro uses its short card title. A shared sticky 2026 rail covers all three projects and releases before Experience. Homepage timelines show month ranges. Case study dates and SEO are unchanged.
+- INT-103 and CASE-002. The homepage ruler shows six section destinations, and case rulers omit secondary Product and AI entries. The red active marker, proximity hover and smooth jumps are retained. Programmatically focused sections suppress the outline while interactive controls retain visible focus. The shared image viewer keeps only Close × and still loads the original image.
+- RES-001. The owner-supplied PDF is published byte-for-byte at a fresh path. Its first-page preview uses fresh artwork, and the navbar, R shortcut and footer download use the current document. The previous PDF path returned 404 on the production build.
+- Lint, typecheck, production build and the M09 smoke script passed. Production Chromium checks at 1440, 390 and 320px covered the sticky year bounds, navbar clearance, horizontal overflow, navigation, PDF download and all three lightboxes. Desktop checks also covered ruler proximity and label placement, arrow-key navigation, W, R, résumé hover and Escape dismissal.
+
+## Leep Ring homepage year label · superseded by shared year rail
 
 - HOME-005. Leep Ring now shows 2026 in the shared project year rail. Production Chromium at 390px and 1440px confirmed matching placement, typography, spacing, borders and diagonal hatching across all three cards. Lint, typecheck and production build passed.
 

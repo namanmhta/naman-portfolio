@@ -13,6 +13,9 @@ body {
   line-height: 1.6;
 }
 
+/* Section jumps retain focus for reading without drawing an outline around the destination. */
+:is(main, section, footer, #product-overview)[tabindex="-1"]:focus-visible { outline: none; }
+
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
@@ -91,10 +94,6 @@ a:active {
   @supports not selector(::-webkit-scrollbar) {
     :root { scrollbar-width: thin; scrollbar-color: #999 transparent; }
   }
-}
-
-:root {
-  --ruler-step: 6px;
 }
 
 [data-ruler-tick]::before {

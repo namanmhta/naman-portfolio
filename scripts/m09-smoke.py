@@ -62,9 +62,9 @@ def check(browser, base, artifacts):
     resume = nav.get_by_role("link", name="Résumé")
     with page.expect_popup() as opened:
         resume.press("Enter")
-    opened.value.wait_for_url("**/resume/naman-mehta.pdf")
+    opened.value.wait_for_url("**/resume/naman-mehta-product-designer.pdf")
     opened.value.close()
-    pdf = page.request.get(base + "/resume/naman-mehta.pdf")
+    pdf = page.request.get(base + "/resume/naman-mehta-product-designer.pdf")
     assert pdf.ok and pdf.body().startswith(b"%PDF")
 
     hello = page.get_by_role("button", name="Say hello")

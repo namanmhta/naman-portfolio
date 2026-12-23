@@ -34,7 +34,6 @@ export const metadata: Metadata = {
 const selectedWork = [
   {
     name: "HomePro",
-    title: "HomePro: Rethinking home services through one connected ecosystem.",
     summary: "Designed an AI-powered home services ecosystem spanning customer and service provider apps, supported by an admin dashboard.",
     study: {
       href: "/work/homepro",
@@ -54,8 +53,8 @@ const selectedWork = [
       href: "/work/leep-ring",
       heroName: projectHeroNames.leepRing,
       cover: leepHero,
-      year: "2026",
       coverAlt: "A smart ring frames the Leep app’s Sleep screen against a dark background",
+      year: "2026",
       app: "https://apps.apple.com/us/app/leep-ring/id6751873126",
       tools: ["Figma", "ChatGPT", "Claude", "Jitter"],
       timeline: "Aug — Sept 2026",
@@ -75,6 +74,14 @@ const selectedWork = [
     },
   },
 ] satisfies readonly FeaturedProject[];
+
+const projectGroups = new Map<string, FeaturedProject[]>();
+for (const project of selectedWork) {
+  const year = project.study.year;
+  const group = projectGroups.get(year);
+  if (group) group.push(project);
+  else projectGroups.set(year, [project]);
+}
 
 const education = [
   {
@@ -143,21 +150,28 @@ export default function HomePage() {
 
         <section id="work" aria-labelledby="work-title" className={styles.section} tabIndex={-1}>
           <h2 id="work-title" className={styles.sectionTitle}><span className={editorial.headingSupport}>Featured</span> Projects</h2>
-          <ul className={styles.projects} role="list">
-            {selectedWork.map(project => (
-              <li key={project.name} className={styles.projectRow}>
-                <ProjectCard {...project} />
-              </li>
-            ))}
-          </ul>
+          {Array.from(projectGroups, ([year, projects]) => (
+            <div key={year} className={styles.projectGroup}>
+              <div className={styles.projectRail}>
+                <time dateTime={year}>{year}</time>
+              </div>
+              <ul className={styles.projects} role="list">
+                {projects.map(project => (
+                  <li key={project.name} className={styles.projectRow}>
+                    <ProjectCard {...project} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
 
-        <section aria-labelledby="experience-title" className={styles.section}>
+        <section id="experience" aria-labelledby="experience-title" className={styles.section}>
           <h2 id="experience-title" className={styles.sectionTitle}>Experience</h2>
           <ExperienceRows />
         </section>
 
-        <section aria-labelledby="education-title" className={styles.section}>
+        <section id="education" aria-labelledby="education-title" className={styles.section}>
           <h2 id="education-title" className={styles.sectionTitle}>Education <span className={editorial.headingSupport}>&amp; Areas of Interest</span></h2>
           <ul className={styles.tickets} role="list">
             {education.map(item => (
@@ -189,7 +203,7 @@ export default function HomePage() {
           <Interests />
         </section>
 
-        <section aria-labelledby="skills-title" className={styles.section}>
+        <section id="skills" aria-labelledby="skills-title" className={styles.section}>
           <h2 id="skills-title" className={styles.sectionTitle}>Skills <span className={editorial.headingSupport}>&amp; tools</span></h2>
           <dl className={styles.skills}>
             <div className={editorial.grid}>
