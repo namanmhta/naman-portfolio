@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import SignalFooter from "./signal-footer";
 import BehindTheDesign from "./behind-the-design";
 import ScrollRuler from "./scroll-ruler";
@@ -11,6 +12,8 @@ import { InteractiveName, InteractivePortrait } from "./home-identity";
 import { projectTools } from "./home-tools";
 import ProjectCard, { type FeaturedProject } from "./project-card";
 import { projectHeroNames } from "./work/_components/project-transition";
+
+export const metadata: Metadata = { title: "Naman Mehta" };
 
 const selectedWork = [
   {
